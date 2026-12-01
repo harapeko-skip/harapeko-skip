@@ -527,7 +527,7 @@ h1.logo-h { margin: 0; }
 #st-record { display: grid; gap: 6px; padding: 18px; background: var(--card); border: 3px solid var(--line); border-radius: 26px; }
 
 /* グラフ */
-.ch { display: block; width: 100%; height: auto; max-height: 560px; overflow: visible; }
+svg.ch { display: block; width: 100%; height: auto; max-height: 560px; overflow: visible; }
 .ch text { font-family: var(--font-main); fill: var(--ink); }
 .ch .ch-label { font-size: 15px; font-weight: 700; }
 .ch .ch-label.s { font-size: 12.5px; }
