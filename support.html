@@ -13,7 +13,7 @@
 <header class="site-header">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこぬ</small></span></a>
   <nav class="site-nav" aria-label="メインメニュー">
-    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html" aria-current="page">サポート</a><a href="report.html">報告</a>
+    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html" aria-current="page">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a>
     <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
   </nav>
 </header>
@@ -56,19 +56,21 @@
 <section class="cta"><h2>まずは使ってみよう</h2><p>ダウンロードは無料です。</p><a class="btn" href="download.html">ダウンロードページへ</a><div class="cta-row"><img src="assets/img/chibi/madoka.webp" alt=""><img src="assets/img/chibi/homura.webp" alt=""><img src="assets/img/chibi/aosaya.webp" alt=""><img src="assets/img/chibi/mami.webp" alt=""><img src="assets/img/chibi/oriko.webp" alt=""><img src="assets/img/chibi/kirika.webp" alt=""><img src="assets/img/chibi/yuma.webp" alt=""><img src="assets/img/chibi/nagisa.webp" alt=""></div></section>
 <section class="notice-box" id="data-note">
   <h2>サーバーに送る情報について</h2>
-  <p>アプリ ｖ4.57 以降は、ログインボーナス（1日1回・日本時間の0時で切り替わり）などのために、アプリの起動時とその後、次の情報をこのサイトのサーバー（Cloudflare）に送ります。</p>
+  <p>アプリ ｖ5.01 以降は、アプリを使うと、次の情報がこのサイトのサーバー（Cloudflare）に送られます。</p>
   <ul>
-    <li>アプリのID（初回起動時に作られる16桁のランダムな文字）と、アプリが作った公開鍵、アプリの版</li>
-    <li>「報告」ページで報告を押した時だけ、画像の中のデータ（ゲームの記録の数値と、撮影した時刻）</li>
+    <li><strong>いつも</strong>: アプリのID（初回起動時に作られる16桁のランダムな文字）、アプリが作った公開鍵、アプリの版。ログインボーナス（1日1回・日本時間の0時で切り替わり）のために、アプリの起動時とその後に送ります。</li>
+    <li><strong>1日に1回</strong>（アプリの起動時、または起動したままの午前2時）: 武器の記録の累計の数字（累計のwave数・キル数・スコア、最深wave、接頭語・クオリティ・プラス・武器ごとの個数）と、その時刻。「<a href="report.html">みんなの記録</a>」の集計に使います。集計は個人が分からない形（全員の合計）で表示します。</li>
+    <li><strong>アプリの「報告」ボタンを押した時だけ</strong>: 「表示の変更」の画面の画像（スクリーンショット）。1人3枚まで保存され、4枚目からは古いものから消えます。保存した画像は、あなただけが「<a href="mypage.html">マイページ</a>」で見られます。</li>
+    <li><strong>マイページで「公開する」を押して、同意した時だけ</strong>: その画像を、メタデータ（記録の数字・時刻・IDなど）をすべて取り除いたうえで「<a href="gallery.html">スクリーンショット広場</a>」に公開します。公開した人へのお礼として、1日1回、500WMが与えられます。公開は、いつでも取り下げられます。</li>
   </ul>
-  <p>名前・住所・メールアドレスなどは送りません。通信の性質上、接続元のIPアドレスはサーバーに届きますが、アプリの記録としては保存しません（Cloudflare の通常の通信記録には残ることがあります）。</p>
-  <p>最後の登録・ログイン・報告から3年間なにも無かったIDは、そのIDのデータ（ログインの記録・報告の記録）をサーバーから自動で削除します。</p>
-  <p>報告に使う画像には、IDと記録が入っています。<strong>SNSなどに公開する時は、投稿用の画像（メタデータの入っていないもの）を使ってください。</strong></p>
+  <p>名前・住所・メールアドレスなどは送りません。通信の性質上、接続元のIPアドレスはサーバーに届きますが、アプリの記録としては保存しません（Cloudflare の通常の通信記録には残ることがあります）。広場の通報では、同じ人の重複を避けるために、IPアドレスをそのままではなく、変換した値を使います。</p>
+  <p>マイページから消せるのは、保存したスクリーンショットと、公開した画像です。集計に使った数字は、全員の合計に混ざっているため、個別には消せません。最後の登録・ログイン・報告から3年間なにも無かったIDは、そのIDのデータ（ログイン・報告・スクリーンショットの記録）をサーバーから自動で削除します（集計の合計は、そのまま残ります）。</p>
+  <p>スクリーンショットの画像ファイルには、IDと記録が入っています。<strong>SNSなどに公開する時は、投稿用の画像（メタデータの入っていないもの）を使ってください。</strong></p>
 </section>
 </main>
 </div>
 <footer class="site-footer">
-  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">報告</a></div>
+  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
   <small>QBナビィ！は個人が制作した非公式のファンメイドアプリです。作品・キャラクターに関する権利は、それぞれの権利者に帰属します。</small>
   <small>© はらぺこskip</small>
 </footer>

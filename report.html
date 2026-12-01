@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>報告 | QBナビィ！ | はらぺこskip</title>
-<meta name="description" content="QBナビィ！の武器の記録を報告するページ。">
+<title>みんなの記録 | QBナビィ！ | はらぺこskip</title>
+<meta name="description" content="QBナビィ！を使っている人たちの記録の集計。日ごとの推移・日にちの比較・グラフ。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -13,45 +13,55 @@
 <header class="site-header">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこぬ</small></span></a>
   <nav class="site-nav" aria-label="メインメニュー">
-    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html" aria-current="page">報告</a>
+    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html" aria-current="page">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a>
     <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
   </nav>
 </header>
 <div class="wrap">
 <main>
 <div class="page-head">
-  <span class="en">REPORT</span>
-  <h1>記録の報告</h1>
-  <p>アプリの「表示の変更」で「撮影」して保存した画像から、武器の記録を報告できます。</p>
+  <span class="en">MINNA NO KIROKU</span>
+  <h1>みんなの記録</h1>
+  <p>QBナビィ！を使っている人たちの記録を、ぜんぶ合わせた数字です。毎日 日本時間の午前2時10分に、その日の分が集計されます。日をさかのぼったり、日にちを比べたり、グラフで見たりできます。</p>
 </div>
-<p class="notice">画像の中の記録は、このブラウザの中だけで開きます。<strong>「この記録を報告する」を押した時だけ</strong>、画像の中のデータ（暗号のままの記録）がサーバーに送られます。画像そのものは送られません。送る情報は<a href="support.html#data-note">サポートのページ</a>に書いてあります。</p>
-<section class="rep">
-  <label class="rep-drop" id="rep-drop" for="rep-file">
-    <input id="rep-file" type="file" accept="image/png">
-    <strong>ここに画像（PNG）をドラッグするか、クリックして選びます</strong>
-    <span>QBナビィ！ ｖ4.57 以降の「表示の変更」→「撮影」で保存した画像</span>
-  </label>
-  <p class="rep-msg" id="rep-msg" role="status" aria-live="polite"></p>
-  <div id="rep-result"></div>
-  <div class="btn-row" id="rep-actions" hidden>
-    <button class="btn btn-primary" type="button" id="rep-send">この記録を報告する</button>
-    <button class="btn btn-ghost" type="button" id="rep-profile-btn">個人ページ（報告の履歴）を見る</button>
+<p class="rep-msg" id="st-msg" role="status" aria-live="polite" hidden></p>
+<p class="bbs-status" id="st-loading">集計を読み込んでいます…</p>
+<div class="stats" id="st-app" hidden>
+  <div class="st-cards" id="st-cards"></div>
+
+  <section class="st-ctl" aria-label="表示の設定">
+    <div class="st-row"><span class="st-lab">見方</span><div class="seg" id="st-mode" role="group" aria-label="見方"></div></div>
+    <div class="st-row"><span class="st-lab">日にち</span><div class="st-days" id="st-days"></div></div>
+    <div class="st-row"><span class="st-lab">項目</span><div class="seg" id="st-cat" role="group" aria-label="項目"></div></div>
+    <p class="st-warn" id="st-warn" hidden></p>
+  </section>
+
+  <div id="st-record" hidden></div>
+
+  <div id="st-main">
+    <div class="st-bar">
+      <div class="seg" id="st-chart" role="group" aria-label="グラフの種類"></div>
+      <div class="seg pages" id="st-pages" role="group" aria-label="10位ごとの切り替え" hidden></div>
+    </div>
+    <div class="st-grid">
+      <div class="st-chartbox" id="st-chartbox"></div>
+      <aside class="st-detail" id="st-detail" aria-live="polite"></aside>
+    </div>
+    <div class="st-tablewrap"><table class="st-table" id="st-table"></table></div>
+    <section class="st-movers" id="st-movers" hidden></section>
   </div>
-  <div id="rep-profile"></div>
-  <ul class="bbs-rules">
-    <li>報告できるのは、同じIDで前回より新しい時刻の画像です。続けての報告は少し間をあけてください。</li>
-    <li>この画像を人に渡すと、あなたの個人ページを開けてしまいます。SNSなどには、メタデータの入っていない「投稿」用の画像を使ってください。</li>
-    <li>数値はアプリが記録したままの申告です。極端な増え方や、前回より減った数値には「気になる点」の印が付きます。</li>
-  </ul>
-</section>
+  <p class="notice">数字は、アプリが記録したままの申告を集めたものです。極端な増え方をしたアカウントは、確かめるまで集計に入れていません。自分の記録を送るには、アプリの「表示の変更」にある「報告」ボタンを押します（毎日、アプリが自動でも送ります）。送る情報は<a href="support.html#data-note">サポートのページ</a>に書いてあります。</p>
+</div>
 </main>
 </div>
 <footer class="site-footer">
-  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">報告</a></div>
+  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
   <small>QBナビィ！は個人が制作した非公式のファンメイドアプリです。作品・キャラクターに関する権利は、それぞれの権利者に帰属します。</small>
   <small>© はらぺこskip</small>
 </footer>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/report.js"></script>
+<script src="assets/js/hs-common.js"></script>
+<script src="assets/js/hs-charts.js"></script>
+<script src="assets/js/hs-stats.js"></script>
 </body>
 </html>

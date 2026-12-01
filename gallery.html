@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スクリーンショット広場 | QBナビィ！ | はらぺこskip</title>
+<meta name="description" content="公開されたスクリーンショットの置き場。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<header class="site-header">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこぬ</small></span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html" aria-current="page">広場</a><a href="mypage.html">マイページ</a>
+    <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
+  </nav>
+</header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <span class="en">SCREENSHOT PLAZA</span>
+  <h1>スクリーンショット広場</h1>
+  <p>QBナビィ！を使っている人が、公開してくれたスクリーンショットです。だれでも自由に見られます。誰が公開したかは分かりません。</p>
+</div>
+<p class="rep-msg" id="gal-msg" role="status" aria-live="polite" hidden></p>
+<div class="gal" id="gal"></div>
+<div class="bbs-more"><button class="btn btn-ghost" id="gal-more" type="button" hidden>もっと見る</button></div>
+<p class="bbs-status" id="gal-status">読み込んでいます…</p>
+<div class="bbs-admin"><button class="btn-mini" id="gal-admin" type="button">管理人用</button></div>
+<section class="notice-box" id="gal-hidden" hidden><h2>隠れている画像（通報が集まったもの）</h2><ul id="gal-hidden-list"></ul></section>
+<p class="notice">不適切な画像を見つけたら、画像の「通報」を押してください。3人から通報があると、自動で隠れます。自分の画像の公開は、アプリの「報告」から開く<a href="mypage.html">マイページ</a>で行います。</p>
+<div class="gal-lb" id="gal-lb" hidden><button class="lb-close" id="gal-lb-x" type="button" aria-label="閉じる">×</button><img id="gal-lb-img" alt="公開されたスクリーンショット"></div>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
+  <small>QBナビィ！は個人が制作した非公式のファンメイドアプリです。作品・キャラクターに関する権利は、それぞれの権利者に帰属します。</small>
+  <small>© はらぺこskip</small>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/hs-common.js"></script>
+<script src="assets/js/hs-gallery.js"></script>
+</body>
+</html>

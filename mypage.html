@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マイページ | QBナビィ！ | はらぺこskip</title>
+<meta name="description" content="アプリから送ったスクリーンショットの確認と公開。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<header class="site-header">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこぬ</small></span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html" aria-current="page">マイページ</a>
+    <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
+  </nav>
+</header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <span class="en">MY PAGE</span>
+  <h1>マイページ</h1>
+  <p>アプリから送ったスクリーンショットを見たり、公開したりするページです。アプリの「表示の変更」にある「報告」ボタンから開きます。</p>
+</div>
+<p class="rep-msg" id="my-msg" role="status" aria-live="polite" hidden></p>
+<div class="my-closed" id="my-closed" hidden>
+  <p>このページは、アプリの「報告」ボタンを押すと開きます。<br>ブラウザだけで開いた時は、中身は表示されません。</p>
+  <p class="rep-note">マイページには、アプリが作る合言葉（10分間だけ有効）が必要です。アプリで「表示の変更」を開き、右下の「報告」を押してください。</p>
+</div>
+<div class="my" id="my-app" hidden>
+  <section class="my-latest" id="my-latest"></section>
+  <section class="my-others" id="my-others" hidden><h2>前の画像</h2><div class="my-thumbs" id="my-thumbs"></div></section>
+  <section class="my-pub" id="my-pub" hidden><h2>公開中の画像</h2><div class="my-thumbs" id="my-pubs"></div></section>
+  <section class="my-stats" id="my-stats" hidden></section>
+  <p class="notice">保存できるスクリーンショットは最大3枚です。4枚目を送ると、いちばん古いものから消えます。保存した画像は、あなただけが見られます（メタデータ入りのまま、非公開で保存しています）。</p>
+</div>
+<dialog class="dlg" id="pub-dlg">
+  <form method="dialog" id="pub-form">
+    <h2>この画像を公開しますか？</h2>
+    <ul>
+      <li>「<a href="gallery.html">スクリーンショット広場</a>」に公開され、<strong>だれでも自由に見られる</strong>ようになります。</li>
+      <li>公開される画像からは、記録の数字・時刻・IDなどの<strong>メタデータをすべて取り除きます</strong>。あなたが誰かは分かりません。ただし、画像に写っている内容（ゲームの記録）は、そのまま見えます。</li>
+      <li>公開した画像は、このページからいつでも取り下げられます。ただし、すでに誰かが保存した画像までは取り消せません。</li>
+      <li>公開のお礼として、<strong>1日に1回、<span id="pub-reward">500</span>WM</strong>がもらえます（アプリを起動していると、受け取ります）。</li>
+    </ul>
+    <label class="chk"><input type="checkbox" id="pub-agree"> 上の内容を読んで、同意します</label>
+    <div class="btn-row"><button class="btn btn-primary" id="pub-go" type="submit" value="go" disabled>公開する</button><button class="btn btn-ghost" type="submit" value="cancel" formnovalidate>やめる</button></div>
+  </form>
+</dialog>
+</main>
+</div>
+<footer class="site-footer">
+  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
+  <small>QBナビィ！は個人が制作した非公式のファンメイドアプリです。作品・キャラクターに関する権利は、それぞれの権利者に帰属します。</small>
+  <small>© はらぺこskip</small>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/hs-common.js"></script>
+<script src="assets/js/hs-mypage.js"></script>
+</body>
+</html>
