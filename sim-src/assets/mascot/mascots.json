@@ -1,0 +1,56 @@
+{
+ "yuyuma": {
+  "x": 985,
+  "y": 134,
+  "w": 261,
+  "h": 411,
+  "clips": {
+   "00_def": {
+    "file": "00_def.qdl",
+    "frames": 34,
+    "crc32": 2997140669
+   },
+   "01_smile": {
+    "file": "01_smile.qdl",
+    "frames": 34,
+    "crc32": 1101167509
+   },
+   "02_sap": {
+    "file": "02_sap.qdl",
+    "frames": 34,
+    "crc32": 4036611792
+   }
+  }
+ },
+ "biibii": {
+  "x": 70,
+  "y": 592,
+  "w": 294,
+  "h": 224,
+  "clips": {
+   "010_def": {
+    "file": "010_def.qdl",
+    "frames": 32,
+    "crc32": 3801801181
+   },
+   "011_attack": {
+    "file": "011_attack.qdl",
+    "frames": 31,
+    "crc32": 1134013773
+   }
+  }
+ },
+ "fps": 15,
+ "bubbles": {
+  "yuyuma": {
+   "x": 1033,
+   "y": 47,
+   "w": 185
+  },
+  "biibii": {
+   "x": 120,
+   "y": 481,
+   "w": 185
+  }
+ }
+}

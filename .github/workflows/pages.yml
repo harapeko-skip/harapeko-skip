@@ -1,0 +1,83 @@
+# サイト全体をGitHub Pagesへ公開する。ブラウザ版シミュレーター(sim-src)は、ここでビルドして /sim に置く。
+# シミュレーターのビルドが失敗しても、サイトの公開は止めない(その場合 /sim が無く、simulator.html が「準備中」と表示する)。
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      aot:
+        description: 'AOTビルド(動作が速いがビルドに10分以上。配信サイズも大きい)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: AOT用ワークロード(AOTを選んだときだけ)
+        if: ${{ inputs.aot }}
+        run: dotnet workload install wasm-tools
+
+      - name: シミュレーターをビルド
+        id: simbuild
+        continue-on-error: true
+        run: |
+          set -eux
+          python3 sim-src/tools/web_pack_assets.py
+          AOT=false
+          if [ "${{ inputs.aot }}" = "true" ]; then AOT=true; fi
+          dotnet publish sim-src/src/QbSim.Web -c Release -o sim-out -p:AotBuild=$AOT
+          # 出力のどこかにある _framework の親フォルダを、公開用にそのまま使う
+          FW=$(find sim-out -type d -name _framework | head -n 1)
+          test -n "$FW"
+          mkdir -p sim-bundle
+          cp -r "$(dirname "$FW")"/. sim-bundle/
+          test -f sim-bundle/qbsim-host.js
+          test -f sim-bundle/assets.zip
+          du -sh sim-bundle
+
+      - name: サイトを組み立てる
+        run: |
+          set -eux
+          mkdir _site
+          # サイトのファイルだけをコピー(ソース・設定・生成物は含めない)
+          rsync -a --exclude='.git' --exclude='.github' --exclude='sim-src' --exclude='sim-out' --exclude='sim-bundle' --exclude='_site' --exclude='*.md' ./ _site/
+          if [ "${{ steps.simbuild.outcome }}" = "success" ]; then
+            mkdir _site/sim
+            cp -r sim-bundle/. _site/sim/
+          else
+            echo "::warning::シミュレーターのビルドに失敗しました。サイトだけ公開します(/sim は無し)。"
+          fi
+          touch _site/.nojekyll
+          find _site -type f | wc -l
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

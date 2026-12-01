@@ -1,0 +1,7 @@
+# ブラウザ版のビルドが作る生成物(Actionsが毎回作る)
+sim-src/src/QbSim.Web/wwwroot/assets.zip
+sim-src/src/QbSim.Web/wwwroot/fonts/
+**/bin/
+**/obj/
+sim-out/
+_site/

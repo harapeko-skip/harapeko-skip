@@ -1,0 +1,512 @@
+{
+  "000_top.png": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      1320,
+      880
+    ]
+  },
+  "001_uewaku.png": {
+    "offset": [
+      127,
+      72
+    ],
+    "size": [
+      736,
+      338
+    ]
+  },
+  "002_sitawaku.png": {
+    "offset": [
+      449,
+      481
+    ],
+    "size": [
+      745,
+      344
+    ]
+  },
+  "003_start.png": {
+    "offset": [
+      628,
+      613
+    ],
+    "size": [
+      212,
+      128
+    ]
+  },
+  "004_contlo.png": {
+    "offset": [
+      1008,
+      537
+    ],
+    "size": [
+      123,
+      100
+    ]
+  },
+  "005_hazimeru.png": {
+    "offset": [
+      1006,
+      656
+    ],
+    "size": [
+      107,
+      39
+    ]
+  },
+  "006_yameru.png": {
+    "offset": [
+      1033,
+      698
+    ],
+    "size": [
+      106,
+      37
+    ]
+  },
+  "007_charenge.png": {
+    "offset": [
+      824,
+      483
+    ],
+    "size": [
+      154,
+      113
+    ]
+  },
+  "008_wave_suuji#U203b.png": {
+    "offset": [
+      843,
+      536
+    ],
+    "size": [
+      37,
+      28
+    ]
+  },
+  "009_HPbar#U203b.png": {
+    "offset": [
+      608,
+      536
+    ],
+    "size": [
+      209,
+      37
+    ]
+  },
+  "010_yuma_deka.png": {
+    "offset": [
+      985,
+      134
+    ],
+    "size": [
+      261,
+      411
+    ]
+  },
+  "011_chara_sitasen.png": {
+    "offset": [
+      115,
+      66
+    ],
+    "size": [
+      741,
+      164
+    ]
+  },
+  "012_QB_deka#U203b.png": {
+    "offset": [
+      70,
+      592
+    ],
+    "size": [
+      294,
+      224
+    ]
+  },
+  "013_hukidasi_ue.png": {
+    "offset": [
+      993,
+      12
+    ],
+    "size": [
+      256,
+      139
+    ]
+  },
+  "014_hukidasi_ue_moji#U203b.png": {
+    "offset": [
+      1033,
+      47
+    ],
+    "size": [
+      185,
+      42
+    ]
+  },
+  "015_hukidasi_sita.png": {
+    "offset": [
+      88,
+      447
+    ],
+    "size": [
+      256,
+      139
+    ]
+  },
+  "016_hukidasi_sita_moji#U203b.png": {
+    "offset": [
+      120,
+      481
+    ],
+    "size": [
+      185,
+      42
+    ]
+  },
+  "017_madoka_hosi.png": {
+    "offset": [
+      290,
+      109
+    ],
+    "size": [
+      15,
+      15
+    ]
+  },
+  "018_buki_line_ue.png": {
+    "offset": [
+      208,
+      238
+    ],
+    "size": [
+      425,
+      11
+    ]
+  },
+  "019_buki_line_sita.png": {
+    "offset": [
+      230,
+      283
+    ],
+    "size": [
+      425,
+      11
+    ]
+  },
+  "020_line_lv.png": {
+    "offset": [
+      146,
+      354
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "021_line_magic.png": {
+    "offset": [
+      271,
+      330
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "022_line_speed.png": {
+    "offset": [
+      272,
+      378
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "023_line_luck.png": {
+    "offset": [
+      400,
+      379
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "024_line_mental.png": {
+    "offset": [
+      400,
+      331
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "025_line_love.png": {
+    "offset": [
+      535,
+      328
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "026_line_wave.png": {
+    "offset": [
+      533,
+      377
+    ],
+    "size": [
+      84,
+      11
+    ]
+  },
+  "027_line_lv_moji.png": {
+    "offset": [
+      190,
+      350
+    ],
+    "size": [
+      35,
+      26
+    ]
+  },
+  "028_line_mogic_moji.png": {
+    "offset": [
+      297,
+      325
+    ],
+    "size": [
+      55,
+      26
+    ]
+  },
+  "029_line_speed_moji.png": {
+    "offset": [
+      299,
+      374
+    ],
+    "size": [
+      53,
+      27
+    ]
+  },
+  "030_line_mental_moji.png": {
+    "offset": [
+      422,
+      327
+    ],
+    "size": [
+      58,
+      26
+    ]
+  },
+  "031_line_love_moji.png": {
+    "offset": [
+      559,
+      323
+    ],
+    "size": [
+      55,
+      29
+    ]
+  },
+  "032_line_luck_moji.png": {
+    "offset": [
+      428,
+      376
+    ],
+    "size": [
+      50,
+      27
+    ]
+  },
+  "033_line_wave_moji.png": {
+    "offset": [
+      556,
+      372
+    ],
+    "size": [
+      57,
+      27
+    ]
+  },
+  "034_line_lv_yajirusi.png": {
+    "offset": [
+      229,
+      324
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "035_line_magic_yajirusi.png": {
+    "offset": [
+      354,
+      301
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "036_line_speed_yajirusi.png": {
+    "offset": [
+      355,
+      349
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "037_line_mental_yajirusi.png": {
+    "offset": [
+      482,
+      301
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "038_line_luck_yajirusi.png": {
+    "offset": [
+      482,
+      350
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "039_line_love_yajirusi.png": {
+    "offset": [
+      618,
+      299
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "040_line_wave_yajirusi.png": {
+    "offset": [
+      618,
+      347
+    ],
+    "size": [
+      25,
+      45
+    ]
+  },
+  "041_vs.png": {
+    "offset": [
+      590,
+      400
+    ],
+    "size": [
+      129,
+      88
+    ]
+  },
+  "042_01234567_ue.png": {
+    "offset": [
+      429,
+      235
+    ],
+    "size": [
+      126,
+      19
+    ]
+  },
+  "043_01234567_ue_hosi.png": {
+    "offset": [
+      435,
+      232
+    ],
+    "size": [
+      15,
+      15
+    ]
+  },
+  "044_01234567_sita.png": {
+    "offset": [
+      450,
+      280
+    ],
+    "size": [
+      126,
+      19
+    ]
+  },
+  "045_chibi_utuwa.png": {
+    "offset": [
+      684,
+      316
+    ],
+    "size": [
+      145,
+      68
+    ]
+  },
+  "080_toziru.png": {
+    "offset": [
+      1256,
+      9
+    ],
+    "size": [
+      54,
+      106
+    ]
+  },
+  "081_keisanki.png": {
+    "offset": [
+      10,
+      820
+    ],
+    "size": [
+      168,
+      48
+    ]
+  },
+  "082_midoriwaku.png": {
+    "offset": [
+      495,
+      592
+    ],
+    "size": [
+      479,
+      174
+    ]
+  },
+  "083_DPS.png": {
+    "offset": [
+      505,
+      579
+    ],
+    "size": [
+      44,
+      20
+    ]
+  },
+  "084_DPS_suuji.png": {
+    "offset": [
+      555,
+      579
+    ],
+    "size": [
+      58,
+      21
+    ]
+  }
+}

@@ -1,0 +1,10012 @@
+{
+ "mainW": 1320,
+ "mainH": 880,
+ "edit_melee": {
+  "name": "edit_melee",
+  "panelX": 210,
+  "panelY": 90,
+  "panelW": 900,
+  "panelH": 700,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 864,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 200,
+    "h": 32,
+    "bg": "#221B30",
+    "text": "ぼくのmelee（近接）",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": true,
+     "linespace": 28
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 40,
+    "w": 639,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "※ 追加効果はLv0時点の値です。決定後、武器レベルを上げるとLvごとにこの値が加算されます(Lv3で4倍)。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 840
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 58,
+    "w": 438,
+    "h": 26,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 60,
+    "w": 17,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "※ ",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 33,
+    "y": 60,
+    "w": 17,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "▼",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 58,
+    "w": 16,
+    "h": 26,
+    "bg": "#221B30",
+    "text": "▲",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 66,
+    "y": 60,
+    "w": 388,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "を左クリックし続けると、0.3秒後から数値が高速に変化します。",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 92,
+    "w": 824,
+    "h": 393,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 96,
+    "w": 58,
+    "h": 28,
+    "bg": "#221B30",
+    "text": "基本値",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": true,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 130,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 131,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ダメージ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 130,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:dmg_min",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 131,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:dmg_min",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:dmg_min",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 266,
+    "y": 131,
+    "w": 27,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": " ～ ",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 293,
+    "y": 130,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 293,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:dmg_max",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 319,
+    "y": 131,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:dmg_max",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 385,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:dmg_max",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 162,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 163,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "射程",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 162,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 162,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:range",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 163,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:range",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 162,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:range",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 194,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 195,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "攻撃速度(ms)",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 194,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 194,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:aspd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 195,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:aspd",
+    "bg": "#2B2340",
+    "text": "150",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 194,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:aspd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 234,
+    "w": 824,
+    "h": 1,
+    "bg": "#403758"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 243,
+    "w": 327,
+    "h": 28,
+    "bg": "#221B30",
+    "text": "追加効果（チェックした項目のみ適用）",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": true,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 275,
+    "w": 824,
+    "h": 210,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 276,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 278,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "dmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 277,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 276,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 276,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:dmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 277,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:dmg",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 276,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:dmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 278,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 276,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 278,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "range",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 277,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "射程",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 276,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 276,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:range",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 277,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:range",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 276,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:range",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 278,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 306,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 308,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "aspd",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 307,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "攻撃速度",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 306,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 306,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:aspd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 307,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:aspd",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 306,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:aspd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 308,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 306,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 308,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "crit",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 307,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "クリティカル率",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 306,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 306,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:crit",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 307,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:crit",
+    "bg": "#2B2340",
+    "text": "1",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 306,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:crit",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 308,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 336,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 338,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "kb",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 337,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ノックバック",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 336,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 336,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:kb",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 337,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:kb",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 336,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:kb",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 338,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 336,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 338,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "fatal",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 337,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "致命打",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 336,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 336,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:fatal",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 337,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:fatal",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 336,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:fatal",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 338,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 366,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 368,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mindmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 367,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "最小ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 366,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 366,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mindmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 367,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mindmg",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 366,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mindmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 368,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 366,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 368,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "maxdmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 367,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "最大ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 366,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 366,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:maxdmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 367,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:maxdmg",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 366,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:maxdmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 368,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 396,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 398,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "hpmax",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 397,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "QBの最大HP割合ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 396,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 396,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:hpmax",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 397,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:hpmax",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 396,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:hpmax",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 398,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 396,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 398,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "hpcur",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 397,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "QBのHP割合ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 396,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 396,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:hpcur",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 397,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:hpcur",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 396,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:hpcur",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 398,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 426,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 428,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mp",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 427,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "魔力",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 426,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 426,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mp",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 427,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mp",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 426,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mp",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 428,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 426,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 428,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mnd",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 427,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "精神",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 426,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 426,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mnd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 427,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mnd",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 426,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mnd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 428,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 456,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 458,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "agi",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 457,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "敏捷",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 456,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 456,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:agi",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 457,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:agi",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 456,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:agi",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 458,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 456,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 458,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "luck",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 457,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "幸運",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 456,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 456,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:luck",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 457,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:luck",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 456,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:luck",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 458,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 654,
+    "w": 868,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 780,
+    "y": 654,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A6CFF",
+    "text": "決定",
+    "fg": "WHITE",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 662,
+    "y": 654,
+    "w": 104,
+    "h": 36,
+    "role": "reset",
+    "bg": "#5A5266",
+    "text": "リセット",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ },
+ "edit_ranged": {
+  "name": "edit_ranged",
+  "panelX": 210,
+  "panelY": 90,
+  "panelW": 900,
+  "panelH": 700,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 864,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 212,
+    "h": 32,
+    "bg": "#221B30",
+    "text": "ぼくのranged（射撃）",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": true,
+     "linespace": 28
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 40,
+    "w": 639,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "※ 追加効果はLv0時点の値です。決定後、武器レベルを上げるとLvごとにこの値が加算されます(Lv3で4倍)。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 840
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 58,
+    "w": 438,
+    "h": 26,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 60,
+    "w": 17,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "※ ",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 33,
+    "y": 60,
+    "w": 17,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "▼",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 58,
+    "w": 16,
+    "h": 26,
+    "bg": "#221B30",
+    "text": "▲",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 66,
+    "y": 60,
+    "w": 388,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "を左クリックし続けると、0.3秒後から数値が高速に変化します。",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 92,
+    "w": 824,
+    "h": 485,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 96,
+    "w": 58,
+    "h": 28,
+    "bg": "#221B30",
+    "text": "基本値",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": true,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 130,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 131,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ダメージ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 130,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:dmg_min",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 131,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:dmg_min",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:dmg_min",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 266,
+    "y": 131,
+    "w": 27,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": " ～ ",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 293,
+    "y": 130,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 293,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:dmg_max",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 319,
+    "y": 131,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:dmg_max",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 385,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:dmg_max",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 162,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 163,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "射程",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 162,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 162,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:range",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 163,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:range",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 162,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:range",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 194,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 195,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "攻撃速度(ms)",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 194,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 194,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:aspd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 195,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:aspd",
+    "bg": "#2B2340",
+    "text": "50",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 194,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:aspd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 226,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 227,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "装弾数",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 226,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 226,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:ammo",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 227,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:ammo",
+    "bg": "#2B2340",
+    "text": "1",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 226,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:ammo",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 266,
+    "w": 824,
+    "h": 1,
+    "bg": "#403758"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 275,
+    "w": 327,
+    "h": 28,
+    "bg": "#221B30",
+    "text": "追加効果（チェックした項目のみ適用）",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": true,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 307,
+    "w": 824,
+    "h": 270,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 308,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 310,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "dmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 309,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 308,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:dmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 309,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:dmg",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:dmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 310,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 308,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 310,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "range",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 309,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "射程",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 308,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:range",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 309,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:range",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:range",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 310,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 338,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 340,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "aspd",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 339,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "攻撃速度",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 338,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:aspd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 339,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:aspd",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:aspd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 340,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 338,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 340,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "ammo",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 339,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "装弾数",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 338,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:ammo",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 339,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:ammo",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:ammo",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 340,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 368,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 370,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "crit",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 369,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "クリティカル率",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 368,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:crit",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 369,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:crit",
+    "bg": "#2B2340",
+    "text": "1",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:crit",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 370,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 368,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 370,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "kb",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 369,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ノックバック",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 368,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:kb",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 369,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:kb",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:kb",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 370,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 398,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 400,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "fatal",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 399,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "致命打",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 398,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:fatal",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 399,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:fatal",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:fatal",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 400,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 398,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 400,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "reload",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 399,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "リロード速度",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 398,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:reload",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 399,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:reload",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:reload",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 400,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 428,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 430,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mindmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 429,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "最小ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 428,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mindmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 429,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mindmg",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mindmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 430,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 428,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 430,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "maxdmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 429,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "最大ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 428,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:maxdmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 429,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:maxdmg",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:maxdmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 430,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 458,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 460,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "hpmax",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 459,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "QBの最大HP割合ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 458,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:hpmax",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 459,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:hpmax",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:hpmax",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 460,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 458,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 460,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "hpcur",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 459,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "QBのHP割合ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 458,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:hpcur",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 459,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:hpcur",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:hpcur",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 460,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 488,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 490,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "pierce",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 489,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "貫通",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 488,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:pierce",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 489,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:pierce",
+    "bg": "#2B2340",
+    "text": "1",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:pierce",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 490,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 488,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 490,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mp",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 489,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "魔力",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 488,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mp",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 489,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mp",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mp",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 490,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 518,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 520,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mnd",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 519,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "精神",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 518,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mnd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 519,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mnd",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mnd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 520,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 518,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 520,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "agi",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 519,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "敏捷",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 518,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:agi",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 519,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:agi",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:agi",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 520,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 548,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 550,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "luck",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 549,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "幸運",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 548,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 548,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:luck",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 549,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:luck",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 548,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:luck",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 550,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 654,
+    "w": 868,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 780,
+    "y": 654,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A6CFF",
+    "text": "決定",
+    "fg": "WHITE",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 662,
+    "y": 654,
+    "w": 104,
+    "h": 36,
+    "role": "reset",
+    "bg": "#5A5266",
+    "text": "リセット",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ },
+ "edit_explosive": {
+  "name": "edit_explosive",
+  "panelX": 210,
+  "panelY": 90,
+  "panelW": 900,
+  "panelH": 700,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 864,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 237,
+    "h": 32,
+    "bg": "#221B30",
+    "text": "ぼくのexplosive（爆発）",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": true,
+     "linespace": 28
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 40,
+    "w": 639,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "※ 追加効果はLv0時点の値です。決定後、武器レベルを上げるとLvごとにこの値が加算されます(Lv3で4倍)。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 840
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 58,
+    "w": 438,
+    "h": 26,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 60,
+    "w": 17,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "※ ",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 33,
+    "y": 60,
+    "w": 17,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "▼",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 58,
+    "w": 16,
+    "h": 26,
+    "bg": "#221B30",
+    "text": "▲",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 66,
+    "y": 60,
+    "w": 388,
+    "h": 22,
+    "bg": "#221B30",
+    "text": "を左クリックし続けると、0.3秒後から数値が高速に変化します。",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 92,
+    "w": 824,
+    "h": 455,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 96,
+    "w": 58,
+    "h": 28,
+    "bg": "#221B30",
+    "text": "基本値",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": true,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 130,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 131,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ダメージ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 130,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:dmg_min",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 131,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:dmg_min",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:dmg_min",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 266,
+    "y": 131,
+    "w": 27,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": " ～ ",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 293,
+    "y": 130,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 293,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:dmg_max",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 319,
+    "y": 131,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:dmg_max",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 385,
+    "y": 130,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:dmg_max",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 162,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 163,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "範囲",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 162,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 162,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:range",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 163,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:range",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 162,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:range",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 194,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 195,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "攻撃速度(ms)",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 194,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 194,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:aspd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 195,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:aspd",
+    "bg": "#2B2340",
+    "text": "50",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 194,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:aspd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 226,
+    "w": 824,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 227,
+    "w": 130,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "装弾数",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 150,
+    "y": 226,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 150,
+    "y": 226,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "base:ammo",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 176,
+    "y": 227,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "base:ammo",
+    "bg": "#2B2340",
+    "text": "1",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 226,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "base:ammo",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 266,
+    "w": 824,
+    "h": 1,
+    "bg": "#403758"
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 275,
+    "w": 327,
+    "h": 28,
+    "bg": "#221B30",
+    "text": "追加効果（チェックした項目のみ適用）",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": true,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 307,
+    "w": 824,
+    "h": 240,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 308,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 310,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "dmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 309,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 308,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:dmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 309,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:dmg",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:dmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 310,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 308,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 310,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "range",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 309,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "範囲",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 308,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:range",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 309,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:range",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 308,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:range",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 310,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 338,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 340,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "aspd",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 339,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "攻撃速度",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 338,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:aspd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 339,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:aspd",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:aspd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 340,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 338,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 340,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "ammo",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 339,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "装弾数",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 338,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:ammo",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 339,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:ammo",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 338,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:ammo",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 340,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 368,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 370,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "crit",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 369,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "クリティカル率",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 368,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:crit",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 369,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:crit",
+    "bg": "#2B2340",
+    "text": "1",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:crit",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 370,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 368,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 370,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "kb",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 369,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ノックバック",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 368,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:kb",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 369,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:kb",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 368,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:kb",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 370,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 398,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 400,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "fatal",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 399,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "致命打",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 398,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:fatal",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 399,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:fatal",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:fatal",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 400,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 398,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 400,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "reload",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 399,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "リロード速度",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 398,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:reload",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 399,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:reload",
+    "bg": "#2B2340",
+    "text": "5",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 398,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:reload",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 400,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 428,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 430,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mindmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 429,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "最小ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 428,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mindmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 429,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mindmg",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mindmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 430,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 428,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 430,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "maxdmg",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 429,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "最大ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 428,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:maxdmg",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 429,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:maxdmg",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 428,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:maxdmg",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 430,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 458,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 460,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "hpmax",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 459,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "QBの最大HP割合ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 458,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:hpmax",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 459,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:hpmax",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:hpmax",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 460,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 458,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 460,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "hpcur",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 459,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "QBのHP割合ダメージ",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 458,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:hpcur",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 459,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:hpcur",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 458,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:hpcur",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 460,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "%",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 488,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 490,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mp",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 489,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "魔力",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 488,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mp",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 489,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mp",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mp",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 490,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 488,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 490,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "mnd",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 489,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "精神",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 488,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:mnd",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 489,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:mnd",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 488,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:mnd",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 490,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 518,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 520,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "agi",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 50,
+    "y": 519,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "敏捷",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 243,
+    "y": 518,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 243,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:agi",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 269,
+    "y": 519,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:agi",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 335,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:agi",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 361,
+    "y": 520,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 397,
+    "y": 518,
+    "w": 367,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 401,
+    "y": 520,
+    "w": 24,
+    "h": 24,
+    "role": "check",
+    "key": "luck",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 431,
+    "y": 519,
+    "w": 193,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "幸運",
+    "fg": "#7CFFA8",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 624,
+    "y": 518,
+    "w": 116,
+    "h": 28,
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 624,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_down",
+    "field": "opt:luck",
+    "bg": "#3A3050",
+    "text": "▼",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 650,
+    "y": 519,
+    "w": 64,
+    "h": 26,
+    "role": "spin_value",
+    "field": "opt:luck",
+    "bg": "#2B2340",
+    "text": "1.0",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 716,
+    "y": 518,
+    "w": 24,
+    "h": 28,
+    "role": "spin_up",
+    "field": "opt:luck",
+    "bg": "#3A3050",
+    "text": "▲",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 12,
+     "bold": false,
+     "linespace": 24
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 742,
+    "y": 520,
+    "w": 22,
+    "h": 24,
+    "bg": "#2B2340",
+    "text": "",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": false,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 654,
+    "w": 868,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 780,
+    "y": 654,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A6CFF",
+    "text": "決定",
+    "fg": "WHITE",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 662,
+    "y": 654,
+    "w": 104,
+    "h": 36,
+    "role": "reset",
+    "bg": "#5A5266",
+    "text": "リセット",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ },
+ "prefix": {
+  "name": "prefix",
+  "panelX": 420,
+  "panelY": 325,
+  "panelW": 480,
+  "panelH": 230,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 444,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 156,
+    "h": 30,
+    "bg": "#221B30",
+    "text": "接頭語を登録する",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 13,
+     "bold": true,
+     "linespace": 26
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 44,
+    "w": 415,
+    "h": 58,
+    "bg": "#221B30",
+    "text": "※ 9文字まで入力できます。10文字目以降は入力できません。\n能力への数値効果は持たず、名前だけが武器に付与されます。\n登録できるのは1つだけで、再登録すると前のものと入れ替わります。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Entry",
+    "x": 16,
+    "y": 112,
+    "w": 448,
+    "h": 34,
+    "bg": "#2B2340",
+    "fg": "#EDEAF5",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": false,
+     "linespace": 28
+    }
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 184,
+    "w": 448,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 360,
+    "y": 184,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A6CFF",
+    "text": "決定",
+    "fg": "WHITE",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 242,
+    "y": 184,
+    "w": 104,
+    "h": 36,
+    "role": "cancel",
+    "bg": "#5A5266",
+    "text": "キャンセル",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ },
+ "weapon_melee": {
+  "name": "weapon_melee",
+  "panelX": 350,
+  "panelY": 242,
+  "panelW": 620,
+  "panelH": 396,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 584,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 286,
+    "h": 30,
+    "bg": "#221B30",
+    "text": "武器を登録する　登録する(近接)",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 13,
+     "bold": true,
+     "linespace": 26
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 44,
+    "w": 532,
+    "h": 58,
+    "bg": "#221B30",
+    "text": "※ 9文字まで入力できます。10文字目以降は入力できません。\n能力への数値効果は持たず、名前だけの武器として使えます。\n登録できるのはこのカテゴリにつき1つだけで、再登録すると前のものと入れ替わります。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 588
+   },
+   {
+    "cls": "Entry",
+    "x": 16,
+    "y": 112,
+    "w": 588,
+    "h": 34,
+    "bg": "#2B2340",
+    "fg": "#6F6580",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": false,
+     "linespace": 28
+    }
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 158,
+    "w": 329,
+    "h": 24,
+    "bg": "#221B30",
+    "text": "見た目にするカテゴリ内の武器（1つだけ選択）",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 184,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ゴルフクラブ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 186,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ゴルフクラブ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 185,
+    "w": 94,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ゴルフクラブ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 214,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "金属バット",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 216,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "金属バット",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 215,
+    "w": 79,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "金属バット",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 244,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "サーベル",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 246,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "サーベル",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 245,
+    "w": 64,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "サーベル",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 274,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "スピア",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 276,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "スピア",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 275,
+    "w": 49,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "スピア",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 304,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "パンチ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 306,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "パンチ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 305,
+    "w": 49,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "パンチ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 350,
+    "w": 588,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 500,
+    "y": 350,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A5266",
+    "text": "決定",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 382,
+    "y": 350,
+    "w": 104,
+    "h": 36,
+    "role": "cancel",
+    "bg": "#5A5266",
+    "text": "キャンセル",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ },
+ "weapon_ranged": {
+  "name": "weapon_ranged",
+  "panelX": 350,
+  "panelY": 212,
+  "panelW": 620,
+  "panelH": 456,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 584,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 286,
+    "h": 30,
+    "bg": "#221B30",
+    "text": "武器を登録する　登録する(射撃)",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 13,
+     "bold": true,
+     "linespace": 26
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 44,
+    "w": 532,
+    "h": 58,
+    "bg": "#221B30",
+    "text": "※ 9文字まで入力できます。10文字目以降は入力できません。\n能力への数値効果は持たず、名前だけの武器として使えます。\n登録できるのはこのカテゴリにつき1つだけで、再登録すると前のものと入れ替わります。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 588
+   },
+   {
+    "cls": "Entry",
+    "x": 16,
+    "y": 112,
+    "w": 588,
+    "h": 34,
+    "bg": "#2B2340",
+    "fg": "#6F6580",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": false,
+     "linespace": 28
+    }
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 158,
+    "w": 329,
+    "h": 24,
+    "bg": "#221B30",
+    "text": "見た目にするカテゴリ内の武器（1つだけ選択）",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 184,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ピストル",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 186,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ピストル",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 185,
+    "w": 64,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ピストル",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 214,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "マスケット銃",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 216,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "マスケット銃",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 215,
+    "w": 94,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "マスケット銃",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 244,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ミニミ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 246,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ミニミ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 245,
+    "w": 49,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ミニミ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 274,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ローズボウ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 276,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ローズボウ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 275,
+    "w": 79,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ローズボウ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 304,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ブラックボウ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 306,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ブラックボウ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 305,
+    "w": 94,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ブラックボウ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 334,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ティロフィナーレ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 336,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ティロフィナーレ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 335,
+    "w": 124,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ティロフィナーレ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 364,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "クロスボウ",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 366,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "クロスボウ",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 365,
+    "w": 79,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "クロスボウ",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 410,
+    "w": 588,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 500,
+    "y": 410,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A5266",
+    "text": "決定",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 382,
+    "y": 410,
+    "w": 104,
+    "h": 36,
+    "role": "cancel",
+    "bg": "#5A5266",
+    "text": "キャンセル",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ },
+ "weapon_explosive": {
+  "name": "weapon_explosive",
+  "panelX": 350,
+  "panelY": 257,
+  "panelW": 620,
+  "panelH": 366,
+  "backdrop": "#140F1E",
+  "panelBg": "#221B30",
+  "items": [
+   {
+    "cls": "Label",
+    "x": 584,
+    "y": 10,
+    "w": 26,
+    "h": 26,
+    "role": "close",
+    "bg": "#221B30",
+    "text": "",
+    "fg": "#000000",
+    "anchor": "center",
+    "font": {
+     "family": "DejaVu Sans",
+     "size": 10,
+     "bold": false,
+     "linespace": 17
+    },
+    "image": true,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 10,
+    "w": 286,
+    "h": 30,
+    "bg": "#221B30",
+    "text": "武器を登録する　登録する(爆発)",
+    "fg": "#FFD37A",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 13,
+     "bold": true,
+     "linespace": 26
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 44,
+    "w": 532,
+    "h": 58,
+    "bg": "#221B30",
+    "text": "※ 9文字まで入力できます。10文字目以降は入力できません。\n能力への数値効果は持たず、名前だけの武器として使えます。\n登録できるのはこのカテゴリにつき1つだけで、再登録すると前のものと入れ替わります。",
+    "fg": "#B9AFC9",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 9,
+     "bold": false,
+     "linespace": 18
+    },
+    "image": false,
+    "wrap": 588
+   },
+   {
+    "cls": "Entry",
+    "x": 16,
+    "y": 112,
+    "w": 588,
+    "h": 34,
+    "bg": "#2B2340",
+    "fg": "#6F6580",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 14,
+     "bold": false,
+     "linespace": 28
+    }
+   },
+   {
+    "cls": "Label",
+    "x": 16,
+    "y": 158,
+    "w": 329,
+    "h": 24,
+    "bg": "#221B30",
+    "text": "見た目にするカテゴリ内の武器（1つだけ選択）",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 184,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "消火器",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 186,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "消火器",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 185,
+    "w": 49,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "消火器",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 214,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "パイプ爆弾",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 216,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "パイプ爆弾",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 215,
+    "w": 79,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "パイプ爆弾",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 244,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "ロケットランチャー",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 246,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "ロケットランチャー",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 245,
+    "w": 139,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "ロケットランチャー",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 274,
+    "w": 588,
+    "h": 28,
+    "role": "wrow",
+    "name": "モベホーン",
+    "bg": "#2B2340"
+   },
+   {
+    "cls": "Label",
+    "x": 20,
+    "y": 276,
+    "w": 24,
+    "h": 24,
+    "role": "wcheck",
+    "name": "モベホーン",
+    "bg": "#5A5266",
+    "text": " ",
+    "fg": "#1A1428",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 10,
+     "bold": true,
+     "linespace": 20
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 52,
+    "y": 275,
+    "w": 79,
+    "h": 26,
+    "bg": "#2B2340",
+    "text": "モベホーン",
+    "fg": "#EDEAF5",
+    "anchor": "w",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": false,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Frame",
+    "x": 16,
+    "y": 320,
+    "w": 588,
+    "h": 36,
+    "bg": "#221B30"
+   },
+   {
+    "cls": "Label",
+    "x": 500,
+    "y": 320,
+    "w": 104,
+    "h": 36,
+    "role": "decide",
+    "bg": "#5A5266",
+    "text": "決定",
+    "fg": "#B9AFC9",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   },
+   {
+    "cls": "Label",
+    "x": 382,
+    "y": 320,
+    "w": 104,
+    "h": 36,
+    "role": "cancel",
+    "bg": "#5A5266",
+    "text": "キャンセル",
+    "fg": "#EDEAF5",
+    "anchor": "center",
+    "font": {
+     "family": "Rounded Mplus 1c",
+     "size": 11,
+     "bold": true,
+     "linespace": 22
+    },
+    "image": false,
+    "wrap": 0
+   }
+  ]
+ }
+}

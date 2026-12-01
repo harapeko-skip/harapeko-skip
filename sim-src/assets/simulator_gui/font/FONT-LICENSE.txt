@@ -1,0 +1,13 @@
+けいなん丸ポップ体JP (KeinannMaruPOPjp) - 使う文字だけに絞った版 / Subset of KeinannMaruPOPjp
+
+Copyright (c) 2026 Yattyann.
+Portions of this font are derived from:
+  Genei Pople by Otamon.
+  KNBobohei by Kingnam Type Foundry and NightFurySL2001.
+  Keinan Pop JP by Tochigi Nasu Yuzunoka.
+
+This font is licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org
+
+このフォルダの「けいなん丸ポップ体JP.ttf」は、上記のフォントから、シミュレーターで使う文字だけを残した版です(フォント内の著作権・ライセンス表記は、元のまま残しています)。
+全文字の元のフォントは assets_src/fonts/ にあります。

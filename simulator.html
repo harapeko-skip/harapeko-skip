@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シミュレーター | QBナビィ！ | はらぺこskip</title>
+<meta name="description" content="QB狩りオンラインの武器計算機と戦闘シミュレーターを、ブラウザでそのまま使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/sim.css">
+</head>
+<body>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<header class="site-header">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこぬ</small></span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="simulator.html" aria-current="page">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a>
+    <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
+  </nav>
+</header>
+<div class="wrap">
+<div class="page-head">
+  <span class="en">SIMULATOR</span>
+  <h1>ブラウザで使えるシミュレーター</h1>
+  <p>武器計算機と戦闘シミュレーターを、ダウンロードなしでそのまま試せます。</p>
+</div>
+</div>
+<main class="sim-main">
+  <div class="sim-note">最初の1回は、素材の読み込みに<b>数十秒</b>かかることがあります(2回目からはブラウザが覚えています)。記録した武器は<b>このブラウザの中</b>に保存されます。パソコンを変える・ブラウザの記録を消すと無くなるので、大事な記録は下の「書き出し」で保存してください。</div>
+  <div id="sim-stage" class="sim-stage" aria-label="シミュレーターの画面">
+    <canvas id="sim-canvas" width="1320" height="880"></canvas>
+    <input id="sim-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" hidden aria-label="名前の入力">
+    <div id="sim-status" class="sim-status">読み込み中…</div>
+    <div id="sim-error" class="sim-error" hidden>
+      <h2>うまく動きませんでした</h2>
+      <p>ページを再読み込みしても直らないときは、下のメッセージを<a href="support.html" style="color:inherit;text-decoration:underline">サポート</a>の掲示板に貼ってください(使っているブラウザの名前も書いてもらえると助かります)。</p>
+      <pre></pre>
+    </div>
+  </div>
+  <p class="sim-rotate">スマホは、横向きにすると大きく表示されます。</p>
+  <div class="sim-bar sim-touch" aria-label="スマホ用の操作ボタン">
+    <button id="btn-right" class="btn btn-ghost tgl" type="button" aria-pressed="false">右クリック</button>
+    <button id="btn-shift" class="btn btn-ghost tgl" type="button" aria-pressed="false">Shift</button>
+    <button id="btn-nagisa" class="btn btn-ghost" type="button">T(変身)</button>
+    <button id="btn-invincible" class="btn btn-ghost" type="button">I(無敵)</button>
+  </div>
+  <div class="sim-bar">
+    <button id="btn-export" class="btn btn-ghost" type="button">記録を書き出し</button>
+    <button class="btn btn-ghost" type="button" onclick="document.getElementById('file-import').click()">記録を読み込み</button>
+    <input id="file-import" type="file" accept=".json,application/json" hidden>
+  </div>
+  <section class="sim-help">
+    <h2>操作</h2>
+    <dl>
+      <dt>画面の切り替え</dt><dd>計算機の「シミュレーターへ」/シミュレーターの「計算機」ボタン。起動直後は計算機です。</dd>
+      <dt>移動</dt><dd>矢印キー、または画面の十字パッド。Shift か Ctrl を押しながら矢印キーで1歩ずつ動きます。</dd>
+      <dt>変身・無敵</dt><dd>T キー(なぎさの変身)、I キー(無敵の切り替え)。スマホは画面下のボタン。</dd>
+      <dt>右クリック</dt><dd>計算機で、保存枠を空にする・項目を初期値に戻すときに使います。スマホは「右クリック」ボタンを押してからタップします。</dd>
+      <dt>Shift</dt><dd>能力値の矢印を10ずつ動かすときに使います。スマホは「Shift」ボタンを押してからタップします。</dd>
+      <dt>スクロール</dt><dd>マウスのホイール。スマホは計算機の画面を指でなぞります。長押しすると「押しっぱなし」になります。</dd>
+    </dl>
+    <p class="small">これは個人が制作した非公式のファンメイドツールです。数値はゲーム内の説明と公式のデータをもとにしていますが、ゲーム本体と完全には一致しない場合があります。Windows版(ダウンロード)と同じ計算を使っています。</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="simulator.html">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
+  <small>QBナビィ！は個人が制作した非公式のファンメイドアプリです。作品・キャラクターに関する権利は、それぞれの権利者に帰属します。</small>
+  <small>© はらぺこskip</small>
+</footer>
+<script src="assets/js/main.js"></script>
+<script>
+// シミュレーター本体(sim/ フォルダ)を読み込む。ビルドが無い・読めないときは、理由を画面に出す。
+import('./sim/qbsim-host.js').catch(function (e) {
+  var s = document.getElementById('sim-status');
+  if (s) s.innerHTML = 'シミュレーターを読み込めませんでした。<br>まだ準備中か、お使いのブラウザが対応していない可能性があります。<br>しばらくしてからもう一度お試しください。';
+  console.error(e);
+});
+</script>
+</body>
+</html>

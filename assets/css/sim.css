@@ -1,0 +1,29 @@
+/* シミュレーターのページ(simulator.html)専用。色は style.css の変数(ライト/ダーク)に合わせる */
+.sim-main { position: relative; z-index: 1; width: min(100% - 24px, 1320px); margin: 0 auto 60px; }
+.sim-note { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 12px 18px; margin: 0 auto 16px; max-width: 1080px; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.sim-note b { color: var(--pink-deep); }
+.sim-stage { position: relative; width: 100%; background: #1d1430; border: 3px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow); min-height: 220px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.sim-stage:focus-visible { border-color: var(--pink-deep); }
+.sim-stage canvas { display: block; touch-action: none; }
+.sim-stage:not(.ready) canvas { visibility: hidden; }
+.sim-status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #ffeaf4; font-weight: 700; line-height: 1.8; }
+.sim-status[hidden], .sim-error[hidden], #sim-input[hidden] { display: none !important; }
+.sim-error { position: absolute; inset: 0; overflow: auto; background: #3a1530; color: #ffeaf4; padding: 18px; }
+.sim-error h2 { font-size: 17px; margin: 0 0 8px; }
+.sim-error p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; }
+.sim-error pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; line-height: 1.5; background: rgba(0,0,0,.3); padding: 10px; border-radius: 8px; }
+#sim-input { position: absolute; z-index: 3; box-sizing: border-box; border: 0; padding: 0; margin: 0; background: transparent; color: #edeaf5; caret-color: #fff; outline: none; font-family: "Meiryo", "Yu Gothic UI", "Hiragino Sans", sans-serif; }
+.sim-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 14px 0 0; }
+.sim-bar .btn { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.sim-bar .tgl[aria-pressed="true"] { background: var(--pink-deep); color: var(--on-pink); border-color: var(--pink-deep); }
+.sim-touch { display: none; }
+@media (pointer: coarse) { .sim-touch { display: flex; } }
+.sim-rotate { display: none; text-align: center; margin: 10px 0 0; color: var(--pink-deep); font-weight: 700; }
+@media (pointer: coarse) and (orientation: portrait) { .sim-rotate { display: block; } }
+.sim-help { max-width: 1080px; margin: 26px auto 0; }
+.sim-help dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 16px 20px; line-height: 1.7; font-size: 14px; }
+.sim-help dt { font-weight: 900; color: var(--pink-deep); }
+.sim-help dd { margin: 0; color: var(--ink-soft); }
+.sim-help h2 { font-size: 18px; margin: 0 0 10px; }
+.sim-help .small { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.7; }
+@media (max-width: 640px) { .sim-help dl { grid-template-columns: 1fr; } .sim-help dd { margin-bottom: 6px; } }
