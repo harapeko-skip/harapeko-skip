@@ -128,7 +128,7 @@
   /** 折れ線(推移)。labels: ['2026-11-30',...] series: [{name,color,values}] */
   function line(labels, series, opt) {
     opt = opt || {};
-    var W = 720, H = 300, L = 64, R = 18, T = 20, B = 44;
+    var W = 720, H = opt.h || 300, L = 64, R = 18, T = 20, B = 44;
     var n = labels.length;
     if (!n) return '<p class="ch-empty">推移を表示するには、2日分以上の集計が必要です。</p>';
     var mx = 0, mn = Infinity;
@@ -148,12 +148,14 @@
     for (var i = 0; i < n; i += step) s += '<text class="ch-tick" x="' + sx(i) + '" y="' + (H - 16) + '" text-anchor="middle">' + esc(HS.dayLabel(labels[i])) + '</text>';
     series.forEach(function (sr, k) {
       var color = sr.color || HS.PALETTE[k % HS.PALETTE.length], pts = [], dots = '';
+      var last = -1; sr.values.forEach(function (v, i) { if (v != null) last = i; });
       sr.values.forEach(function (v, i) {
         if (v == null) return;
         pts.push(sx(i).toFixed(1) + ',' + sy(v).toFixed(1));
-        dots += '<circle cx="' + sx(i).toFixed(1) + '" cy="' + sy(v).toFixed(1) + '" r="4.5" fill="' + color + '"><title>' + esc(sr.name + ' ' + HS.dayLabel(labels[i]) + ': ' + HS.num(v)) + '</title></circle>';
+        if (n > 16 && i !== last) return;   // 日数が多い時は、点を最後だけにして軽くする
+        dots += '<circle cx="' + sx(i).toFixed(1) + '" cy="' + sy(v).toFixed(1) + '" r="' + (sr.width ? (sr.width > 4 ? 5.5 : 3.6) : 4.5) + '" fill="' + color + '"' + (sr.opacity != null ? ' opacity="' + sr.opacity + '"' : '') + '><title>' + esc(sr.name + ' ' + HS.dayLabel(labels[i]) + ': ' + HS.num(v)) + '</title></circle>';
       });
-      if (pts.length > 1) s += '<polyline fill="none" stroke="' + color + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(' ') + '"/>';
+      if (pts.length > 1) s += '<polyline fill="none" stroke="' + color + '" stroke-width="' + (sr.width || 3.2) + '"' + (sr.opacity != null ? ' stroke-opacity="' + sr.opacity + '"' : '') + ' stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(' ') + '"/>';
       s += dots;
     });
     return s + '</svg>';
