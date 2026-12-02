@@ -3,7 +3,8 @@ using System.IO.Compression;
 namespace QbSim.Render;
 
 /// <summary>
-/// マスコットのアニメ素材(.qdl)の展開。形式: "QBM1" + 幅/高さ/コマ数(各int32) + Brotli圧縮された差分。
+/// マスコットのアニメ素材(.qdl)の展開。形式: "QBM1"(Brotli)または "QBM2"(Deflate) + 幅/高さ/コマ数(各int32) + 圧縮された差分。
+/// QBM2 はブラウザ版用(WebAssembly の .NET には Brotli が無いため。tools/convert_qdl_for_web.js が変換する)。中身は同じ。
 /// 差分は「R,G,B,Aの平面ごとに、全コマ分を並べたもの」で、各コマ = 前のコマ + 差分(mod 256)。
 /// 書き出しは tools/export_mascots.py(前のコマとほぼ同じ画素を据え置く不可逆の差分符号化)。展開はBCL標準のBrotliのみで、外部ライブラリ・動画コーデックは不要。
 /// </summary>
@@ -13,12 +14,13 @@ public static class ClipCodec
     public static (Bitmap Strip, int Width, int Height, int Frames) Load(string path)
     {
         var data = File.ReadAllBytes(path);
-        if (data.Length < 16 || data[0] != 'Q' || data[1] != 'B' || data[2] != 'M' || data[3] != '1')
+        if (data.Length < 16 || data[0] != 'Q' || data[1] != 'B' || data[2] != 'M' || (data[3] != '1' && data[3] != '2'))
             throw new InvalidDataException($"マスコット素材の形式が不正です: {path}");
         int w = BitConverter.ToInt32(data, 4), h = BitConverter.ToInt32(data, 8), n = BitConverter.ToInt32(data, 12);
         int fs = w * h, plane = fs * n;
         var planar = new byte[plane * 4];
-        using (var br = new BrotliStream(new MemoryStream(data, 16, data.Length - 16), CompressionMode.Decompress))
+        var src = new MemoryStream(data, 16, data.Length - 16);
+        using (Stream br = data[3] == '2' ? new DeflateStream(src, CompressionMode.Decompress) : new BrotliStream(src, CompressionMode.Decompress))
         {
             int read = 0;
             while (read < planar.Length)

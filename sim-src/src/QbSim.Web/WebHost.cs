@@ -25,7 +25,7 @@ public static partial class WebHost
 
     // ---------- JavaScript の関数(qbsim-host.js が登録する) ----------
     [JSImport("present", "qbsim.js")]
-    private static partial void Present(Span<byte> frameBgra, string json);
+    private static partial void Present([JSMarshalAs<JSType.MemoryView>] Span<byte> frameBgra, string json);
 
     [JSImport("regOverlay", "qbsim.js")]
     private static partial void RegOverlay(int id, int w, int h, byte[] bgra);
