@@ -81,9 +81,9 @@ public static class AttackFx
         double prog = EaseOut(Math.Min(1.0, (f + 1) / 3.0));
         double aHead = a1 + sweep * (1 - prog);
         double fade = f <= 2 ? 1.0 : Math.Max(0.0, 1 - (f - 2) / 4.0);
-        Crescent(d, c, sx, sy, r + 3, aHead, len, fade, 13.0, 0.62);              // 本体
-        Crescent(d, c, sx, sy, r - 9, aHead + 8, len * 0.55, fade * 0.8, 5.0, 0.42);   // 速度線(内側)
-        Crescent(d, c, sx, sy, r - 16, aHead + 16, len * 0.38, fade * 0.6, 3.0, 0.34);
+        Crescent(d, c, sx, sy, r + 3, aHead, len, fade, 13.0, 0.86);              // 本体
+        Crescent(d, c, sx, sy, r - 9, aHead + 8, len * 0.55, fade * 0.8, 5.0, 0.62);   // 速度線(内側)
+        Crescent(d, c, sx, sy, r - 16, aHead + 16, len * 0.38, fade * 0.6, 3.0, 0.5);
         if (f <= 2)                                                                // 先頭のきらめき
         {
             double hp = aHead * Math.PI / 180, gx = sx + (r + 4) * Math.Cos(hp), gy = sy + (r + 4) * Math.Sin(hp);
@@ -92,8 +92,8 @@ public static class AttackFx
                 for (int x = x0; x < x1; x++)
                 {
                     double rr = Math.Sqrt((x + 0.5 - gx) * (x + 0.5 - gx) + (y + 0.5 - gy) * (y + 0.5 - gy));
-                    Over(d, c, x, y, Clamp01(3.4 - rr + 0.5) * 0.9, 255, 255, 255);
-                    Over(d, c, x, y, Math.Exp(-(rr / 5.5) * (rr / 5.5)) * 0.35, 220, 240, 255);
+                    Over(d, c, x, y, Clamp01(3.4 - rr + 0.5) * 0.9, 190, 225, 255);
+                    Over(d, c, x, y, Math.Exp(-(rr / 5.5) * (rr / 5.5)) * 0.5, 80, 170, 255);
                 }
         }
     }
@@ -118,8 +118,8 @@ public static class AttackFx
                 double across = Smooth(0.0, 0.6, t) * (1 - 0.25 * Smooth(0.85, 1.0, t));
                 double edge = Clamp01(ro - rho + 0.6) * Clamp01(rho - ri + 0.6);
                 double along = Math.Sqrt(1 - u);
-                Over(d, c, x, y, alpha0 * fade * across * along * edge, 240, 248, 255);
-                if (s > 0.05) { double q = (rho - ro) / 0.9; Over(d, c, x, y, Math.Exp(-q * q) * along * fade * 0.55, 255, 255, 255); }
+                Over(d, c, x, y, alpha0 * fade * across * along * edge, 80, 170, 255);
+                if (s > 0.05) { double q = (rho - ro) / 0.9; Over(d, c, x, y, Math.Exp(-q * q) * along * fade * 0.7, 150, 205, 255); }
             }
     }
 

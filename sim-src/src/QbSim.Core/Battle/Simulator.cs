@@ -93,7 +93,7 @@ public sealed class Simulator
         _c.Eff = _c.Char.EffectiveStatusOf(load.Base, load.MainBonus, load.SubBonus, load.Love);
         var p = _c.P;
         p.MaxHp = Math.Max(1, _c.Eff.Mental);
-        p.MaxAmmo = AttackSystem.EffectiveMaxAmmo(_c.Char, load.Main);
+        p.MaxAmmo = AttackSystem.EffectiveMaxAmmo(_c.Char, load.Main, load.Love);
         if (!_c.InBattle)
         {
             p.Hp = p.MaxHp;      // 戦闘外は常に全快表示

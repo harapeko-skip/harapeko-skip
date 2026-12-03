@@ -47,7 +47,7 @@ public sealed class Homura(IRng rng) : CharacterSkill(rng)
     }
 
     public override int MaxAmmo(int weaponMaxAmmo, int weaponId, AttackType t, int love) =>
-        t != AttackType.Melee ? PyMath.Int(weaponMaxAmmo * (2 + love * 0.1)) : weaponMaxAmmo; // 装弾数2〜3倍
+        t != AttackType.Melee ? weaponMaxAmmo * (20 + love) / 10 : weaponMaxAmmo; // 装弾数 2+(愛値÷10000)倍=2.1〜3.0倍(整数計算。小数だと 50×2.3 が114になる誤差を避ける)
 
     public override double WeaponRange(double weaponRange, int weaponId, AttackType t, int love) =>
         t == AttackType.Ranged ? MaxShootingRange : weaponRange; // 射撃武器は射程無限

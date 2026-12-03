@@ -17,6 +17,9 @@ internal sealed class AttackSystem
     /// </summary>
     public const int MeleeAbsoluteMinMs = 75;
 
+    /// <summary>待ち時間が「ちょうど0」になったことを小数の誤差で取り違えないための許容(ms)。</summary>
+    private const double TimerEpsilonMs = 1e-6;
+
     private readonly SimContext _c;
     private readonly Survival _survival;
     public AttackSystem(SimContext c, Survival s) { _c = c; _survival = s; }
@@ -25,8 +28,17 @@ internal sealed class AttackSystem
     internal static bool UsesDoubleStrike(CharacterSkill ch, SimWeapon w) =>
         ch.HasMeleeDoubleStrike && w.AttackType == AttackType.Melee && w.MaxAmmo <= 1;
 
-    /// <summary>戦闘で使う最大装弾数。2回攻撃では「1振り目・2振り目」の2発。</summary>
-    internal static int EffectiveMaxAmmo(CharacterSkill ch, SimWeapon w) => UsesDoubleStrike(ch, w) ? 2 : w.MaxAmmo;
+    /// <summary>
+    /// 戦闘で使う最大装弾数。2回攻撃では「1振り目・2振り目」の2発。
+    /// それ以外は、キャラ側の MaxAmmo(ほむら=射撃・爆発の装弾数2〜3倍、リボンほむら=ローズボウ2倍)を通す。
+    /// 黒さやかの MaxAmmo(近接+1)は2回攻撃の専用処理で扱うため、ここでは通さない。
+    /// </summary>
+    internal static int EffectiveMaxAmmo(CharacterSkill ch, SimWeapon w, int love)
+    {
+        if (UsesDoubleStrike(ch, w)) return 2;
+        if (ch.HasMeleeDoubleStrike) return w.MaxAmmo;
+        return Math.Max(1, ch.MaxAmmo(w.MaxAmmo, w.Id, w.AttackType, love));
+    }
 
     public void Reset()
     {
@@ -62,11 +74,13 @@ internal sealed class AttackSystem
         var w = _c.Load.Main;
         int love = _c.Load.Love;
         bool doubleStrike = UsesDoubleStrike(ch, w);
-        p.MaxAmmo = EffectiveMaxAmmo(ch, w);
+        p.MaxAmmo = EffectiveMaxAmmo(ch, w, love);
 
         p.AttackTimerMs -= dtMs;
         if (p.AmmoAnimActive) p.AmmoAnimElapsedMs += dtMs;
-        if (p.AttackTimerMs > 0) return;
+        // ゲームは30FPSのフレーム単位で動くため、待ち時間がちょうど尽きたフレームでは撃たず、次のフレームで撃つ
+        // (300ms=9フレームちょうど → 10フレーム目。小数の誤差で9フレームで撃たないよう、わずかな許容を持たせる)。
+        if (p.AttackTimerMs > -TimerEpsilonMs) return;
 
         // リロード(または近接の一振り間隔)が完了 → 全快
         if (p.Reloading)
