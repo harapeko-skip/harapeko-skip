@@ -31,7 +31,7 @@ public static class TargetFinder
     public const double EnemyHalfHUnits = 10;     // 同(高さ20の半分)
     public const double PlayerHalfHeightUnits = 14;
     public const double AttackMarginPx = 1;       // 食らい判定より攻撃判定がごくわずかに大きい
-    public const double MeleeVerticalOffsetPx = 5; // 近接の縦判定枠を5px上へ補正
+    public const double MeleeVerticalOffsetPx = 11; // 近接の縦判定枠を11px上へ補正(高さ40は変えない。下を6px短く・上を6px長く)
 
     private static bool Overlap(double a0, double a1, double b0, double b1) => a0 <= b1 && b0 <= a1;
 

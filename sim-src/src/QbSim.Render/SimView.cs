@@ -710,7 +710,7 @@ public sealed class SimView
             switch (ef.Type)
             {
                 case AttackType.Melee:
-                    AttackFx.Slash(Frame, clip, ef.Px, ef.Py, ef.WeaponId, f);
+                    AttackFx.Slash(Frame, clip, ef.Px, ef.Py, ef.WeaponId, ef.Region, f);
                     break;
                 case AttackType.Explosive:
                     if (ef.Burst is { } bu) AttackFx.Explosion(Frame, clip, bu.X, bu.Y, bu.Radius, f, ef.Seed);

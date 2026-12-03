@@ -1,8 +1,10 @@
+using QbSim.Core.Combat;
+
 namespace QbSim.Render;
 
 /// <summary>
 /// 攻撃の演出(0.29〜。アニメ調。3種類だけで、武器ごとの違いは位置だけ)。
-///  - 近接: 武器の先端の少し外側を通る、先が細い薄い白の三日月の弧。上から下へ振り下ろす(6コマ)。当たらなくても出る。
+///  - 近接: 武器の先端の少し外側を通る、先が細い薄い水色の弧(攻撃判定の上下に収まる、なだらかな弧)。上から下へ振り下ろす(6コマ)。当たらなくても出る。
 ///  - 射撃: 武器の先端から画面左端までの、細い黄色の線(5コマ)。当たらなくても出る。
 ///  - 爆発: 命中した範囲に、不定形の炎(白→黄→橙→赤の層、火花、煙)(10コマ)。命中したときだけ出る。
 /// 1コマ = ゲームの1フレーム(30FPS = 33.3ms)。計算式は tools/fx_preview(見本画像を作ったPython)と同じ。
@@ -64,29 +66,69 @@ public static class AttackFx
     }
 
     // ---------------------------------------------------------------- 近接 ----
+    /// <summary>斬撃の経路(折れ線)。点の座標、先頭からの道のり、全長。</summary>
+    private readonly record struct SlashPath(double[] X, double[] Y, double[] S, double Total);
+
+    private const int PathSteps = 16;
+
     /// <summary>
-    /// 近接の弧。(px,py)=キャラの中心(画面)、weaponId=武器、f=経過コマ(0〜5)。
-    /// 弧の中心はキャラの手元(中心の6px左)、半径は手元から武器の先端までの距離(36px以上)。先頭が、振り下ろした先端の方向へ、3コマで進む。
+    /// 斬撃の経路。攻撃判定の矩形(rx0,ry0)-(rx1,ry1)に収まる、なだらかな弧。
+    /// 上の端=判定の右上(rx1,ry0) → 左へ膨らんで、判定の左端(rx0)・上から7割の高さが頂点 → 右下へ戻り、(bx,ry1)で終わる。
+    /// 上半分は横半径=(rx1-rx0)・縦半径=高さの7割、下半分は横半径=(bx-rx0)・縦半径=高さの3割の、4分の1楕円をつなぐ(頂点で縦向きの接線がそろうので、折れ目は出ない)。
+    /// inset &gt; 0 は、内側の速度線用(頂点を右へ、上下を内側へ寄せる)。
     /// </summary>
-    public static void Slash(Bitmap d, Clip c, double px, double py, int weaponId, int f)
+    private static SlashPath MakeSlashPath(double rx0, double ry0, double rx1, double ry1, double bx, double inset)
+    {
+        rx0 += inset; ry0 += inset * 0.6; ry1 -= inset * 0.6;
+        double h = ry1 - ry0, cy = ry0 + 0.7 * h, cx = rx1;
+        double a1 = cx - rx0, b1 = cy - ry0, a2 = bx - rx0, b2 = ry1 - cy;
+        int n = PathSteps * 2 + 1;
+        var xs = new double[n]; var ys = new double[n]; var ss = new double[n];
+        for (int i = 0; i <= PathSteps; i++)                       // 上半分: 270° → 180°
+        {
+            double ang = (270 - 90.0 * i / PathSteps) * Math.PI / 180;
+            xs[i] = cx + a1 * Math.Cos(ang); ys[i] = cy + b1 * Math.Sin(ang);
+        }
+        for (int i = 1; i <= PathSteps; i++)                       // 下半分: 180° → 90°
+        {
+            double ang = (180 - 90.0 * i / PathSteps) * Math.PI / 180;
+            xs[PathSteps + i] = bx + a2 * Math.Cos(ang); ys[PathSteps + i] = cy + b2 * Math.Sin(ang);
+        }
+        for (int i = 1; i < n; i++) ss[i] = ss[i - 1] + Math.Sqrt((xs[i] - xs[i - 1]) * (xs[i] - xs[i - 1]) + (ys[i] - ys[i - 1]) * (ys[i] - ys[i - 1]));
+        return new SlashPath(xs, ys, ss, ss[n - 1]);
+    }
+
+    private static (double X, double Y) PointAt(in SlashPath p, double s)
+    {
+        s = Math.Clamp(s, 0, p.Total);
+        int i = 1; while (i < p.S.Length - 1 && p.S[i] < s) i++;
+        double seg = Math.Max(p.S[i] - p.S[i - 1], 1e-6), t = (s - p.S[i - 1]) / seg;
+        return (p.X[i - 1] + (p.X[i] - p.X[i - 1]) * t, p.Y[i - 1] + (p.Y[i] - p.Y[i - 1]) * t);
+    }
+
+    /// <summary>
+    /// 近接の斬撃。(px,py)=キャラの中心(画面)、region=近接の攻撃判定(画面のpx。X0=左端,Y0=上端,X1=右端,Y1=下端)、weaponId=武器、f=経過コマ(0〜5)。
+    /// 弧の高さ=判定の上下、頂点の左右=判定の左端、下の端=武器の先端の位置。先頭が上から下へ、3コマで進む。
+    /// </summary>
+    public static void Slash(Bitmap d, Clip c, double px, double py, int weaponId, AttackRegion region, int f)
     {
         if (f < 0 || f >= SlashFrames) return;
-        double sx = px - 6, sy = py;
+        double rx1 = region.X1, ry0 = region.Y0, ry1 = region.Y1;
+        double rx0 = Math.Min(region.X0, rx1 - 20);                  // 射程が極端に短くても、弧の横幅は20px以上
         var tip = MeleeTipOf(weaponId);
-        double vx = px + tip.X - sx, vy = py + tip.Y - sy;
-        double r = Math.Max(36, Math.Sqrt(vx * vx + vy * vy));
-        double a1 = Mod360(Math.Atan2(vy, vx) * 180 / Math.PI);
-
-        const double sweep = 100, len = 70;
+        double bx = Math.Clamp(px + tip.X, rx0 + 14, rx1 - 4);
         double prog = EaseOut(Math.Min(1.0, (f + 1) / 3.0));
-        double aHead = a1 + sweep * (1 - prog);
         double fade = f <= 2 ? 1.0 : Math.Max(0.0, 1 - (f - 2) / 4.0);
-        Crescent(d, c, sx, sy, r + 3, aHead, len, fade, 13.0, 0.86);              // 本体
-        Crescent(d, c, sx, sy, r - 9, aHead + 8, len * 0.55, fade * 0.8, 5.0, 0.62);   // 速度線(内側)
-        Crescent(d, c, sx, sy, r - 16, aHead + 16, len * 0.38, fade * 0.6, 3.0, 0.5);
-        if (f <= 2)                                                                // 先頭のきらめき
+
+        var main = MakeSlashPath(rx0, ry0, rx1, ry1, bx, 0);
+        Stroke(d, c, main, main.Total * prog, main.Total * 0.8, fade, 11.0, 0.86);                       // 本体
+        var in1 = MakeSlashPath(rx0, ry0, rx1, ry1, bx, 5);
+        Stroke(d, c, in1, in1.Total * prog, in1.Total * 0.5, fade * 0.8, 4.5, 0.62);                    // 速度線(内側)
+        var in2 = MakeSlashPath(rx0, ry0, rx1, ry1, bx, 9);
+        Stroke(d, c, in2, in2.Total * prog, in2.Total * 0.35, fade * 0.6, 3.0, 0.5);
+        if (f <= 2)                                                                                      // 先頭のきらめき
         {
-            double hp = aHead * Math.PI / 180, gx = sx + (r + 4) * Math.Cos(hp), gy = sy + (r + 4) * Math.Sin(hp);
+            var (gx, gy) = PointAt(main, main.Total * prog);
             var (x0, y0, x1, y1) = Box(d, c, gx, gy, 12, 12);
             for (int y = y0; y < y1; y++)
                 for (int x = x0; x < x1; x++)
@@ -98,28 +140,40 @@ public static class AttackFx
         }
     }
 
-    private static void Crescent(Bitmap d, Clip c, double sx, double sy, double rc, double aHead, double len, double fade, double thick, double alpha0)
+    /// <summary>
+    /// 経路に沿った、先が細い線。先頭(道のり sHead)から後ろへ長さ len の範囲に描く。太さは中ほどが最大(thick)、両端は0。
+    /// </summary>
+    private static void Stroke(Bitmap d, Clip c, in SlashPath p, double sHead, double len, double fade, double thick, double alpha0)
     {
-        if (fade <= 0 || rc <= 1) return;
-        double reach = rc + 0.55 * thick + 2;
-        var (x0, y0, x1, y1) = Box(d, c, sx, sy, reach, reach);
+        if (fade <= 0 || len <= 1) return;
+        double minX = double.MaxValue, maxX = double.MinValue, minY = double.MaxValue, maxY = double.MinValue;
+        for (int i = 0; i < p.X.Length; i++)
+        {
+            if (p.X[i] < minX) minX = p.X[i]; if (p.X[i] > maxX) maxX = p.X[i];
+            if (p.Y[i] < minY) minY = p.Y[i]; if (p.Y[i] > maxY) maxY = p.Y[i];
+        }
+        double pad = thick + 3;
+        var (x0, y0, x1, y1) = Box(d, c, (minX + maxX) / 2, (minY + maxY) / 2, (maxX - minX) / 2 + pad, (maxY - minY) / 2 + pad);
         for (int y = y0; y < y1; y++)
             for (int x = x0; x < x1; x++)
             {
-                double dx = x + 0.5 - sx, dy = y + 0.5 - sy, rho = Math.Sqrt(dx * dx + dy * dy);
-                if (rho > reach || rho < rc - 0.45 * thick - 2) continue;
-                double phi = Mod360(Math.Atan2(dy, dx) * 180 / Math.PI);
-                double u = Mod360(phi - aHead) / len;
+                double qx = x + 0.5, qy = y + 0.5, best = double.MaxValue, bestS = 0;
+                for (int i = 1; i < p.X.Length; i++)
+                {
+                    double ax = p.X[i - 1], ay = p.Y[i - 1], vx = p.X[i] - ax, vy = p.Y[i] - ay;
+                    double l2 = vx * vx + vy * vy, t = l2 > 1e-9 ? Clamp01(((qx - ax) * vx + (qy - ay) * vy) / l2) : 0;
+                    double dx = qx - (ax + vx * t), dy = qy - (ay + vy * t), dd = dx * dx + dy * dy;
+                    if (dd < best) { best = dd; bestS = p.S[i - 1] + (p.S[i] - p.S[i - 1]) * t; }
+                }
+                double u = (sHead - bestS) / len;
                 if (u < 0 || u > 1) continue;
                 double s = Math.Pow(Math.Sin(Math.PI * u), 0.75);
                 if (s <= 0.02) continue;
-                double ro = rc + 0.55 * thick * s, ri = rc - 0.45 * thick * s * Math.Pow(s, 0.2);
-                double t = (rho - ri) / Math.Max(ro - ri, 1e-3);
-                double across = Smooth(0.0, 0.6, t) * (1 - 0.25 * Smooth(0.85, 1.0, t));
-                double edge = Clamp01(ro - rho + 0.6) * Clamp01(rho - ri + 0.6);
+                double dist = Math.Sqrt(best), half = 0.5 * thick * s;
                 double along = Math.Sqrt(1 - u);
-                Over(d, c, x, y, alpha0 * fade * across * along * edge, 80, 170, 255);
-                if (s > 0.05) { double q = (rho - ro) / 0.9; Over(d, c, x, y, Math.Exp(-q * q) * along * fade * 0.7, 150, 205, 255); }
+                Over(d, c, x, y, alpha0 * fade * along * Clamp01(half - dist + 0.6), 80, 170, 255);
+                double q = (dist - half) / 0.9;
+                if (s > 0.05) Over(d, c, x, y, Math.Exp(-q * q) * along * fade * 0.5, 150, 205, 255);
             }
     }
 
