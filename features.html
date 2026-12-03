@@ -11,7 +11,7 @@
 <body>
 <canvas id="sparkles" aria-hidden="true"></canvas>
 <header class="site-header">
-  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこぬ</small></span></a>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこ</small></span></a>
   <nav class="site-nav" aria-label="メインメニュー">
     <a href="index.html">トップ</a><a href="features.html" aria-current="page">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="simulator.html">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a>
     <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
@@ -25,7 +25,7 @@
   <p>QBナビィ！でできることを、ひとつずつ紹介します。</p>
 </div>
 <nav class="chips" aria-label="機能の目次">
-  <a href="#f-effect">演出</a><a href="#f-info">ゲーム情報</a><a href="#f-player">プレーヤー</a><a href="#f-record">記録</a><a href="#f-save">設定の保存</a>
+  <a href="#f-effect">演出</a><a href="#f-info">ゲーム情報</a><a href="#f-player">プレーヤー</a><a href="#f-record">記録</a><a href="#f-save">音の設定</a>
 </nav>
 <section class="feature" id="f-effect">
   <div class="shot">
@@ -36,21 +36,21 @@
   <div>
     <span class="f-tag">EFFECT</span>
     <h2>画面を彩る演出<small>(アフターエフェクト版機能)</small></h2>
-    <p>戦闘中のダメージやクリティカル、Wave間のリザルトに合わせて、吹き出しや画面全体の演出を重ねて表示します。</p>
-    <ul class="points"><li>曲名の吹き出しやクリティカルの吹き出しを表示</li><li>形・位置・透過度を設定ウィンドウで調整</li><li>「そのほかの場面」も個別にオン・オフ</li></ul>
+    <p>ダメージの数字が、画面の上で弾けるように飛び出します。特にクリティカルは、星形のバーストと大きな数字で、ひと目で分かります。</p>
+    <ul class="points"><li>クリティカルは、星形のバーストの中に大きな数字で表示</li><li>曲名の吹き出しやWave間のリザルトなど、場面ごとの演出も</li><li>形・位置・透過度を設定ウィンドウで調整、場面ごとにオン・オフ</li></ul>
   </div>
 </section>
 <section class="feature" id="f-info">
   <div class="shot">
     <img class="peek" src="assets/img/chars/homura_4.webp" alt="">
     <div class="shot-bar"><i></i><i></i><i></i></div>
-    <div class="shot-body"><span>画面イメージ準備中</span></div>
+    <div class="shot-body has-img"><button class="zoom" type="button" aria-label="ゲーム情報の画像を拡大する"><img src="assets/img/shots/002_joho.webp" alt="メッセージ欄とWaveのリザルト" loading="lazy"><span class="zoom-hint">クリックで拡大</span></button></div>
   </div>
   <div>
     <span class="f-tag">GAME INFO</span>
-    <h2>ゲーム情報でプレイをサポート</h2>
-    <p>ゲームから得られる情報をもとに、プレイ中に役立つ表示でサポートします。</p>
-    <ul class="points"><li>ダメージやクリティカルの情報を読み取って表示</li><li>敵のおおよその位置を推定して知らせる</li><li>Wave間のリザルトを自動で表示</li></ul>
+    <h2>部屋の様子が、ひと目でわかる</h2>
+    <p>同じ部屋の魔法少女の武器やHP、Waveの進みを、メッセージで知らせます。Waveが終わるたびに、ダメージのランキングもゲーム画面に重ねて表示します。</p>
+    <ul class="points"><li>入室やWaveの進行、在室中の武器とHPを、時刻つきで一覧</li><li>Waveのリザルトに、最大ダメージ・総ダメージ・攻撃数・総ノックバックの上位を表示</li><li>敵のおおよその位置を推定して知らせる</li></ul>
   </div>
 </section>
 <section class="feature" id="f-player">
@@ -83,24 +83,25 @@
   <div class="shot">
     <img class="peek" src="assets/img/chars/madoka_2.webp" alt="">
     <div class="shot-bar"><i></i><i></i><i></i></div>
-    <div class="shot-body has-img"><button class="zoom" type="button" aria-label="設定のまとめ保存の画像を拡大する"><img src="assets/img/shots/005_settei.webp" alt="設定のまとめ保存" loading="lazy"><span class="zoom-hint">クリックで拡大</span></button></div>
+    <div class="shot-body has-img"><button class="zoom" type="button" aria-label="場面ごとの音の設定の画像を拡大する"><img src="assets/img/shots/005_settei.webp" alt="場面ごとの音の設定" loading="lazy"><span class="zoom-hint">クリックで拡大</span></button></div>
   </div>
   <div>
-    <span class="f-tag">SAVE</span>
-    <h2>設定のまとめ保存</h2>
-    <p>凝った設定は、まとめてファイルに保存できます。</p>
-    <ul class="points"><li>設定1・2・3をまとめて保存・読み込み</li><li>別のパソコンへの引っ越しにも便利</li></ul>
+    <span class="f-tag">SOUND</span>
+    <h2>場面ごとの音の設定</h2>
+    <p>入室した人数やWaveの到達、ロビーに戻ったときなど、場面に合わせて好きな曲や音を鳴らせます。</p>
+    <ul class="points"><li>部屋の人数・Waveの到達・契約ノルマの減少・武器での攻撃で音を鳴らす</li><li>Waveの範囲ごとに曲を登録。複数なら、その中からランダムに1曲</li><li>音量はスライダーで調整。右クリックで設定の保存・読み込み</li></ul>
   </div>
 </section>
 <section class="spec">
   <div class="sec-title"><span class="en">SPEC</span><h2>動作環境</h2></div>
   <dl class="spec-card">
     <div class="spec-row"><dt>対応OS</dt><dd>Windows 10 / 11</dd></div>
-    <div class="spec-row"><dt>料金</dt><dd>無料</dd></div>
+    <div class="spec-row"><dt>対象ゲーム</dt><dd>QB狩りオンライン</dd></div>
+    <div class="spec-row"><dt>インストール</dt><dd>不要(zipを展開して起動)</dd></div>
     <div class="spec-row"><dt>最新バージョン</dt><dd>ｖ4.17</dd></div>
   </dl>
 </section>
-<section class="cta"><h2>気になったら、さっそく試そう</h2><p>ダウンロードは無料です。</p><a class="btn" href="download.html">ダウンロードページへ</a><div class="cta-row"><img src="assets/img/chibi/madoka.webp" alt=""><img src="assets/img/chibi/homura.webp" alt=""><img src="assets/img/chibi/aosaya.webp" alt=""><img src="assets/img/chibi/mami.webp" alt=""><img src="assets/img/chibi/oriko.webp" alt=""><img src="assets/img/chibi/kirika.webp" alt=""><img src="assets/img/chibi/yuma.webp" alt=""><img src="assets/img/chibi/nagisa.webp" alt=""></div></section>
+<section class="cta"><h2>気になったら、さっそく試そう</h2><p>魔法少女たちが、画面の中で待っています。</p><a class="btn" href="download.html">ダウンロードページへ</a><div class="cta-row"><img src="assets/img/chibi/madoka.webp" alt=""><img src="assets/img/chibi/homura.webp" alt=""><img src="assets/img/chibi/aosaya.webp" alt=""><img src="assets/img/chibi/mami.webp" alt=""><img src="assets/img/chibi/oriko.webp" alt=""><img src="assets/img/chibi/kirika.webp" alt=""><img src="assets/img/chibi/yuma.webp" alt=""><img src="assets/img/chibi/nagisa.webp" alt=""></div></section>
 </main>
 </div>
 <footer class="site-footer">

@@ -73,15 +73,15 @@ public static class AttackFx
 
     /// <summary>
     /// 斬撃の経路。攻撃判定の矩形(rx0,ry0)-(rx1,ry1)に収まる、なだらかな弧。
-    /// 上の端=判定の右上(rx1,ry0) → 左へ膨らんで、判定の左端(rx0)・上から7割の高さが頂点 → 右下へ戻り、(bx,ry1)で終わる。
-    /// 上半分は横半径=(rx1-rx0)・縦半径=高さの7割、下半分は横半径=(bx-rx0)・縦半径=高さの3割の、4分の1楕円をつなぐ(頂点で縦向きの接線がそろうので、折れ目は出ない)。
+    /// 上の端=判定の右上(rx1,ry0) → 左へ膨らんで、判定の左端(rx0)・上から12割の高さ(判定の下端より下)が頂点 → 右下へ戻り、頂点から高さの3割下の(bx)で終わる。
+    /// 上半分は横半径=(rx1-rx0)・縦半径=高さの12割、下半分は横半径=(bx-rx0)・縦半径=高さの3割の、4分の1楕円をつなぐ(頂点で縦向きの接線がそろうので、折れ目は出ない)。
     /// inset &gt; 0 は、内側の速度線用(頂点を右へ、上下を内側へ寄せる)。
     /// </summary>
     private static SlashPath MakeSlashPath(double rx0, double ry0, double rx1, double ry1, double bx, double inset)
     {
         rx0 += inset; ry0 += inset * 0.6; ry1 -= inset * 0.6;
-        double h = ry1 - ry0, cy = ry0 + 0.7 * h, cx = rx1;
-        double a1 = cx - rx0, b1 = cy - ry0, a2 = bx - rx0, b2 = ry1 - cy;
+        double h = ry1 - ry0, cy = ry0 + 1.2 * h, cx = rx1;                // 頂点は判定の高さの12割(判定の下端より下。振り下ろしの絵は、判定より下まで届く)
+        double a1 = cx - rx0, b1 = cy - ry0, a2 = bx - rx0, b2 = 0.3 * h;     // 下の端は頂点から判定の高さの3割下
         int n = PathSteps * 2 + 1;
         var xs = new double[n]; var ys = new double[n]; var ss = new double[n];
         for (int i = 0; i <= PathSteps; i++)                       // 上半分: 270° → 180°
@@ -108,7 +108,7 @@ public static class AttackFx
 
     /// <summary>
     /// 近接の斬撃。(px,py)=キャラの中心(画面)、region=近接の攻撃判定(画面のpx。X0=左端,Y0=上端,X1=右端,Y1=下端)、weaponId=武器、f=経過コマ(0〜5)。
-    /// 弧の高さ=判定の上下、頂点の左右=判定の左端、下の端=武器の先端の位置。先頭が上から下へ、3コマで進む。
+    /// 弧の上の端=判定の上端、頂点の左右=判定の左端・高さは判定の12割、下の端の左右=武器の先端の位置。先頭が上から下へ、3コマで進む。
     /// </summary>
     public static void Slash(Bitmap d, Clip c, double px, double py, int weaponId, AttackRegion region, int f)
     {

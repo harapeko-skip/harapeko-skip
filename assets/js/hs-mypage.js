@@ -96,7 +96,7 @@
         '<div class="st-card"><span>累計 キル数</span><b>' + HS.num(me.mine.total_kills) + '</b><small>みんなの ' + pc(sh.total_kills) + '</small></div>' +
         '<div class="st-card"><span>累計 スコア</span><b>' + HS.short(me.mine.total_score) + '</b><small>みんなの ' + pc(sh.total_score) + '</small></div>' +
         '<div class="st-card gold"><span>最深 wave</span><b>' + HS.num(me.mine.deepest_wave) + '</b><small>' + (me.share ? HS.dayLabel(sh.day) + ' 時点の割合' : '') + '</small></div></div>' +
-        '<p class="rep-note">「みんなの○%」は、<a href="report.html">みんなの記録</a>（' + (sh.day ? HS.dayLabel(sh.day, true) : '') + 'の集計）の合計に対する、あなたの割合です。</p>';
+        '<p class="rep-note">「みんなの○%」は、<a href="report.html">武器集計データベース</a>（' + (sh.day ? HS.dayLabel(sh.day, true) : '') + 'の集計）の合計に対する、あなたの割合です。</p>';
     } else st.hidden = true;
   }
 
