@@ -31,6 +31,7 @@
 </div>
 <main class="sim-main">
   <div class="sim-note">最初の1回は、素材の読み込みに<b>数十秒</b>かかることがあります(2回目からはブラウザが覚えています)。記録した武器は<b>このブラウザの中</b>に保存されます。パソコンを変える・ブラウザの記録を消すと無くなるので、大事な記録は下の「書き出し」で保存してください。</div>
+  <div id="sim-frame" class="sim-frame">
   <div id="sim-stage" class="sim-stage" aria-label="シミュレーターの画面">
     <canvas id="sim-canvas" width="1320" height="880"></canvas>
     <input id="sim-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" hidden aria-label="名前の入力">
@@ -41,7 +42,13 @@
       <pre></pre>
     </div>
   </div>
-  <p class="sim-rotate">スマホは、横向きにすると大きく表示されます。</p>
+  <button id="btn-full-exit" class="sim-fbtn sim-fexit" type="button" hidden>✕ 全画面を閉じる</button>
+  <button id="btn-zoom-reset" class="sim-fbtn sim-zreset" type="button" hidden>拡大をもどす</button>
+  </div>
+  <p class="sim-rotate">スマホは、横向きにするか「全画面」にすると大きく表示されます。2本指で拡大・移動もできます。</p>
+  <div class="sim-bar">
+    <button id="btn-full" class="btn btn-ghost" type="button" aria-pressed="false">全画面</button>
+  </div>
   <div class="sim-bar sim-touch" aria-label="スマホ用の操作ボタン">
     <button id="btn-right" class="btn btn-ghost tgl" type="button" aria-pressed="false">右クリック</button>
     <button id="btn-shift" class="btn btn-ghost tgl" type="button" aria-pressed="false">Shift</button>
@@ -61,6 +68,8 @@
       <dt>変身・無敵</dt><dd>T キー(なぎさの変身)、I キー(無敵の切り替え)。スマホは画面下のボタン。</dd>
       <dt>右クリック</dt><dd>計算機で、保存枠を空にする・項目を初期値に戻すときに使います。スマホは「右クリック」ボタンを押してからタップします。</dd>
       <dt>Shift</dt><dd>能力値の矢印を10ずつ動かすときに使います。スマホは「Shift」ボタンを押してからタップします。</dd>
+      <dt>全画面</dt><dd>「全画面」ボタンで、シミュレーターだけを画面いっぱいに表示します(スマホは横向きになります)。右上の「全画面を閉じる」か、端末の戻る操作で戻ります。</dd>
+      <dt>拡大・縮小・移動</dt><dd>スマホは、2本指で広げる/つまむと拡大・縮小、2本指のまま動かすと移動します(4倍まで)。左下の「拡大をもどす」で元の大きさに戻ります。1本指は、今までどおりの操作です。</dd>
       <dt>スクロール</dt><dd>マウスのホイール。スマホは計算機の画面を指でなぞります。長押しすると「押しっぱなし」になります。</dd>
     </dl>
     <p class="small">これは個人が制作した非公式のファンメイドツールです。数値はゲーム内の説明と公式のデータをもとにしていますが、ゲーム本体と完全には一致しない場合があります。Windows版(ダウンロード)と同じ計算を使っています。</p>

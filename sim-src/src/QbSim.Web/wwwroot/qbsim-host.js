@@ -46,21 +46,86 @@ async function loadFonts() {
   }));
 }
 
-// ---------- 画面の大きさ ----------
-let cssW = 0, backW = 0, backH = 0, dpr = 1;
+// ---------- 画面の大きさ・全画面・ピンチ(拡大縮小と移動) ----------
+// canvas は、画面の幅に合わせた大きさ(縦横比は固定)。拡大は CSS の transform(左上基準)で行い、細かく見えるよう、拡大率に応じて canvas の中身も細かくする。
+// 全画面は、本物の Fullscreen API(使えない環境は、画面いっぱいに広げるだけ)。1本指は今までどおりの操作、2本指だけが拡大・移動。
+const frame = $('sim-frame');
+let cssW = 0, cssH = 0, backW = 0, backH = 0, dpr = 1, zoomQ = 1, lastFull = false;
+let full = false;                    // 全画面の表示中
+let zoom = 1, panX = 0, panY = 0;    // ピンチの拡大率と、canvas の左上の位置(stage の中での CSS px。0 以下)
+const ZOOM_MAX = 4;
+
+function fitFullSize() {             // 全画面で、画面に収まる最大の幅(縦横比 W:H を保つ)
+  const vw = Math.floor(window.innerWidth), vh = Math.floor(window.innerHeight);
+  let w = vw, h = Math.round(w * H / W);
+  if (h > vh) { h = vh; w = Math.round(h * W / H); }
+  return Math.max(160, w);
+}
+function clampPan() {
+  panX = Math.min(0, Math.max(cssW * (1 - zoom), panX));
+  panY = Math.min(0, Math.max(cssH * (1 - zoom), panY));
+}
+function applyTransform() {
+  canvas.style.transformOrigin = '0 0';
+  canvas.style.transform = (zoom === 1 && panX === 0 && panY === 0) ? '' : 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+  const rb = $('btn-zoom-reset');
+  if (rb) rb.hidden = !(zoom > 1.001);
+}
+function resetZoom() { zoom = 1; panX = 0; panY = 0; applyTransform(); }
 function layout() {
-  const w = Math.max(320, Math.floor(stage.clientWidth));
+  const target = full ? fitFullSize() + 'px' : '';
+  if (stage.style.width !== target) stage.style.width = target;
+  const w = Math.max(160, Math.floor(stage.clientWidth));
   const d = window.devicePixelRatio || 1;
-  if (w === cssW && d === dpr) return;
-  cssW = w; dpr = d;
-  const cssH = Math.round(w * H / W);
+  const zq = Math.ceil(zoom * 4) / 4;
+  if (w === cssW && d === dpr && zq === zoomQ && full === lastFull) return;
+  const wasW = cssW;
+  cssW = w; dpr = d; zoomQ = zq; lastFull = full;
+  cssH = Math.round(w * H / W);
   canvas.style.width = w + 'px';
   canvas.style.height = cssH + 'px';
   stage.style.height = cssH + 'px';
-  backW = Math.round(w * d); backH = Math.round(cssH * d);
+  const res = Math.min(d * zq, 2 * W / w);   // 元の絵は 1320px 幅なので、2倍より細かくしても意味が無い(文字だけは細かくなる)
+  backW = Math.round(w * res); backH = Math.round(cssH * res);
   canvas.width = backW; canvas.height = backH;
+  if (wasW && wasW !== w) { panX = panX * w / wasW; panY = panY * w / wasW; }
+  clampPan(); applyTransform();
 }
 window.addEventListener('resize', layout);
+window.addEventListener('orientationchange', () => setTimeout(layout, 200));
+
+// 全画面
+function setFull(on) {
+  if (on === full) return;
+  full = on;
+  frame.classList.toggle('full', on);
+  document.documentElement.classList.toggle('sim-locked', on);
+  const ex1 = $('btn-full-exit'); if (ex1) ex1.hidden = !on;
+  const fb = $('btn-full'); if (fb) fb.setAttribute('aria-pressed', String(on));
+  resetZoom();
+  layout();
+}
+async function enterFull() {
+  setFull(true);
+  try { if (frame.requestFullscreen) await frame.requestFullscreen({ navigationUI: 'hide' }); } catch (e) { /* 使えない環境(iPhone など)は、画面いっぱいに広げるだけ */ }
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) { /* 横向きに固定できない環境は、そのまま */ }
+}
+function exitFull() {
+  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* 無視 */ }
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  setFull(false);
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && full) {   // 端末の戻る操作などで全画面が解除された
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* 無視 */ }
+    setFull(false);
+  }
+  setTimeout(layout, 100);
+});
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && full && !document.fullscreenElement) exitFull(); });
+$('btn-full')?.addEventListener('click', () => { if (full) exitFull(); else enterFull(); });
+$('btn-full-exit')?.addEventListener('click', exitFull);
+$('btn-zoom-reset')?.addEventListener('click', resetZoom);
 
 // ---------- C# から呼ばれる(描画・保存) ----------
 function present(view, json) {
@@ -87,7 +152,7 @@ function present(view, json) {
     const o = overlays.get(id);
     if (o) ctx.drawImage(o, x, y);
   }
-  syncInput(data.input, backW / W / dpr);
+  syncInput(data.input, cssW / W * zoom);
 }
 
 function rgb(c) { return 'rgb(' + ((c >> 16) & 255) + ',' + ((c >> 8) & 255) + ',' + (c & 255) + ')'; }
@@ -135,10 +200,10 @@ function saveSlots(json) {
 
 // ---------- 名前入力欄(日本語入力のため本物の <input> を重ねる) ----------
 let inputVer = -1, syncing = false;
-function syncInput(info, s /* 画像の1pxが画面の何CSSpxか */) {
+function syncInput(info, s /* 画像の1pxが画面の何CSSpxか(拡大込み) */) {
   if (!info) { if (!input.hidden) { input.hidden = true; if (document.activeElement === input) input.blur(); } return; }
-  input.style.left = (info.x + 4) * s + 'px';
-  input.style.top = info.y * s + 'px';
+  input.style.left = (panX + (info.x + 4) * s) + 'px';   // 拡大・移動した canvas に合わせて動かす
+  input.style.top = (panY + info.y * s) + 'px';
   input.style.width = Math.max(1, (info.w - 8) * s) + 'px';
   input.style.height = info.h * s + 'px';
   input.style.fontSize = info.font * s + 'px';
@@ -166,7 +231,7 @@ const LONGPRESS_MS = 350;  // 計算機で、動かさずに押し続けたら�
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
   if (!ex || failed) return;
-  if (e.pointerType === 'touch') { touchDown(e); return; }
+  if (e.pointerType === 'touch') { pointerTouchDown(e); return; }
   if (e.button !== 0 && e.button !== 2) return;
   e.preventDefault();
   canvas.setPointerCapture(e.pointerId);
@@ -175,13 +240,13 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 canvas.addEventListener('pointermove', (e) => {
   if (!ex || failed) return;
-  if (e.pointerType === 'touch') { touchMove(e); return; }
+  if (e.pointerType === 'touch') { pointerTouchMove(e); return; }
   const [x, y] = toView(e);
   ex.MouseMove(x, y);
 });
 function pointerEnd(e) {
   if (!ex || failed) return;
-  if (e.pointerType === 'touch') { touchEnd(e); return; }
+  if (e.pointerType === 'touch') { pointerTouchEnd(e); return; }
   ex.MouseUp();
 }
 canvas.addEventListener('pointerup', pointerEnd);
@@ -193,6 +258,60 @@ canvas.addEventListener('wheel', (e) => {
   const [x, y] = toView(e);
   ex.MouseWheel(x, y, e.deltaY < 0 ? 120 : -120);
 }, { passive: false });
+
+// ---- 2本指のピンチ(拡大縮小)と移動。1本指は、下の touchDown / touchMove / touchEnd(今までの操作)へ渡す ----
+const pointers = new Map();     // 画面に触れている指(pointerId → {x, y})
+let gesture = null;             // ピンチ中の状態
+let afterGesture = false;       // ピンチのあと、指が全部離れるまでは、操作として受け付けない(残った1本の指でタップ扱いにしない)
+function cancelTouch() {        // 押しかけていた1本指の操作を、取り消す(十字キーの押しっぱなしも離す)
+  if (!touch) return;
+  const t = touch; touch = null;
+  clearTimeout(t.timer);
+  if (t.down) ex.MouseUp();
+}
+function stagePoint(p) {
+  const r = stage.getBoundingClientRect();
+  return [p.x - r.left - stage.clientLeft, p.y - r.top - stage.clientTop];
+}
+function startGesture() {
+  const [a, b] = Array.from(pointers.values());
+  const [ax, ay] = stagePoint(a), [bx, by] = stagePoint(b);
+  gesture = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom, px0: panX, py0: panY, cx0: (ax + bx) / 2, cy0: (ay + by) / 2 };
+}
+function updateGesture() {
+  const [a, b] = Array.from(pointers.values());
+  const [ax, ay] = stagePoint(a), [bx, by] = stagePoint(b);
+  const cx = (ax + bx) / 2, cy = (ay + by) / 2;
+  const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+  const z = Math.min(ZOOM_MAX, Math.max(1, gesture.z0 * d / gesture.d0));
+  const ix = (gesture.cx0 - gesture.px0) / gesture.z0, iy = (gesture.cy0 - gesture.py0) / gesture.z0;   // 指の中心の下にあった絵の点
+  zoom = z; panX = cx - ix * z; panY = cy - iy * z;   // その点が、指の中心の下に有り続けるようにする(移動も同時)
+  clampPan(); applyTransform();
+}
+function pointerTouchDown(e) {
+  e.preventDefault();
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size >= 2) {
+    cancelTouch(); afterGesture = true;
+    startGesture();
+    return;
+  }
+  if (afterGesture) return;
+  touchDown(e);
+}
+function pointerTouchMove(e) {
+  const p = pointers.get(e.pointerId);
+  if (p) { p.x = e.clientX; p.y = e.clientY; }
+  if (gesture && pointers.size >= 2) { updateGesture(); return; }
+  if (afterGesture) return;
+  touchMove(e);
+}
+function pointerTouchEnd(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size >= 2) startGesture(); else gesture = null;
+  if (pointers.size === 0) afterGesture = false;
+  touchEnd(e);   // 操作中の指(touch)が無ければ、何もしない
+}
 
 function touchDown(e) {
   if (touch) return;

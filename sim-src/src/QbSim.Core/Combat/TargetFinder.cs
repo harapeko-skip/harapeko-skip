@@ -20,7 +20,7 @@ public sealed class TargetResult<T> where T : class
 /// 攻撃範囲の判定(戦闘.txt準拠、Python版 combat.find_targets の移植)。
 /// 座標はすべて「戦闘座標」(1ゲーム単位=1px、x は左が小さい向き)。
 ///   近接: 足元から左方向+上40単位の矩形。射撃: 射程に関係なく左端までの直線(1+貫通体まで)。
-///   爆発: 同じ直線+命中位置に爆風(範囲値の半径)。直線上に敵がいなければ爆風なし。
+///   爆発: 同じ直線+命中位置に爆風(範囲値を一辺とする正方形=範囲40なら上下左右に20ずつ。敵の当たり判定と重なれば巻き込む)。直線上に敵がいなければ爆風なし。
 /// </summary>
 public static class TargetFinder
 {
@@ -72,7 +72,7 @@ public static class TargetFinder
 
         // 爆発: 直線上の最初の敵に命中→その位置に爆風。pierce>0(メガネほむら)は貫通した敵ごとに爆風。
         if (onLine.Count == 0) return new TargetResult<T> { Region = region };
-        double radius = areaUnits * PxPerUnit;
+        double blastHalf = areaUnits * PxPerUnit / 2;    // v0.30 browser: half of the side of the square blast
         var detonations = pierce > 0 ? onLine.Take(pierce).ToList() : onLine.Take(1).ToList();
         var ordered = new List<T>();
         var seen = new HashSet<T>(ReferenceEqualityComparer.Instance as IEqualityComparer<T>);
@@ -80,10 +80,14 @@ public static class TargetFinder
         for (int tierIdx = 0; tierIdx < detonations.Count; tierIdx++)
         {
             var (anchor, bx, by) = detonations[tierIdx];
+            // v0.30 browser: the blast is a square centered on the hit point, 範囲 across (範囲40 = 20 up / down / left / right: 40 x 40).
+            // An enemy is in it when its hit box (28 x 20) overlaps the square. (The old rule was a circle of radius 範囲 on the enemy's center.)
             var hits = enemies
-                .Select(t => (t.Enemy, Dist: Math.Sqrt(Math.Pow(t.Px - bx, 2) + Math.Pow(t.Py - by, 2))))
-                .Where(t => t.Dist <= radius + hw / 2)
+                .Select(t => (t.Enemy, t.Px, t.Py, Dist: Math.Sqrt(Math.Pow(t.Px - bx, 2) + Math.Pow(t.Py - by, 2))))
+                .Where(t => Overlap(t.Px - hw, t.Px + hw, bx - blastHalf, bx + blastHalf)
+                         && Overlap(t.Py - hh, t.Py + hh, by - blastHalf, by + blastHalf))
                 .OrderBy(t => t.Dist)
+                .Select(t => (t.Enemy, t.Dist))
                 .ToList();
             if (hits.All(h => !ReferenceEquals(h.Enemy, anchor)))
                 hits.Insert(0, (anchor, 0.0)); // 直撃した本人は範囲がごく小さくても必ず含める
@@ -99,7 +103,7 @@ public static class TargetFinder
         return new TargetResult<T>
         {
             Targets = ordered,
-            Burst = new Burst(detonations[0].Px, detonations[0].Py, radius),
+            Burst = new Burst(detonations[0].Px, detonations[0].Py, blastHalf),   // v0.30 browser: drawn as big as the blast (the square's half side = the radius of the drawing)
             Region = region,
             Tiers = tiers,
         };

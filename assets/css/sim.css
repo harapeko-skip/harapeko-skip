@@ -27,3 +27,12 @@
 .sim-help h2 { font-size: 18px; margin: 0 0 10px; }
 .sim-help .small { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.7; }
 @media (max-width: 640px) { .sim-help dl { grid-template-columns: 1fr; } .sim-help dd { margin-bottom: 6px; } }
+/* 全画面・拡大(スマホ向けの改善) */
+.sim-frame { position: relative; }
+.sim-frame.full { position: fixed; inset: 0; z-index: 10000; width: 100vw; height: 100vh; height: 100dvh; background: #000; display: flex; align-items: center; justify-content: center; }
+.sim-frame.full .sim-stage { flex: none; border: 0; border-radius: 0; box-shadow: none; min-height: 0; }
+html.sim-locked, html.sim-locked body { overflow: hidden; }
+.sim-fbtn { position: absolute; z-index: 5; border: 2px solid rgba(255,255,255,.7); background: rgba(29,20,48,.78); color: #fff; font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1; padding: 10px 14px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sim-fexit { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
+.sim-zreset { bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); }
+.sim-fbtn[hidden] { display: none !important; }
