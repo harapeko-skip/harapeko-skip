@@ -39,9 +39,14 @@ jobs:
         continue-on-error: true   # 入れられなくても、次のビルドがAOTなしに切り替わる
         run: |
           set -x
-          dotnet workload restore sim-src/src/QbSim.Web || true
-          dotnet workload install wasm-tools-net10 || dotnet workload install wasm-tools || true
-          dotnet workload list
+          mkdir -p diag
+          {
+            dotnet --version
+            dotnet workload restore sim-src/src/QbSim.Web || true
+            dotnet workload install wasm-tools-net10 || dotnet workload install wasm-tools || true
+            dotnet workload list
+          } 2>&1 | tee diag/workload.log
+          { echo '### AOT用ワークロード'; echo '```'; tail -n 40 diag/workload.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: シミュレーターをビルド
         id: simbuild
@@ -51,7 +56,16 @@ jobs:
           python3 sim-src/tools/web_pack_assets.py
           AOT=true
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.aot }}" != "true" ]; then AOT=false; fi
-          if ! dotnet publish sim-src/src/QbSim.Web -c Release -o sim-out -p:AotBuild=$AOT; then
+          mkdir -p diag
+          set +e
+          dotnet publish sim-src/src/QbSim.Web -c Release -o sim-out -p:AotBuild=$AOT 2>&1 | tee diag/publish1.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$RC" != "0" ]; then
+            # 失敗の原因が、Annotations と Summary にそのまま出るようにする
+            MSG=$(grep -E "error|NETSDK|MSB[0-9]+|emcc|wasm-ld|workload" diag/publish1.log | grep -v "0 Error" | head -n 12 | cut -c1-300 | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=AOT失敗の原因(先頭の12行)::${MSG}"
+            { echo '### AOTビルドの失敗(最後の80行)'; echo '```'; tail -n 80 diag/publish1.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             # AOTのビルドに失敗したときは、AOTなしで作り直す(動くものを優先する)
             echo "::warning::AOTビルドに失敗したので、AOTなしでビルドし直します。"
             rm -rf sim-out
@@ -66,12 +80,20 @@ jobs:
           test -f sim-bundle/assets.zip
           du -sh sim-bundle
 
+      - name: ビルドのログを保存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-diag
+          path: diag
+          if-no-files-found: ignore
+
       - name: サイトを組み立てる
         run: |
           set -eux
           mkdir _site
           # サイトのファイルだけをコピー(ソース・設定・生成物は含めない)
-          rsync -a --exclude='.git' --exclude='.github' --exclude='sim-src' --exclude='sim-out' --exclude='sim-bundle' --exclude='_site' --exclude='*.md' ./ _site/
+          rsync -a --exclude='.git' --exclude='.github' --exclude='sim-src' --exclude='sim-out' --exclude='sim-bundle' --exclude='diag' --exclude='_site' --exclude='*.md' ./ _site/
           if [ "${{ steps.simbuild.outcome }}" = "success" ]; then
             mkdir _site/sim
             cp -r sim-bundle/. _site/sim/
