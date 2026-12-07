@@ -79,6 +79,15 @@ jobs:
           test -f sim-bundle/qbsim-host.js
           test -f sim-bundle/assets.zip
           du -sh sim-bundle
+          # AOTが本当に効いたかの手がかり(Summaryに出す)。AOTが効くと、wasm のサイズが大きくなる
+          {
+            echo "### 公開物のサイズ(AOT=$AOT, 失敗=$RC)"
+            echo '```'
+            ls -lS sim-bundle/_framework 2>/dev/null | head -n 15
+            echo '--- publish log の AOT 関連の行数:' $(grep -ci "aot" diag/publish1.log || true)
+            grep -i -E "aot|emcc|wasm-opt|Compiling" diag/publish1.log | head -n 8 | cut -c1-200 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: ビルドのログを保存
         if: always()
