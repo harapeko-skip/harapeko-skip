@@ -27,7 +27,7 @@ public sealed partial class CalcView
     private void TipClick() { _tipSuppressed = true; }
 
     /// <summary>マウスがウィンドウの外へ出た。</summary>
-    public void MouseLeave() { _tipSlot = 0; _tipMs = 0; }
+    public void MouseLeave() { _dirty = true; _tipSlot = 0; _tipMs = 0; }
 
     private void TipUpdate(double dtMs)
     {

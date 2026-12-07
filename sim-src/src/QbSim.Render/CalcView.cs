@@ -147,6 +147,7 @@ public sealed partial class CalcView
 
     public WindowAction MouseDown(int x, int y, bool right = false)
     {
+        _dirty = true;
         _notice = null;
         // ダイアログが開いている間は、背景への操作をすべて受け止める(Python版と同じ疑似モーダル)
         if (_dlg != Dlg.None) { DialogMouseDown(x, y, right); return WindowAction.None; }
@@ -196,7 +197,7 @@ public sealed partial class CalcView
         return WindowAction.Drag;
     }
 
-    public void MouseUp() { _holdDir = 0; if (_dlg != Dlg.None) DialogMouseUp(); }
+    public void MouseUp() { _dirty = true; _holdDir = 0; if (_dlg != Dlg.None) DialogMouseUp(); }
 
     /// <summary>経過時間(ms)を渡す。一覧の▲▼の押しっぱなしスクロールに使う。</summary>
     public void Update(double dtMs)
@@ -210,6 +211,7 @@ public sealed partial class CalcView
 
     public void MouseMove(int x, int y)
     {
+        _dirty = true;
         if (_dlg != Dlg.None) { DialogMouseMove(x, y); return; }
         TipMove(x, y);
         _hoverRow = -1;
@@ -218,6 +220,7 @@ public sealed partial class CalcView
 
     public void MouseWheel(int x, int y, int delta)
     {
+        _dirty = true;
         if (_dlg != Dlg.None) return;
         int dir = delta > 0 ? -1 : 1;
         if (_open != null && _popup is { } pr && In(pr, x, y)) { ScrollList(dir); return; }
@@ -247,6 +250,18 @@ public sealed partial class CalcView
         _bodyScroll = Math.Clamp(_bodyScroll + dir * ScrollStep, 0, Math.Max(0, _contentBottom - ViewTop - ViewH));
 
     // ================== 描画 ==================
+    // 軽量化: 操作も時間経過による変化も無いフレームは、描き直さない(スマホの発熱・電池の節約)。
+    // 画面が変わりうるのは、①入力(マウス・ホイール・入力欄)があったとき ②ダイアログが開いている間 ③▲▼の押しっぱなしの間 ④保存枠の吹き出しが出る頃(ホバー0.3秒)
+    private bool _dirty = true;
+
+    /// <summary>このフレームで描き直す必要があるか(呼ぶと、入力による「変わった」の印は消える)。</summary>
+    public bool ConsumeRenderNeed()
+    {
+        bool need = _dirty || _dlg != Dlg.None || _holdDir != 0 || (_tipSlot > 0 && !_tipSuppressed && _tipMs < TipDelayMs + 150);
+        _dirty = false;
+        return need;
+    }
+
     public void Render()
     {
         Frame.CopyFrom(_bg);

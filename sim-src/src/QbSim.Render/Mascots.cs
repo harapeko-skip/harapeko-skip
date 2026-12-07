@@ -110,6 +110,8 @@ public sealed class MascotAnimator
     }
 
     public string Clip => _clip;
+    /// <summary>いま表示しているコマの番号(描画の使い回しの判定に使う)。</summary>
+    public int FrameIndex => _idx;
     public void SetClip(string name, bool loop = true, Action? onFinish = null) { _clip = name; _idx = 0; _loop = loop; _onFinish = onFinish; }
     public void Start() { _running = true; _acc = 0; Tick(); }
 

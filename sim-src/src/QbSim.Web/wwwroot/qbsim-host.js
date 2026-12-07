@@ -733,7 +733,10 @@ async function boot() {
     last = now;
     const t0 = performance.now();
     presentMs = 0; ph.copy = 0; ph.gl = 0; ph.ovl = 0;
-    try { ex.Tick(dt, heldMask(), fineHeld()); } catch (err) { fail(err); return; }
+    try {
+      if (overlayDirty || inputDirty) ex.ForceRedraw();   // 大きさ・拡大の変更などで、文字の層や入力欄を描き直す必要があるとき(C#は、変化が無い計算機のフレームの表示更新を省くため)
+      ex.Tick(dt, heldMask(), fineHeld());
+    } catch (err) { fail(err); return; }
     const cost = performance.now() - t0;
     costAvg = frames++ === 0 ? cost : costAvg * 0.9 + cost * 0.1;
     if (frames > 8) {

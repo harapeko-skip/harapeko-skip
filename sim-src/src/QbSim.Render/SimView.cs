@@ -527,13 +527,43 @@ public sealed class SimView
     public void Render()
     {
         Perf.Begin();
-        Frame.CopyFrom(_bg);
         Texts.Clear();
         Overlays.Clear();
+
+        // 軽量化: 「背景 → マスコット → スロットの数字 → ちび絵・名前・顔の星」は、見た目が変わったときだけ描き直し、
+        // 変わらないフレームは、前に描いた結果(_staticCache)をそのままコピーする(描く順番は従来と同じ)
+        int showId = _hoverChar >= 0 ? _hoverChar : SelectedCharId;
+        string showStem = _stemById[showId];
+        if (_chibiShownId != showId) { _chibiShownId = showId; _slideStartMs = _uiMs; } // 別のキャラに切り替わったらスライドイン
+        int step = Math.Min(ChibiSlideSteps, (int)((_uiMs - _slideStartMs) / ChibiSlideStepMs));
+        int slotMask = 0;
+        for (int i = 1; i <= 7; i++) if (_slots.ContainsKey(i)) slotMask |= 1 << i;
+        var staticKey = (_mascots.Yuyuma.Clip, _mascots.Yuyuma.FrameIndex, _mascots.Biibii.Clip, _mascots.Biibii.FrameIndex,
+                   showId, SelectedCharId, _hoverChar >= 0 && _hoverChar != SelectedCharId ? _hoverChar : -1, step, slotMask);
+        if (_staticKey is not { } sk || !sk.Equals(staticKey))
+        {
+            Frame.CopyFrom(_bg);
+            _mascots.Draw(Frame);
+            DrawSlotGlyphs();
+            if (_a.Chibi(showStem) is { } chibi)
+            {
+                // 右の枠壁から左へ滑って登場(11段階・200ms)。枠壁(x=847)より右は見せない
+                int dx = (int)(ChibiSlideStartDx * (1 - step / (double)ChibiSlideSteps));
+                Frame.Blit(chibi.Img, chibi.X + dx, chibi.Y, int.MinValue, ChibiClipRightX);
+            }
+            if (_a.Name(showStem) is { } name) Frame.Blit(name.Img, name.X, name.Y);
+            var star = _a.Layer("017_madoka_hosi.png").Img;
+            var (sx, sy) = FacePos(SelectedCharId);
+            Frame.BlitCentered(star, sx + FaceIcon * 0.32, sy - FaceIcon * 0.32);
+            if (_hoverChar >= 0 && _hoverChar != SelectedCharId)
+            { var (hx, hy) = FacePos(_hoverChar); Frame.BlitCentered(star, hx + FaceIcon * 0.32, hy - FaceIcon * 0.32); }
+            _staticCache.CopyFrom(Frame);
+            _staticKey = staticKey;
+        }
+        else Frame.CopyFrom(_staticCache);
         Perf.Lap(2);
-        _mascots.Draw(Frame);
-        Texts.AddRange(_mascots.Texts());
         Perf.Lap(3);
+        Texts.AddRange(_mascots.Texts());
         double now = Sim.NowMs;
         var p = Sim.Player;
 
@@ -548,26 +578,7 @@ public sealed class SimView
         }
         Texts.Add(new TextItem(MainLabel(), 234, 226, TextAnchor.Left, 21, true, 0x000000, 1.0, 0xFFFFFF));
         Texts.Add(new TextItem(SubLabel(), 256, 271, TextAnchor.Left, 21, true, 0x000000, 1.0, 0xFFFFFF));
-        DrawSlots();
-
-        // 選択中のキャラ(ちび絵・名前・顔の星)
-        string stem = _stemById[SelectedCharId];
-        int showId = _hoverChar >= 0 ? _hoverChar : SelectedCharId;
-        string showStem = _stemById[showId];
-        if (_chibiShownId != showId) { _chibiShownId = showId; _slideStartMs = _uiMs; } // 別のキャラに切り替わったらスライドイン
-        if (_a.Chibi(showStem) is { } chibi)
-        {
-            // 右の枠壁から左へ滑って登場(11段階・200ms)。枠壁(x=847)より右は見せない
-            int step = Math.Min(ChibiSlideSteps, (int)((_uiMs - _slideStartMs) / ChibiSlideStepMs));
-            int dx = (int)(ChibiSlideStartDx * (1 - step / (double)ChibiSlideSteps));
-            Frame.Blit(chibi.Img, chibi.X + dx, chibi.Y, int.MinValue, ChibiClipRightX);
-        }
-        if (_a.Name(showStem) is { } name) Frame.Blit(name.Img, name.X, name.Y);
-        var star = _a.Layer("017_madoka_hosi.png").Img;
-        var (sx, sy) = FacePos(SelectedCharId);
-        Frame.BlitCentered(star, sx + FaceIcon * 0.32, sy - FaceIcon * 0.32);
-        if (_hoverChar >= 0 && _hoverChar != SelectedCharId)
-        { var (hx, hy) = FacePos(_hoverChar); Frame.BlitCentered(star, hx + FaceIcon * 0.32, hy - FaceIcon * 0.32); }
+        AddSlotStars();
 
         Perf.Lap(4);
         DrawField(now);
@@ -585,7 +596,11 @@ public sealed class SimView
         Perf.Lap(8);
     }
 
-    private void DrawSlots()
+    /// <summary>描いた「背景〜顔の星」の使い回し用(Render の先頭を参照)。</summary>
+    private readonly Bitmap _staticCache = new(W, H);
+    private (string, int, string, int, int, int, int, int, int)? _staticKey;
+
+    private void DrawSlotGlyphs()
     {
         for (int i = 1; i <= 7; i++)
         {
@@ -594,6 +609,10 @@ public sealed class SimView
             Frame.BlitCentered(g, cx, SlotMainY);
             Frame.BlitCentered(g, cx, SlotSubY);
         }
+    }
+
+    private void AddSlotStars()
+    {
         // 星: 選択中のスロットと、ホバー中のスロット(星は番号の右上の角に付く)
         // 星は文字(武器名)より手前に出したいので、画像には描かず Overlays に積む(ホストが文字の後に描く)
         void Star(int idx, int y) => Overlays.Add((_slotStar, SlotX0 + (idx - 1) * SlotPitch + SlotGlyphW / 2.0 - _slotStar.W / 2.0, y - SlotGlyphH / 2.0 - _slotStar.H / 2.0));

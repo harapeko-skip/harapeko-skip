@@ -21,6 +21,10 @@ public sealed class Shell
     /// <summary>保存した武器の記録(Web版が保存イベントを受けるため公開)。</summary>
     public SlotStore Store => _store;
 
+    /// <summary>直前の Update で、画面(Frame・Texts)が描き直されたか。計算機は、変化が無いフレームは描き直さない(ホストは、描き直されなかったら表示の更新を省いてよい)。</summary>
+    public bool Changed { get; private set; } = true;
+    private bool _forceRender = true;
+
     public Bitmap Frame => InCalculator ? _calc.Frame : _sim.Frame;
     public List<TextItem> Texts => InCalculator ? _calc.Texts : _sim.Texts;
     private static readonly List<(Bitmap Img, double X, double Y)> NoOverlays = new();
@@ -63,10 +67,13 @@ public sealed class Shell
             Perf.Begin();
             _calc.Update(realDtMs);
             Perf.Lap(0);
-            _calc.Render();
+            bool need = _calc.ConsumeRenderNeed() || _forceRender;
+            _forceRender = false;
+            if (need) _calc.Render();
+            Changed = need;
             Perf.Lap(9);
         }
-        else _sim.Update(realDtMs);
+        else { _sim.Update(realDtMs); Changed = true; }
     }
 
     public WindowAction MouseDown(int x, int y, bool right = false, bool shift = false)
@@ -97,6 +104,7 @@ public sealed class Shell
         if (calculator) _store.Load();      // 別のプログラムで書き換えられていても最新を見る
         else _sim.ReloadSlots();            // 計算機で記録した武器を反映
         InCalculator = calculator;
+        _forceRender = true;                // 画面を切り替えた直後は、必ず1回、表示を更新させる
         if (calculator) _calc.Render(); else _sim.Render();
     }
 }

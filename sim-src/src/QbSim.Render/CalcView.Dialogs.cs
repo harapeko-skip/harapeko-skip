@@ -138,13 +138,14 @@ public sealed partial class CalcView
     /// <summary>ホストの入力欄の文字が変わった。何か入力されたら、薄い初期名は消える。</summary>
     public void SetInputText(string text)
     {
+        _dirty = true;
         _input = text;
         if (text.Length > 0) _showPlaceholder = false;
         _dlgError = null;
     }
 
     /// <summary>入力欄がクリックされた。薄い初期名は消えて、空の入力欄になる。</summary>
-    public void InputClicked() => _showPlaceholder = false;
+    public void InputClicked() { _dirty = true; _showPlaceholder = false; }
 
     // ================== 入力 ==================
     private IEnumerable<LItem> DialogItems => _lay!.Items;

@@ -22,6 +22,8 @@ with zipfile.ZipFile(zpath, 'w') as z:
             for fn in sorted(fns):
                 if fn == 'golden.json' or fn.startswith('golden_'):
                     continue
+                if dp.endswith(os.path.join('simulator_gui', 'font')) and fn.endswith('.ttf') and fn != 'けいなん丸ポップ体JP.ttf':
+                    continue                               # 文字化けした名前の複製フォント(同じ内容)は入れない
                 full = os.path.join(dp, fn)
                 arc = os.path.relpath(full, root).replace(os.sep, '/')
                 zi = zipfile.ZipInfo(arc, date_time=(2026, 1, 1, 0, 0, 0))

@@ -69,6 +69,12 @@ public static partial class WebHost
     }
 
     // ---------- 毎フレーム ----------
+    private static bool _forcePresent = true;
+
+    /// <summary>JavaScript 側の事情(画面の大きさが変わって文字の層が消えた、など)で、次のTickは必ず表示を更新する。</summary>
+    [JSExport]
+    public static void ForceRedraw() => _forcePresent = true;
+
     /// <param name="dtMs">前のフレームからの実時間(ms)</param>
     /// <param name="heldDirs">押されている矢印キー(Left=1 Right=2 Up=4 Down=8)</param>
     /// <param name="fine">Shift/Ctrlが押されている(押すたびに1歩だけ動く)</param>
@@ -91,6 +97,12 @@ public static partial class WebHost
         long t0 = Perf.Now();
         shell.Update(dtMs);
         long t1 = Perf.Now();
+        if (!shell.Changed && !_forcePresent)      // 計算機で変化が無いフレーム: JSON作成も表示の更新も省く(画面は前のまま)
+        {
+            Perf.Ms[10] = (t1 - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            return;
+        }
+        _forcePresent = false;
         string json = BuildJson(shell);
         long t2 = Perf.Now();
         Present(shell.Frame.Px, json);
