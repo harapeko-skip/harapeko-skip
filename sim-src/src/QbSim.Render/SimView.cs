@@ -591,12 +591,15 @@ public sealed class SimView
     private void DrawField(double now)
     {
         var p = Sim.Player;
-        string spriteDir = Path.Combine(_a.Root, "sprites");
+        string spriteDir = _spriteDir ??= Path.Combine(_a.Root, "sprites");
 
         // 敵(窓の中だけ表示。窓の右端を通過する間は右側から消える)
         if (Sim.Waves is { } waves && Sim.InBattle)
         {
-            var qb = _a.Sprite(Path.Combine(spriteDir, "characters", ((int)(waves.TotalElapsedMs / 200) % 2 == 0) ? "qb_a.png" : "qb_b.png"), SpriteScale);
+            bool qbA = (int)(waves.TotalElapsedMs / 200) % 2 == 0;
+            var qb = qbA
+                ? (_qbA ??= _a.Sprite(Path.Combine(spriteDir, "characters", "qb_a.png"), SpriteScale))
+                : (_qbB ??= _a.Sprite(Path.Combine(spriteDir, "characters", "qb_b.png"), SpriteScale));
             foreach (var e in waves.Enemies)
             {
                 int px = Arena.FieldXToPx(e.X), py = Arena.EnemyLaneY(e.Id);
@@ -616,9 +619,9 @@ public sealed class SimView
         bool moving = Sim.IsMoving;
         string variant = moving && ((int)(now / 150) % 2 == 1) ? "b" : "a";
         bool darken = Sim.IsPostRecoveryInvincible && ((int)(now / 133) % 2 == 1);
-        string key = WeaponMotion.CharSprite[SelectedCharId];
         if (p.Hp <= 0)
         {
+            string key = WeaponMotion.CharSprite[SelectedCharId];
             string gem = Path.Combine(spriteDir, "misc", $"gem_{key}.png");
             if (_a.Exists(gem)) Frame.BlitCentered(_a.Sprite(gem, SpriteScale, false), ppx, ppy);
             return;
@@ -626,30 +629,45 @@ public sealed class SimView
         var w = Sim.Loadout.Main;
         int angle = WeaponMotion.Angle(_swingType, now - _swingStartMs);
         if (w.AttackType != AttackType.Melee) angle = angle == 5 ? 5 : 0;
-        string? fn = WeaponMotion.FileName(SelectedCharId, w.Id, angle, variant);
+        // 画像の特定(ファイル名の組み立て・存在確認)は、同じ条件なら毎フレームやり直さない
+        Frame.BlitCentered(PlayerSprite(spriteDir, w.Id, angle, variant == "b", darken, p.NagisaTransformed), ppx, ppy);
+    }
+
+    private string? _spriteDir;
+    private Bitmap? _qbA, _qbB, _hpBarImg, _ammoBarImg;
+    private readonly Dictionary<(int Char, int Weapon, int Angle, bool B, bool Dark, bool Nagisa), Bitmap> _playerSprites = new();
+
+    private Bitmap PlayerSprite(string spriteDir, int weaponId, int angle, bool walkB, bool darken, bool nagisa)
+    {
+        var k = (SelectedCharId, weaponId, angle, walkB, darken, nagisa);
+        if (_playerSprites.TryGetValue(k, out var hit)) return hit;
+        string variant = walkB ? "b" : "a";
+        string? fn = WeaponMotion.FileName(SelectedCharId, weaponId, angle, variant);
         string? path = fn == null ? null : Path.Combine(spriteDir, "weapons_motion", fn);
+        Bitmap bmp;
         if (path != null && _a.Exists(path))
-            Frame.BlitCentered(_a.Sprite(path, 1, darken), ppx, ppy);
+            bmp = _a.Sprite(path, 1, darken);
         else
         {
-            string sk = SelectedCharId == 48 && p.NagisaTransformed ? "nagisa_bebe" : key;
-            Frame.BlitCentered(_a.Sprite(Path.Combine(spriteDir, "characters", $"{sk}_{variant}.png"), SpriteScale, darken), ppx, ppy);
+            string key = WeaponMotion.CharSprite[SelectedCharId];
+            string sk = SelectedCharId == 48 && nagisa ? "nagisa_bebe" : key;
+            bmp = _a.Sprite(Path.Combine(spriteDir, "characters", $"{sk}_{variant}.png"), SpriteScale, darken);
         }
+        return _playerSprites[k] = bmp;
     }
 
     private void DrawBars()
     {
         var p = Sim.Player;
-        string hud = Path.Combine(_a.Root, "sprites", "hud");
-        var hp = _a.Load(Path.Combine(hud, "hp_bar.png"));
-        var ammo = _a.Load(Path.Combine(hud, "ammo_bar.png"));
+        var hp = _hpBarImg ??= _a.Load(Path.Combine(_a.Root, "sprites", "hud", "hp_bar.png"));
+        var ammo = _ammoBarImg ??= _a.Load(Path.Combine(_a.Root, "sprites", "hud", "ammo_bar.png"));
         int hw = Math.Max(0, (int)Math.Round(hp.W * Sim.HpBarRatio));
         int aw = Math.Max(0, (int)Math.Round(ammo.W * Sim.AmmoBarRatio));
         // 背景の溝(暗色)→ 色の付いた部分
         Frame.FillRect(HpBarX, HpBarY, HpBarX + BarW, HpBarY + BarH, 90, 90, 90, 120);
         Frame.FillRect(HpBarX, AmmoBarY, HpBarX + BarW, AmmoBarY + BarH, 90, 90, 90, 120);
-        if (hw > 0) Frame.Blit(hp.Crop(0, 0, hw, hp.H), HpBarX, HpBarY);
-        if (aw > 0) Frame.Blit(ammo.Crop(0, 0, aw, ammo.H), HpBarX, AmmoBarY);
+        if (hw > 0) Frame.BlitRegion(hp, 0, 0, Math.Min(hw, hp.W), hp.H, HpBarX, HpBarY);       // 毎フレームCropで新しい画像を作らない
+        if (aw > 0) Frame.BlitRegion(ammo, 0, 0, Math.Min(aw, ammo.W), ammo.H, HpBarX, AmmoBarY);
         if (!_face36.TryGetValue(SelectedCharId, out var f36) && _a.Face(_stemById[SelectedCharId]) is { } f)
             _face36[SelectedCharId] = f36 = f.ResizeBox(36, 36);
         if (f36 != null) Frame.Blit(f36, HpBarX - 20 - 36, HpBarY - 8);
@@ -665,7 +683,6 @@ public sealed class SimView
 
     private void DrawDpsAndWave()
     {
-        string guiFont = Path.Combine(_a.GuiDir, "font");
         // DPS(戦闘中のみ)
         if (Sim.InBattle)
         {
@@ -679,7 +696,7 @@ public sealed class SimView
                 string fname = ch == '!' ? "excl" : ch.ToString();
                 if (!_dpsGlyph.TryGetValue((tier, ch), out var gs))
                 {
-                    var g = _a.Load(Path.Combine(guiFont, "dps_digits", tier, fname + ".png"));
+                    var g = _a.Load(Path.Combine(_a.GuiDir, "font", "dps_digits", tier, fname + ".png"));
                     _dpsGlyph[(tier, ch)] = gs = g.ResizeBox(Math.Max(1, (int)Math.Round(g.W * 19.0 / g.H)), 19);
                 }
                 Frame.Blit(gs, x, 589 - 19 / 2);

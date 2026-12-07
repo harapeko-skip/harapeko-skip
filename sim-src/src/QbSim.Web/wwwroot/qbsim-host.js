@@ -17,16 +17,65 @@ let inCalc = true;
 let rightMode = false, shiftMode = false;   // 画面上のボタン(スマホ用)で切り替える「右クリック」「Shift」
 let lastSlotsJson = '';
 let failed = false;
+let overlayDirty = true, inputDirty = true, lastJson = '', lastData = null;   // 文字・星の層は、内容か大きさが変わったときだけ描き直す
+let presentMs = 0;           // ?debug 用: present() にかかった時間
 
 // ---------- 画像の用意 ----------
-const off = document.createElement('canvas');
-off.width = W; off.height = H;
-const offCtx = off.getContext('2d');
-const imgData = offCtx.createImageData(W, H);
-const out32 = new Uint32Array(imgData.data.buffer);
+let off = null, offCtx = null;   // 2D描画に切り替わったときだけ使う
 const tmp = new Uint8Array(W * H * 4);
-const tmp32 = new Uint32Array(tmp.buffer);
+// 2D描画に切り替わったとき(WebGLが使えない環境)だけ使う変換用の領域。使うまで確保しない
+let imgData = null, out32 = null, tmp32 = null;
+const DEBUG = /[?&]debug(=|&|$)/.test(location.search);   // simulator.html?debug … 動作の重さの調査用に、FPSと処理時間を画面に出す
+const COARSE = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);   // スマホ・タブレット
 const overlays = new Map();
+
+// ---------- 画面の合成結果の表示(WebGL。使えない環境は従来の2D) ----------
+// 合成した1320x880の画像(BGRA)を、GPUのテクスチャとして渡して表示する(色の並べ替え・拡大縮小はGPUに任せる)。
+// 文字・星の画像は、その上に重ねた透明な2D canvas(#sim-canvas。入力もこちらで受ける)に描く。
+let glCanvas = null, gl = null, glTex = null, useGL = false;
+function initGL() {
+  try {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = 'position:absolute;left:0;top:0;display:block;pointer-events:none;';
+    const g = c.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
+    if (!g) return false;
+    const mk = (type, src) => {
+      const sh = g.createShader(type); g.shaderSource(sh, src); g.compileShader(sh);
+      if (!g.getShaderParameter(sh, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(sh) || 'shader');
+      return sh;
+    };
+    const prog = g.createProgram();
+    g.attachShader(prog, mk(g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    // 受け取る並びは B,G,R,A。R と B を入れ替えて表示する(アルファは使わない)
+    g.attachShader(prog, mk(g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){vec4 c=texture2D(t,uv);gl_FragColor=vec4(c.b,c.g,c.r,1.);}'));
+    g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(prog) || 'link');
+    g.useProgram(prog);
+    const buf = g.createBuffer();
+    g.bindBuffer(g.ARRAY_BUFFER, buf);
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);   // 画面全体を覆う三角形1枚
+    const loc = g.getAttribLocation(prog, 'p');
+    g.enableVertexAttribArray(loc);
+    g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    glTex = g.createTexture();
+    g.bindTexture(g.TEXTURE_2D, glTex);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, W, H, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+    g.viewport(0, 0, W, H);
+    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); useGL = false; c.style.display = 'none'; overlayDirty = true; });
+    stage.insertBefore(c, canvas);
+    glCanvas = c; gl = g;
+    return true;
+  } catch (e) {
+    console.warn('WebGLを使えないので、2D描画に切り替えます:', e);
+    return false;
+  }
+}
 
 // ---------- フォント ----------
 const FALLBACK = '"Meiryo","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif';
@@ -66,8 +115,11 @@ function clampPan() {
   panY = Math.min(0, Math.max(cssH * (1 - zoom), panY));
 }
 function applyTransform() {
+  const tf = (zoom === 1 && panX === 0 && panY === 0) ? '' : 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
   canvas.style.transformOrigin = '0 0';
-  canvas.style.transform = (zoom === 1 && panX === 0 && panY === 0) ? '' : 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
+  canvas.style.transform = tf;
+  if (glCanvas) { glCanvas.style.transformOrigin = '0 0'; glCanvas.style.transform = tf; }
+  inputDirty = true;
   const rb = $('btn-zoom-reset');
   if (rb) rb.hidden = !(zoom > 1.001);
 }
@@ -76,7 +128,7 @@ function layout() {
   const target = full ? fitFullSize() + 'px' : '';
   if (stage.style.width !== target) stage.style.width = target;
   const w = Math.max(160, Math.floor(stage.clientWidth));
-  const d = window.devicePixelRatio || 1;
+  const d = Math.min(window.devicePixelRatio || 1, COARSE ? 2 : 3);   // スマホは、2倍より細かくしても負担が増えるだけ
   const zq = Math.ceil(zoom * 4) / 4;
   if (w === cssW && d === dpr && zq === zoomQ && full === lastFull) return;
   const wasW = cssW;
@@ -84,10 +136,12 @@ function layout() {
   cssH = Math.round(w * H / W);
   canvas.style.width = w + 'px';
   canvas.style.height = cssH + 'px';
+  if (glCanvas) { glCanvas.style.width = w + 'px'; glCanvas.style.height = cssH + 'px'; }
   stage.style.height = cssH + 'px';
   const res = Math.min(d * zq, 2 * W / w);   // 元の絵は 1320px 幅なので、2倍より細かくしても意味が無い(文字だけは細かくなる)
   backW = Math.round(w * res); backH = Math.round(cssH * res);
   canvas.width = backW; canvas.height = backH;
+  overlayDirty = true;
   if (wasW && wasW !== w) { panX = panX * w / wasW; panY = panY * w / wasW; }
   clampPan(); applyTransform();
 }
@@ -130,21 +184,51 @@ $('btn-zoom-reset')?.addEventListener('click', resetZoom);
 // ---------- C# から呼ばれる(描画・保存) ----------
 function present(view, json) {
   if (failed) return;
+  const t0 = DEBUG ? performance.now() : 0;
   layout();
   view.copyTo(tmp);
-  // BGRA → RGBA(+不透明)
-  for (let i = 0, n = W * H; i < n; i++) {
-    const v = tmp32[i];
-    out32[i] = 0xFF000000 | ((v & 0xFF) << 16) | (v & 0xFF00) | ((v >>> 16) & 0xFF);
+  if (useGL) {
+    // BGRAのまま渡し、色の並べ替えと拡大縮小はGPUが行う
+    gl.bindTexture(gl.TEXTURE_2D, glTex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, tmp);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (json !== lastJson || overlayDirty) {
+      lastJson = json;
+      lastData = JSON.parse(json);
+      inCalc = lastData.calc;
+      inputDirty = true;
+      drawOverlay(lastData, false);
+      overlayDirty = false;
+    }
+  } else {
+    // 2D描画(WebGLが使えない環境)。BGRA → RGBA(+不透明)
+    if (!imgData) { off = document.createElement('canvas'); off.width = W; off.height = H; offCtx = off.getContext('2d'); imgData = offCtx.createImageData(W, H); out32 = new Uint32Array(imgData.data.buffer); tmp32 = new Uint32Array(tmp.buffer); }
+    for (let i = 0, n = W * H; i < n; i++) {
+      const v = tmp32[i];
+      out32[i] = 0xFF000000 | ((v & 0xFF) << 16) | (v & 0xFF00) | ((v >>> 16) & 0xFF);
+    }
+    offCtx.putImageData(imgData, 0, 0);
+    lastJson = json;
+    lastData = JSON.parse(json);
+    inCalc = lastData.calc;
+    inputDirty = true;
+    drawOverlay(lastData, true);
+    overlayDirty = false;
   }
-  offCtx.putImageData(imgData, 0, 0);
-  const data = JSON.parse(json);
-  inCalc = data.calc;
+  if (inputDirty && lastData) { syncInput(lastData.input, cssW / W * zoom); inputDirty = false; }
+  if (DEBUG) presentMs += performance.now() - t0;
+}
 
+// 文字・星の層(withFrame が true のときは、合成した画像も一緒に描く)
+function drawOverlay(data, withFrame) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(off, 0, 0, backW, backH);
+  if (withFrame) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = COARSE ? 'low' : 'high';
+    ctx.drawImage(off, 0, 0, backW, backH);
+  } else {
+    ctx.clearRect(0, 0, backW, backH);
+  }
   const k = backW / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   for (const t of data.texts) drawText(t);
@@ -152,7 +236,6 @@ function present(view, json) {
     const o = overlays.get(id);
     if (o) ctx.drawImage(o, x, y);
   }
-  syncInput(data.input, cssW / W * zoom);
 }
 
 function rgb(c) { return 'rgb(' + ((c >> 16) & 255) + ',' + ((c >> 8) & 255) + ',' + (c & 255) + ')'; }
@@ -225,8 +308,9 @@ function toView(e) {
   return [Math.floor((e.clientX - r.left) * W / r.width), Math.floor((e.clientY - r.top) * H / r.height)];
 }
 let touch = null;
-const NOTCH_PX = 24;       // タッチで画面をなぞったとき、これだけ動くごとにマウスホイール1目盛り
+const MOVE_PX = 10;        // 1本指がこれより動いたら「なぞった」とみなす(タップ・長押しは取り消し)
 const LONGPRESS_MS = 350;  // 計算機で、動かさずに押し続けたら「押しっぱなし」にする(長押しのボタン・ドラッグ用)
+const WD_DRAG = 3;         // C# の WindowAction.Drag(何も押さなかった)
 
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
@@ -264,6 +348,7 @@ const pointers = new Map();     // 画面に触れている指(pointerId → {x,
 let gesture = null;             // ピンチ中の状態
 let afterGesture = false;       // ピンチのあと、指が全部離れるまでは、操作として受け付けない(残った1本の指でタップ扱いにしない)
 function cancelTouch() {        // 押しかけていた1本指の操作を、取り消す(十字キーの押しっぱなしも離す)
+  stopInertia();
   if (!touch) return;
   const t = touch; touch = null;
   clearTimeout(t.timer);
@@ -313,27 +398,58 @@ function pointerTouchEnd(e) {
   touchEnd(e);   // 操作中の指(touch)が無ければ、何もしない
 }
 
+// 1本指の操作:
+//   タップ=クリック / 動かさず長押し=押しっぱなし(計算機) / 戦闘画面は、押した瞬間に反応(十字パッドなど)
+//   拡大しているとき、ボタン・パッド以外から始めた指をなぞると、画面が動く(離したあとも少し滑る)。拡大していないときは、なぞっても何も起きない
+let panTrack = null;       // 1本指で画面を動かしている間の、直前の位置
+let inertia = { vx: 0, vy: 0, raf: 0 };
+function stopInertia() { if (inertia.raf) cancelAnimationFrame(inertia.raf); inertia.raf = 0; }
+function startInertia(vx, vy) {      // vx, vy: CSS px / ms
+  stopInertia();
+  if (Math.hypot(vx, vy) < 0.15) return;
+  inertia.vx = vx; inertia.vy = vy;
+  let last = performance.now();
+  const step = (now) => {
+    const dt = Math.min(50, now - last); last = now;
+    const f = Math.pow(0.9, dt / 16.7);
+    inertia.vx *= f; inertia.vy *= f;
+    const bx = panX, by = panY;
+    panX += inertia.vx * dt; panY += inertia.vy * dt;
+    clampPan(); applyTransform();
+    if (Math.hypot(inertia.vx, inertia.vy) < 0.03 || (panX === bx && panY === by)) { inertia.raf = 0; return; }
+    inertia.raf = requestAnimationFrame(step);
+  };
+  inertia.raf = requestAnimationFrame(step);
+}
 function touchDown(e) {
   if (touch) return;
   e.preventDefault();
+  stopInertia();
   canvas.setPointerCapture(e.pointerId);
   const [x, y] = toView(e);
-  touch = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lastY: e.clientY, x, y, down: false, scroll: false, acc: 0, timer: 0 };
-  if (!inCalc) pressTouch();   // 戦闘画面は、押した瞬間に反応させる(十字キーの押しっぱなし等)
-  else touch.timer = setTimeout(() => { if (touch && !touch.down && !touch.scroll) pressTouch(); }, LONGPRESS_MS);
+  touch = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x, y, down: false, moved: false, pan: false, timer: 0, lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), vx: 0, vy: 0 };
+  if (!inCalc) {
+    // 戦闘画面は、押した瞬間に反応させる(十字キーの押しっぱなし等)。拡大中は、何も押さなかった場所なら、その指は画面移動に使う
+    const act = ex.MouseDown(x, y, rightMode, shiftMode);
+    if (zoom > 1.001 && act === WD_DRAG) { ex.MouseUp(); touch.panReady = true; }
+    else touch.down = true;
+  } else touch.timer = setTimeout(() => { if (touch && !touch.down && !touch.moved) pressTouch(); }, LONGPRESS_MS);
 }
 function pressTouch() { touch.down = true; ex.MouseDown(touch.x, touch.y, rightMode, shiftMode); }
 function touchMove(e) {
   if (!touch || e.pointerId !== touch.id) return;
   [touch.x, touch.y] = toView(e);
   if (touch.down) { ex.MouseMove(touch.x, touch.y); return; }
-  if (!touch.scroll && Math.hypot(e.clientX - touch.x0, e.clientY - touch.y0) > 10) { touch.scroll = true; clearTimeout(touch.timer); touch.lastY = e.clientY; }
-  if (touch.scroll) {
-    touch.acc += e.clientY - touch.lastY; touch.lastY = e.clientY;
-    while (Math.abs(touch.acc) >= NOTCH_PX) {          // 指を下へ=上へスクロール(ホイールの向きと同じ)
-      ex.MouseWheel(touch.x, touch.y, touch.acc > 0 ? 120 : -120);
-      touch.acc -= Math.sign(touch.acc) * NOTCH_PX;
-    }
+  if (!touch.moved && Math.hypot(e.clientX - touch.x0, e.clientY - touch.y0) > MOVE_PX) {
+    touch.moved = true; clearTimeout(touch.timer);   // タップ・長押しは取り消し
+    if (zoom > 1.001) { touch.pan = true; touch.lastX = e.clientX; touch.lastY = e.clientY; touch.lastT = performance.now(); }
+  }
+  if (touch.pan) {
+    const now = performance.now(), dt = Math.max(1, now - touch.lastT);
+    const dx = e.clientX - touch.lastX, dy = e.clientY - touch.lastY;
+    panX += dx; panY += dy; clampPan(); applyTransform();
+    touch.vx = 0.6 * touch.vx + 0.4 * dx / dt; touch.vy = 0.6 * touch.vy + 0.4 * dy / dt;
+    touch.lastX = e.clientX; touch.lastY = e.clientY; touch.lastT = now;
   }
 }
 function touchEnd(e) {
@@ -341,7 +457,8 @@ function touchEnd(e) {
   const t = touch; touch = null;
   clearTimeout(t.timer);
   if (t.down) { ex.MouseUp(); return; }
-  if (!t.scroll && e.type === 'pointerup') {            // タップ
+  if (t.pan) { if (e.type === 'pointerup' && performance.now() - t.lastT < 80) startInertia(t.vx, t.vy); return; }
+  if (!t.moved && !t.panReady && e.type === 'pointerup') {            // タップ
     ex.MouseDown(t.x, t.y, rightMode, shiftMode);
     setTimeout(() => ex && ex.MouseUp(), 40);
   }
@@ -415,6 +532,15 @@ function fail(err) {
 }
 window.addEventListener('unhandledrejection', (e) => fail(e.reason));
 
+// ---------- ?debug: 動作の重さの表示 ----------
+function makeDebugBox() {
+  const d = document.createElement('pre');
+  d.style.cssText = 'position:absolute;left:6px;top:6px;z-index:6;margin:0;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.72);color:#9dffb0;font:12px/1.5 monospace;pointer-events:none;white-space:pre';
+  d.textContent = '計測中…';
+  stage.appendChild(d);
+  return d;
+}
+
 // ---------- 起動 ----------
 async function boot() {
   const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
@@ -437,17 +563,43 @@ async function boot() {
   await new Promise((r) => setTimeout(r, 0));
   ex.Start(slots);
 
+  useGL = initGL();
   layout();
   stage.classList.add('ready');
   if (statusEl) statusEl.hidden = true;
+  const dbg = DEBUG ? makeDebugBox() : null;
   let last = performance.now();
+  // 約30fps(ゲーム本来の30FPSに合わせる。WPF版と同じ)。端末が間に合わないときは、処理時間に合わせて間隔を空ける
+  // (戦闘は30FPSの固定刻みで進むので、描画の間隔が空いても進み方は変わらない。ずっと全力で回し続けて画面が固まるのを防ぐ)
+  const INTERVALS = [33.3, 50, 66.7, 100];
+  let level = 0, costAvg = 0, frames = 0, statT = last, statFrames = 0, statCost = 0, statPresent = 0;
   const frame = (now) => {
     if (failed) return;
     requestAnimationFrame(frame);
     const dt = now - last;
-    if (dt < 30) return;         // 約30fps(ゲーム本来の30FPSに合わせる。WPF版と同じ)
+    if (dt < INTERVALS[level] - 3) return;
     last = now;
-    try { ex.Tick(dt, heldMask(), fineHeld()); } catch (err) { fail(err); }
+    const t0 = performance.now();
+    presentMs = 0;
+    try { ex.Tick(dt, heldMask(), fineHeld()); } catch (err) { fail(err); return; }
+    const cost = performance.now() - t0;
+    costAvg = frames++ === 0 ? cost : costAvg * 0.9 + cost * 0.1;
+    if (frames > 8) {
+      if (level < INTERVALS.length - 1 && costAvg > INTERVALS[level] * 0.75) { level++; frames = 1; }
+      else if (level > 0 && costAvg < INTERVALS[level - 1] * 0.5) { level--; frames = 1; }
+    }
+    if (dbg) {
+      statFrames++; statCost += cost; statPresent += presentMs;
+      if (now - statT >= 500) {
+        const sec = (now - statT) / 1000;
+        dbg.textContent = 'fps ' + (statFrames / sec).toFixed(1) + '  (目標 ' + (1000 / INTERVALS[level]).toFixed(0) + ')\n'
+          + '1回の処理 ' + (statCost / statFrames).toFixed(1) + ' ms\n'
+          + '  うちJS側の描画 ' + (statPresent / statFrames).toFixed(1) + ' ms\n'
+          + '描画 ' + (useGL ? 'WebGL' : '2D') + '  dpr ' + (window.devicePixelRatio || 1) + '  canvas ' + backW + 'x' + backH + '\n'
+          + 'CPU ' + (navigator.hardwareConcurrency || '?') + '  ' + (COARSE ? 'タッチ端末' : 'マウス端末');
+        statT = now; statFrames = 0; statCost = 0; statPresent = 0;
+      }
+    }
   };
   requestAnimationFrame(frame);
 }

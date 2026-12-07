@@ -78,7 +78,8 @@ public static partial class WebHost
         var shell = _shell;
         if (shell == null) return;
         // タブが裏に回って長く止まったあとに、戦闘が一気に進まないよう上限を付ける(WPF版にはない、ブラウザ版だけの安全策)
-        if (dtMs > 200) dtMs = 200;
+        // 上限は100ms(戦闘の固定刻み3回ぶん)。端末が間に合わないときに、遅れを取り戻そうとして1回の処理がさらに重くなり続けるのを防ぐ
+        if (dtMs > 100) dtMs = 100;
         var d = (Direction)heldDirs;
         // Shift/Ctrlを押しながら矢印キーを押すと、押すたびに1歩だけ動く(WPF版 MainWindow.OnFrame と同じ)
         var pressed = d & ~_prevDirs;

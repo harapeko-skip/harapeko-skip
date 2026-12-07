@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       aot:
-        description: 'AOTビルド(動作が速いがビルドに10分以上。配信サイズも大きい)'
+        description: 'AOTビルド(動作が速いがビルドに10分以上。配信サイズも大きい)。Push では常にオン'
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -31,8 +31,10 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: AOT用ワークロード(AOTを選んだときだけ)
-        if: ${{ inputs.aot }}
+      # AOT(動作が速い)が標準。手動実行で aot のチェックを外したときだけ、AOTなしでビルドする
+      - name: AOT用ワークロード
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.aot }}
+        continue-on-error: true   # 入れられなくても、次のビルドがAOTなしに切り替わる
         run: dotnet workload install wasm-tools
 
       - name: シミュレーターをビルド
@@ -41,9 +43,14 @@ jobs:
         run: |
           set -eux
           python3 sim-src/tools/web_pack_assets.py
-          AOT=false
-          if [ "${{ inputs.aot }}" = "true" ]; then AOT=true; fi
-          dotnet publish sim-src/src/QbSim.Web -c Release -o sim-out -p:AotBuild=$AOT
+          AOT=true
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.aot }}" != "true" ]; then AOT=false; fi
+          if ! dotnet publish sim-src/src/QbSim.Web -c Release -o sim-out -p:AotBuild=$AOT; then
+            # AOTのビルドに失敗したときは、AOTなしで作り直す(動くものを優先する)
+            echo "::warning::AOTビルドに失敗したので、AOTなしでビルドし直します。"
+            rm -rf sim-out
+            dotnet publish sim-src/src/QbSim.Web -c Release -o sim-out -p:AotBuild=false
+          fi
           # 出力のどこかにある _framework の親フォルダを、公開用にそのまま使う
           FW=$(find sim-out -type d -name _framework | head -n 1)
           test -n "$FW"

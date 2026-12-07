@@ -157,13 +157,14 @@ public sealed partial class CalcView
             {
                 var vals = Values(openId);
                 int visible = Math.Min(vals.Count, MaxVisible);
-                bool hasScroll = vals.Count > MaxVisible;
+                bool hasScroll = HasArrowColumn(openId, vals.Count);
                 int listW = pr.W - (hasScroll ? ScrollBtnW + 4 : 0);
                 if (hasScroll && x >= pr.X + listW + 2)
                 {
                     int row = (y - pr.Y - 1) / ItemH;
                     int dir = row == 0 ? -1 : row == visible - 1 ? 1 : 0;
-                    if (dir != 0) { ScrollList(dir); _holdDir = dir; _holdMs = 0; _holdNext = 300; } // 押した瞬間に1回、0.3秒後から60msごと
+                    // 項目が少なくて動かせないときは、押しても何も起きない(▲▼は薄く表示しているだけ)
+                    if (dir != 0 && vals.Count > MaxVisible) { ScrollList(dir); _holdDir = dir; _holdMs = 0; _holdNext = 300; } // 押した瞬間に1回、0.3秒後から60msごと
                 }
                 else
                 {
@@ -231,6 +232,9 @@ public sealed partial class CalcView
         // 項目数が多い一覧は、Python版と同じく接頭語のみ1行ぶんずらして開く(選択位置には合わせない)
         _openScroll = f.Id == Dd.Prefix && vals.Count > MaxVisible ? 1 : 0;
     }
+
+    /// <summary>一覧の右に▲▼の列を出すか。項目が多いとき(スクロールが要る)は常に。接頭語は、項目が少なくても出す(武器と同じ見た目にそろえる。動かせないときは薄く表示)。</summary>
+    private static bool HasArrowColumn(Dd id, int count) => count > MaxVisible || id == Dd.Prefix;
 
     private void ScrollList(int dir)
     {
@@ -405,7 +409,8 @@ public sealed partial class CalcView
         var f = Fields.First(x => x.Id == id);
         var vals = Values(id);
         int visible = Math.Min(vals.Count, MaxVisible);
-        bool hasScroll = vals.Count > MaxVisible;
+        bool hasScroll = HasArrowColumn(id, vals.Count);
+        bool canScroll = vals.Count > MaxVisible;
         int listH = visible * ItemH, totalH = listH + 2;
         int totalW = f.W + (hasScroll ? 30 : 0);
         int px = f.X, py = f.Y + f.H;
@@ -442,10 +447,13 @@ public sealed partial class CalcView
         {
             int bx = px + f.W + 2;
             // Python版の実測: 上ボタンは一覧の1px下(32px高)、下ボタンは一覧の下端まで(31px高)。それ以外はピンクにしない
-            Frame.FillRect(bx, py + 2, bx + ScrollBtnW, py + 2 + ItemH, hr, hg, hb);
-            Frame.FillRect(bx, py + 2 + (visible - 1) * ItemH, bx + ScrollBtnW, py + 1 + visible * ItemH, hr, hg, hb);
-            Texts.Add(Txt("▲", bx + ScrollBtnW / 2, py + 1 + ItemH / 2, 10, true, "FFFFFF", TextFont.Rounded, TextAnchor.Center));
-            Texts.Add(Txt("▼", bx + ScrollBtnW / 2, py + 1 + (visible - 1) * ItemH + ItemH / 2, 9, true, "FFFFFF", TextFont.Rounded, TextAnchor.Center));
+            // 動かせないとき(項目が少ない接頭語)は、ボタンを薄い色にして、矢印も淡くする
+            byte br = canScroll ? hr : (byte)0x7A, bg = canScroll ? hg : (byte)0x4C, bb = canScroll ? hb : (byte)0x66;
+            string arrowColor = canScroll ? "FFFFFF" : "B9A5C4";
+            Frame.FillRect(bx, py + 2, bx + ScrollBtnW, py + 2 + ItemH, br, bg, bb);
+            Frame.FillRect(bx, py + 2 + (visible - 1) * ItemH, bx + ScrollBtnW, py + 1 + visible * ItemH, br, bg, bb);
+            Texts.Add(Txt("▲", bx + ScrollBtnW / 2, py + 1 + ItemH / 2, 10, true, arrowColor, TextFont.Rounded, TextAnchor.Center));
+            Texts.Add(Txt("▼", bx + ScrollBtnW / 2, py + 1 + (visible - 1) * ItemH + ItemH / 2, 9, true, arrowColor, TextFont.Rounded, TextAnchor.Center));
         }
     }
 }

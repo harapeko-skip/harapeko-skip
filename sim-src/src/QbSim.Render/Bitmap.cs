@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace QbSim.Render;
 
 /// <summary>
@@ -18,12 +20,22 @@ public sealed class Bitmap
 
     public void Fill(byte b, byte g, byte r, byte a)
     {
-        for (int i = 0; i < Px.Length; i += 4) { Px[i] = b; Px[i + 1] = g; Px[i + 2] = r; Px[i + 3] = a; }
+        // 1ピクセル=BGRAの4バイト(リトルエンディアンの32bit値では A<<24 | R<<16 | G<<8 | B)。まとめて塗る
+        MemoryMarshal.Cast<byte, uint>(Px.AsSpan()).Fill(((uint)a << 24) | ((uint)r << 16) | ((uint)g << 8) | b);
     }
 
     public void FillRect(int x0, int y0, int x1, int y1, byte r, byte g, byte b, byte a = 255)
     {
         x0 = Math.Max(0, x0); y0 = Math.Max(0, y0); x1 = Math.Min(W, x1); y1 = Math.Min(H, y1);
+        if (x0 >= x1 || y0 >= y1 || a == 0) return;
+        if (a == 255)
+        {
+            // 不透明は、1行ずつまとめて塗る
+            var d32 = MemoryMarshal.Cast<byte, uint>(Px.AsSpan());
+            uint v = 0xFF000000u | ((uint)r << 16) | ((uint)g << 8) | b;
+            for (int y = y0; y < y1; y++) d32.Slice(y * W + x0, x1 - x0).Fill(v);
+            return;
+        }
         for (int y = y0; y < y1; y++)
             for (int x = x0; x < x1; x++) BlendPixel((y * W + x) * 4, b, g, r, a);
     }
@@ -61,12 +73,21 @@ public sealed class Bitmap
         if (dy < 0) sy0 = -dy;
         if (dy + src.H > H) sy1 = H - dy;
         if (sx0 >= sx1 || sy0 >= sy1) return;
+        // 32bit値(A<<24|R<<16|G<<8|B)で読み書きし、透明は飛ばし、不透明はそのままコピーする(半透明だけ混ぜ合わせる)
+        var s32 = MemoryMarshal.Cast<byte, uint>(src.Px.AsSpan());
+        var d32 = MemoryMarshal.Cast<byte, uint>(Px.AsSpan());
         for (int sy = sy0; sy < sy1; sy++)
         {
-            int si = (sy * src.W + sx0) * 4;
-            int di = ((dy + sy) * W + dx + sx0) * 4;
-            for (int sx = sx0; sx < sx1; sx++, si += 4, di += 4)
-                BlendPixel(di, src.Px[si], src.Px[si + 1], src.Px[si + 2], src.Px[si + 3]);
+            int si = sy * src.W + sx0;
+            int di = (dy + sy) * W + dx + sx0;
+            for (int sx = sx0; sx < sx1; sx++, si++, di++)
+            {
+                uint v = s32[si];
+                uint a = v >> 24;
+                if (a == 0) continue;
+                if (a == 255) d32[di] = v;
+                else BlendPixel(di * 4, (byte)v, (byte)(v >> 8), (byte)(v >> 16), (int)a);
+            }
         }
     }
 
@@ -74,11 +95,19 @@ public sealed class Bitmap
     public void BlitRegion(Bitmap src, int sx, int sy, int sw, int sh, int dx, int dy)
     {
         int x0 = Math.Max(0, -dx), y0 = Math.Max(0, -dy), x1 = Math.Min(sw, W - dx), y1 = Math.Min(sh, H - dy);
+        var s32 = MemoryMarshal.Cast<byte, uint>(src.Px.AsSpan());
+        var d32 = MemoryMarshal.Cast<byte, uint>(Px.AsSpan());
         for (int y = y0; y < y1; y++)
         {
-            int si = ((sy + y) * src.W + sx + x0) * 4, di = ((dy + y) * W + dx + x0) * 4;
-            for (int x = x0; x < x1; x++, si += 4, di += 4)
-                BlendPixel(di, src.Px[si], src.Px[si + 1], src.Px[si + 2], src.Px[si + 3]);
+            int si = (sy + y) * src.W + sx + x0, di = (dy + y) * W + dx + x0;
+            for (int x = x0; x < x1; x++, si++, di++)
+            {
+                uint v = s32[si];
+                uint a = v >> 24;
+                if (a == 0) continue;
+                if (a == 255) d32[di] = v;
+                else BlendPixel(di * 4, (byte)v, (byte)(v >> 8), (byte)(v >> 16), (int)a);
+            }
         }
     }
 
