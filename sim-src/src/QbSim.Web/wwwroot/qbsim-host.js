@@ -575,7 +575,7 @@ function createPerfLog() {
       a.n++; a.cost += cost; a.dt += dt;
       a.js[0] += ph.copy; a.js[1] += ph.gl; a.js[2] += ph.ovl;
       for (let k = 0; k < NC; k++) a.cs[k] += perf[k] || 0;
-      a.ticks += perf[NC] || 0; a.enemies += perf[NC + 1] || 0;
+      a.ticks += perf[PERF_LEN] || 0; a.enemies += perf[PERF_LEN + 1] || 0;
       a.costs.push(cost); if (a.costs.length > 900) a.costs.shift();
       if (cost > 50) a.long++;
       if (!cur || now - curT >= 500) {                 // 0.5秒ごとの記録(最新の約3分ぶん)
@@ -585,7 +585,7 @@ function createPerfLog() {
         curT = now;
       }
       cur.n++; cur.cost += cost; cur.max = Math.max(cur.max, cost); cur.cs += perf[10] || 0; cur.js += perf[12] || 0;
-      cur.ticks += perf[NC] || 0; cur.enemies = perf[NC + 1] || 0; cur.mode = mode; cur.level = level;
+      cur.ticks += perf[PERF_LEN] || 0; cur.enemies = perf[PERF_LEN + 1] || 0; cur.mode = mode; cur.level = level;
     },
     live(mode, level) {                                 // 画面に出す短い要約
       const a = agg[mode]; if (!a.n) return '計測中…';
@@ -636,6 +636,7 @@ function createPerfLog() {
     },
   };
 }
+const PERF_LEN = 14;   // C#の Perf.Ms の長さ(GetPerf は、これに続けて「進めた刻みの回数」「敵の数」を返す)
 const INTERVALS_FOR_LOG = [33.3, 50, 66.7, 100];
 
 function makeDebugBox(perfLog, getLevel) {

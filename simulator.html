@@ -61,6 +61,10 @@
     <button class="btn btn-ghost" type="button" onclick="document.getElementById('file-import').click()">記録を読み込み</button>
     <input id="file-import" type="file" accept=".json,application/json" hidden>
   </div>
+  <div class="sim-bar">
+    <button id="btn-debug" class="btn btn-ghost" type="button">デバッグモード</button>
+  </div>
+  <p class="sim-rotate" id="debug-note" hidden>動作の重さを調べるモードです。画面の左上の「コピー」で、記録を取り出せます。</p>
   <section class="sim-help">
     <h2>操作</h2>
     <dl>
@@ -83,6 +87,20 @@
   <small>© はらぺこskip</small>
 </footer>
 <script src="assets/js/main.js"></script>
+<script>
+// デバッグモード: アドレスの末尾に ?debug を足してシミュレーターを開き直す(もう一度押すと、通常のアドレスに戻る)
+(function () {
+  var btn = document.getElementById('btn-debug'), note = document.getElementById('debug-note');
+  if (!btn) return;
+  var on = /[?&]debug(=|&|$)/.test(location.search);
+  if (on) { btn.textContent = 'デバッグモードを終える'; if (note) note.hidden = false; }
+  btn.addEventListener('click', function () {
+    var u = new URL(location.href);
+    if (on) u.searchParams.delete('debug'); else u.searchParams.set('debug', '1');
+    location.href = u.toString();
+  });
+})();
+</script>
 <script>
 // シミュレーター本体(sim/ フォルダ)を読み込む。ビルドが無い・読めないときは、理由を画面に出す。
 import('./sim/qbsim-host.js').catch(function (e) {

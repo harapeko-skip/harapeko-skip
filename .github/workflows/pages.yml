@@ -32,10 +32,16 @@ jobs:
           dotnet-version: '10.0.x'
 
       # AOT(動作が速い)が標準。手動実行で aot のチェックを外したときだけ、AOTなしでビルドする
+      # .NET 10 の SDK は、ブラウザ(WebAssembly)のAOTに「wasm-tools-net10」を要求する(「wasm-tools」だけでは足りず、v1.12 はAOTに失敗した)。
+      # まず、プロジェクトが要求するものをそのまま入れ(restore)、足りなければ名前を指定して入れる。結果は、ログの「workload list」で確認できる。
       - name: AOT用ワークロード
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.aot }}
         continue-on-error: true   # 入れられなくても、次のビルドがAOTなしに切り替わる
-        run: dotnet workload install wasm-tools
+        run: |
+          set -x
+          dotnet workload restore sim-src/src/QbSim.Web || true
+          dotnet workload install wasm-tools-net10 || dotnet workload install wasm-tools || true
+          dotnet workload list
 
       - name: シミュレーターをビルド
         id: simbuild
