@@ -466,6 +466,8 @@ public sealed class SimView
     // ================== 更新 ==================
     public void Update(double realDtMs)
     {
+        Perf.Begin();
+        int simTicks = 0;
         realDtMs = Math.Min(Math.Max(0, realDtMs), Simulator.MaxTickMs);
         _uiMs += realDtMs;
         _mascots.Update(realDtMs);
@@ -482,7 +484,11 @@ public sealed class SimView
             if (held != Direction.None) Sim.Move(held, Simulator.HeldMoveStepScale);
             Sim.Tick(Simulator.GameFrameMs);
             foreach (var ev in Sim.DrainEvents()) Handle(ev);
+            simTicks++;
         }
+        Perf.Lap(0);
+        Perf.SimTicks = simTicks;
+        Perf.Enemies = Sim.Waves?.Enemies.Count ?? 0;
         Render();
     }
 
@@ -520,11 +526,14 @@ public sealed class SimView
     // ================== 描画 ==================
     public void Render()
     {
+        Perf.Begin();
         Frame.CopyFrom(_bg);
         Texts.Clear();
         Overlays.Clear();
+        Perf.Lap(2);
         _mascots.Draw(Frame);
         Texts.AddRange(_mascots.Texts());
+        Perf.Lap(3);
         double now = Sim.NowMs;
         var p = Sim.Player;
 
@@ -560,15 +569,20 @@ public sealed class SimView
         if (_hoverChar >= 0 && _hoverChar != SelectedCharId)
         { var (hx, hy) = FacePos(_hoverChar); Frame.BlitCentered(star, hx + FaceIcon * 0.32, hy - FaceIcon * 0.32); }
 
+        Perf.Lap(4);
         DrawField(now);
+        Perf.Lap(5);
         DrawBars();
         DrawPad();
         DrawDpsAndWave();
         DrawBattleBanner();
+        Perf.Lap(6);
         DrawEffects(now);
+        Perf.Lap(7);
         DrawPopups(now);
         if (_flashLeftMs > 0) // 被弾の赤フラッシュ: 表示窓(000_top_00.pngの紫の範囲)だけに半透明の赤を120ms
             Frame.FillRect(Arena.ViewportLeftPx, Arena.ViewportTopPx, Arena.ViewportRightPx + 1, Arena.ViewportBottomPx + 1, 255, 0, 0, 128);
+        Perf.Lap(8);
     }
 
     private void DrawSlots()

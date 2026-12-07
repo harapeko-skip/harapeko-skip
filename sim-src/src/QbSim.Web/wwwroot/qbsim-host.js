@@ -19,6 +19,7 @@ let lastSlotsJson = '';
 let failed = false;
 let overlayDirty = true, inputDirty = true, lastJson = '', lastData = null;   // 文字・星の層は、内容か大きさが変わったときだけ描き直す
 let presentMs = 0;           // ?debug 用: present() にかかった時間
+const ph = { copy: 0, gl: 0, ovl: 0 };   // ?debug 用: present() の内訳(画像のコピー / WebGLへ渡す / 文字の層)
 
 // ---------- 画像の用意 ----------
 let off = null, offCtx = null;   // 2D描画に切り替わったときだけ使う
@@ -38,7 +39,7 @@ function initGL() {
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     c.setAttribute('aria-hidden', 'true');
-    c.style.cssText = 'position:absolute;left:0;top:0;display:block;pointer-events:none;';
+    c.style.cssText = 'position:absolute;left:0;top:0;display:block;pointer-events:none;z-index:0;';
     const g = c.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
     if (!g) return false;
     const mk = (type, src) => {
@@ -68,6 +69,9 @@ function initGL() {
     g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, W, H, 0, g.RGBA, g.UNSIGNED_BYTE, null);
     g.viewport(0, 0, W, H);
     c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); useGL = false; c.style.display = 'none'; overlayDirty = true; });
+    // 重なり順: position を持つ要素は、持たない要素より手前に描かれる。WebGLの画面だけ position があると、文字の層が隠れる(拡大して transform が付くと見えるようになる)。
+    // 文字の層(canvas)にも position と z-index を付けて、必ずWebGLの画面より手前にする
+    canvas.style.position = 'relative'; canvas.style.zIndex = '1';
     stage.insertBefore(c, canvas);
     glCanvas = c; gl = g;
     return true;
@@ -187,11 +191,15 @@ function present(view, json) {
   const t0 = DEBUG ? performance.now() : 0;
   layout();
   view.copyTo(tmp);
+  const t1 = DEBUG ? performance.now() : 0;
+  if (DEBUG) ph.copy += t1 - t0;
   if (useGL) {
     // BGRAのまま渡し、色の並べ替えと拡大縮小はGPUが行う
     gl.bindTexture(gl.TEXTURE_2D, glTex);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, tmp);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (DEBUG) ph.gl += performance.now() - t1;
+    const t2 = DEBUG ? performance.now() : 0;
     if (json !== lastJson || overlayDirty) {
       lastJson = json;
       lastData = JSON.parse(json);
@@ -200,6 +208,7 @@ function present(view, json) {
       drawOverlay(lastData, false);
       overlayDirty = false;
     }
+    if (DEBUG) ph.ovl += performance.now() - t2;
   } else {
     // 2D描画(WebGLが使えない環境)。BGRA → RGBA(+不透明)
     if (!imgData) { off = document.createElement('canvas'); off.width = W; off.height = H; offCtx = off.getContext('2d'); imgData = offCtx.createImageData(W, H); out32 = new Uint32Array(imgData.data.buffer); tmp32 = new Uint32Array(tmp.buffer); }
@@ -214,6 +223,7 @@ function present(view, json) {
     inputDirty = true;
     drawOverlay(lastData, true);
     overlayDirty = false;
+    if (DEBUG) ph.ovl += performance.now() - t1;
   }
   if (inputDirty && lastData) { syncInput(lastData.input, cssW / W * zoom); inputDirty = false; }
   if (DEBUG) presentMs += performance.now() - t0;
@@ -532,13 +542,142 @@ function fail(err) {
 }
 window.addEventListener('unhandledrejection', (e) => fail(e.reason));
 
-// ---------- ?debug: 動作の重さの表示 ----------
-function makeDebugBox() {
-  const d = document.createElement('pre');
-  d.style.cssText = 'position:absolute;left:6px;top:6px;z-index:6;margin:0;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.72);color:#9dffb0;font:12px/1.5 monospace;pointer-events:none;white-space:pre';
-  d.textContent = '計測中…';
-  stage.appendChild(d);
-  return d;
+// ---------- ?debug: 動作の重さの記録 ----------
+// simulator.html?debug で開くと、左上に記録が出ます。戦闘を30秒ほど動かしてから「コピー」(または「保存」)を押すと、
+// 重さの内訳(C#のどの処理か・JSの描画か)と端末の情報がまとまった文章が取れます。ブラウザの中にだけ保存し、外へは送りません。
+const PERF_NAMES = ['戦闘の計算', '(予備)', '背景のコピー', 'マスコット', '能力値・スロット・ちび絵', 'フィールド(敵・自機)', 'バー・パッド・DPS・波', '攻撃の演出', 'ダメージ表示・赤フラッシュ', '計算機の描画', 'C#の処理の合計', 'JSON作成', 'JSへ渡す(受け渡し+JS)'];
+function createPerfLog() {
+  const NJ = 3;                                   // JS側の内訳の数(copy, gl, ovl)
+  const NC = PERF_NAMES.length;
+  const mk = () => ({ n: 0, cost: 0, dt: 0, js: new Float64Array(NJ), cs: new Float64Array(NC), ticks: 0, enemies: 0, costs: [], long: 0 });
+  let agg = { battle: mk(), calc: mk() };
+  let series = [], cur = null, curT = 0;
+  const T0 = Date.now();
+  const env = {
+    ua: navigator.userAgent, secure: window.isSecureContext,
+    screen: screen.width + 'x' + screen.height, inner: innerWidth + 'x' + innerHeight, dpr: window.devicePixelRatio || 1,
+    cpu: navigator.hardwareConcurrency || '?', mem: navigator.deviceMemory || '?',
+    brands: (navigator.userAgentData && navigator.userAgentData.brands ? navigator.userAgentData.brands.map((b) => b.brand + ' ' + b.version).join(', ') : '?'),
+    touch: COARSE, gpu: '?', bench: '(未実施)',
+  };
+  let rafGaps = 0, rafMax = 0, lastRaf = 0, lt = { n: 0, ms: 0, max: 0 };
+  try {
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) { lt.n++; lt.ms += e.duration; lt.max = Math.max(lt.max, e.duration); } }).observe({ entryTypes: ['longtask'] });
+  } catch (e) { /* 未対応のブラウザでは記録しない */ }
+  const f1 = (v) => (Number.isFinite(v) ? v.toFixed(1) : '-');
+  const pct = (arr, p) => { if (!arr.length) return NaN; const a = arr.slice().sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(a.length * p))]; };
+  return {
+    setBench(text) { env.bench = text; },
+    setGpu(text) { env.gpu = text; },
+    raf(now) { if (lastRaf) { const g = now - lastRaf; if (g > 80) { rafGaps++; rafMax = Math.max(rafMax, g); } } lastRaf = now; },
+    record(now, mode, level, dt, cost, perf) {
+      const a = agg[mode];
+      a.n++; a.cost += cost; a.dt += dt;
+      a.js[0] += ph.copy; a.js[1] += ph.gl; a.js[2] += ph.ovl;
+      for (let k = 0; k < NC; k++) a.cs[k] += perf[k] || 0;
+      a.ticks += perf[NC] || 0; a.enemies += perf[NC + 1] || 0;
+      a.costs.push(cost); if (a.costs.length > 900) a.costs.shift();
+      if (cost > 50) a.long++;
+      if (!cur || now - curT >= 500) {                 // 0.5秒ごとの記録(最新の約3分ぶん)
+        if (cur && cur.n) series.push(cur);
+        if (series.length > 360) series.shift();
+        cur = { t: (Date.now() - T0) / 1000, mode, n: 0, cost: 0, max: 0, cs: 0, js: 0, ticks: 0, enemies: 0, level };
+        curT = now;
+      }
+      cur.n++; cur.cost += cost; cur.max = Math.max(cur.max, cost); cur.cs += perf[10] || 0; cur.js += perf[12] || 0;
+      cur.ticks += perf[NC] || 0; cur.enemies = perf[NC + 1] || 0; cur.mode = mode; cur.level = level;
+    },
+    live(mode, level) {                                 // 画面に出す短い要約
+      const a = agg[mode]; if (!a.n) return '計測中…';
+      const n = a.n;
+      const top = []; for (let k = 0; k < NC; k++) if (k !== 10 && k !== 12 && a.cs[k] / n >= 0.05) top.push([a.cs[k] / n, PERF_NAMES[k]]);
+      top.sort((x, y) => y[0] - x[0]);
+      return (mode === 'battle' ? '戦闘' : '計算機') + ' ' + n + '回  目標 ' + (1000 / INTERVALS_FOR_LOG[level]).toFixed(0) + 'fps\n'
+        + '1回 平均' + f1(a.cost / n) + ' / 95% ' + f1(pct(a.costs, 0.95)) + ' / 最大' + f1(Math.max(...a.costs)) + ' ms\n'
+        + 'C# ' + f1(a.cs[10] / n) + '  JSON ' + f1(a.cs[11] / n) + '  渡す ' + f1(a.cs[12] / n) + '  JS描画 ' + f1((a.js[0] + a.js[1] + a.js[2]) / n) + '\n'
+        + top.slice(0, 3).map((t) => t[1] + ' ' + f1(t[0])).join(' / ');
+    },
+    reset() { agg = { battle: mk(), calc: mk() }; series = []; cur = null; rafGaps = 0; rafMax = 0; lt = { n: 0, ms: 0, max: 0 }; },
+    report(level) {
+      const L = [];
+      const now = new Date();
+      L.push('=== QBシミュレーター 動作ログ ===');
+      L.push('作成: ' + now.toLocaleString('ja-JP') + '   記録開始から ' + ((Date.now() - T0) / 1000).toFixed(0) + ' 秒');
+      L.push('ページ: ' + location.href);
+      L.push('');
+      L.push('[環境]');
+      L.push('ブラウザ: ' + env.ua);
+      L.push('ブランド: ' + env.brands);
+      L.push('画面: ' + env.screen + '  表示領域: ' + env.inner + '  dpr: ' + env.dpr + '  タッチ端末: ' + (env.touch ? 'はい' : 'いいえ'));
+      L.push('CPUのコア数: ' + env.cpu + '  メモリ(目安GB): ' + env.mem + '  GPU: ' + env.gpu);
+      L.push('描画: ' + (useGL ? 'WebGL' : '2D') + '  文字の層のcanvas: ' + backW + 'x' + backH + '  拡大: ' + zoom.toFixed(2) + '  現在の目標fps: ' + (1000 / INTERVALS_FOR_LOG[level]).toFixed(0));
+      L.push('簡易ベンチ(整数ループ300万回 / 画面全体の半透明合成 / 画面全体のコピー): ' + env.bench + '   ※端末どうし・PCとの比較用の数字。1つ目が極端に大きいときは、AOTが効いていない(インタープリタ)可能性がある');
+      for (const mode of ['battle', 'calc']) {
+        const a = agg[mode]; if (!a.n) continue;
+        const n = a.n, sec = a.dt / 1000;
+        L.push('');
+        L.push('[' + (mode === 'battle' ? '戦闘中' : '計算機') + ']  ' + n + '回  実測 ' + (n / Math.max(0.001, sec)).toFixed(1) + ' fps');
+        L.push('1回の処理(ms): 平均 ' + f1(a.cost / n) + '  中央 ' + f1(pct(a.costs, 0.5)) + '  95% ' + f1(pct(a.costs, 0.95)) + '  最大 ' + f1(Math.max(...a.costs)) + '  50ms超 ' + a.long + '回');
+        L.push('呼び出しの間隔(ms): 平均 ' + f1(a.dt / n));
+        L.push('C#側の内訳(ms/回の平均):');
+        for (let k = 0; k < NC; k++) if (a.cs[k] > 0) L.push('  ' + PERF_NAMES[k] + ': ' + f1(a.cs[k] / n));
+        L.push('JS側の内訳(ms/回の平均): 画像のコピー ' + f1(a.js[0] / n) + '  WebGLへ渡す ' + f1(a.js[1] / n) + '  文字の層 ' + f1(a.js[2] / n) + '   (※WebGLの実際の描画はGPUで行うので、ここには含まれません)');
+        L.push('1回に進めた戦闘の刻み: 平均 ' + (a.ticks / n).toFixed(2) + ' 回  画面上の敵: 平均 ' + (a.enemies / n).toFixed(1) + ' 体');
+      }
+      L.push('');
+      L.push('[ブラウザの様子]');
+      L.push('描画のタイミングが80ms以上空いた回数: ' + rafGaps + '(最大 ' + f1(rafMax) + ' ms)');
+      L.push('50ms以上かかった長い処理(longtask): ' + lt.n + ' 回 / 合計 ' + f1(lt.ms) + ' ms / 最大 ' + f1(lt.max) + ' ms');
+      if (performance.memory) L.push('JSのメモリ: ' + (performance.memory.usedJSHeapSize / 1048576).toFixed(0) + ' / ' + (performance.memory.totalJSHeapSize / 1048576).toFixed(0) + ' MB');
+      L.push('');
+      L.push('[0.5秒ごとの記録]  秒, 画面, 回数, 平均ms, 最大ms, C#ms, JS+渡すms, 刻み/回, 敵, 目標fps');
+      for (const r of series) L.push([r.t.toFixed(1), r.mode === 'battle' ? '戦闘' : '計算機', r.n, f1(r.cost / r.n), f1(r.max), f1(r.cs / r.n), f1(r.js / r.n), (r.ticks / r.n).toFixed(1), r.enemies, (1000 / INTERVALS_FOR_LOG[r.level]).toFixed(0)].join(', '));
+      return L.join('\n');
+    },
+  };
+}
+const INTERVALS_FOR_LOG = [33.3, 50, 66.7, 100];
+
+function makeDebugBox(perfLog, getLevel) {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:absolute;left:6px;top:6px;z-index:6;max-width:calc(100% - 12px);padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.76);color:#9dffb0;font:11px/1.5 monospace;pointer-events:none';
+  const pre = document.createElement('pre');
+  pre.style.cssText = 'margin:0;white-space:pre-wrap;word-break:break-all;font:inherit';
+  pre.textContent = '計測中…';
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:6px;margin-top:5px;pointer-events:auto;flex-wrap:wrap';
+  const mkBtn = (label, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.style.cssText = 'font:12px/1 sans-serif;padding:7px 10px;border-radius:8px;border:1px solid #9dffb0;background:#10241a;color:#9dffb0;cursor:pointer';
+    b.addEventListener('click', (e) => { e.stopPropagation(); fn(b, label); });
+    row.appendChild(b); return b;
+  };
+  const flash = (b, label, msg) => { b.textContent = msg; setTimeout(() => { b.textContent = label; }, 1500); };
+  mkBtn('コピー', async (b, label) => {
+    const text = perfLog.report(getLevel());
+    try { await navigator.clipboard.writeText(text); flash(b, label, 'コピーしました'); return; } catch (e) { /* 次の方法へ */ }
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove();
+      flash(b, label, ok ? 'コピーしました' : 'できませんでした(保存を使ってください)');
+    } catch (e) { flash(b, label, 'できませんでした(保存を使ってください)'); }
+  });
+  mkBtn('保存', (b, label) => {
+    const text = perfLog.report(getLevel());
+    const d = new Date(), z = (n) => String(n).padStart(2, '0');
+    const name = 'qbsim-log-' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + '.txt';
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    flash(b, label, '保存しました');
+  });
+  mkBtn('リセット', (b, label) => { perfLog.reset(); flash(b, label, 'リセットしました'); });
+  let hidden = false;
+  mkBtn('小さく', (b) => { hidden = !hidden; pre.hidden = hidden; b.textContent = hidden ? '大きく' : '小さく'; });
+  box.appendChild(pre); box.appendChild(row);
+  stage.appendChild(box);
+  return { setText(t) { if (!hidden) pre.textContent = t; } };
 }
 
 // ---------- 起動 ----------
@@ -567,20 +706,32 @@ async function boot() {
   layout();
   stage.classList.add('ready');
   if (statusEl) statusEl.hidden = true;
-  const dbg = DEBUG ? makeDebugBox() : null;
-  let last = performance.now();
   // 約30fps(ゲーム本来の30FPSに合わせる。WPF版と同じ)。端末が間に合わないときは、処理時間に合わせて間隔を空ける
   // (戦闘は30FPSの固定刻みで進むので、描画の間隔が空いても進み方は変わらない。ずっと全力で回し続けて画面が固まるのを防ぐ)
-  const INTERVALS = [33.3, 50, 66.7, 100];
-  let level = 0, costAvg = 0, frames = 0, statT = last, statFrames = 0, statCost = 0, statPresent = 0;
+  const INTERVALS = INTERVALS_FOR_LOG;
+  let level = 0, costAvg = 0, frames = 0;
+  const perfLog = DEBUG ? createPerfLog() : null;
+  const dbg = DEBUG ? makeDebugBox(perfLog, () => level) : null;
+  if (perfLog) {
+    try {
+      const g = gl && gl.getExtension('WEBGL_debug_renderer_info');
+      if (g) perfLog.setGpu(gl.getParameter(g.UNMASKED_RENDERER_WEBGL));
+    } catch (e) { /* 取れない端末もある */ }
+    try {   // 端末の速さの目安(AOTかインタープリタかの見分けにも使う)。数百ms〜数秒かかることがある
+      const [a, b, c] = ex.Bench().split(',');
+      perfLog.setBench(a + ' / ' + b + ' / ' + c + ' ms');
+    } catch (e) { perfLog.setBench('(取れませんでした)'); }
+  }
+  let last = performance.now(), liveT = last;
   const frame = (now) => {
     if (failed) return;
     requestAnimationFrame(frame);
+    if (perfLog) perfLog.raf(now);
     const dt = now - last;
     if (dt < INTERVALS[level] - 3) return;
     last = now;
     const t0 = performance.now();
-    presentMs = 0;
+    presentMs = 0; ph.copy = 0; ph.gl = 0; ph.ovl = 0;
     try { ex.Tick(dt, heldMask(), fineHeld()); } catch (err) { fail(err); return; }
     const cost = performance.now() - t0;
     costAvg = frames++ === 0 ? cost : costAvg * 0.9 + cost * 0.1;
@@ -588,17 +739,12 @@ async function boot() {
       if (level < INTERVALS.length - 1 && costAvg > INTERVALS[level] * 0.75) { level++; frames = 1; }
       else if (level > 0 && costAvg < INTERVALS[level - 1] * 0.5) { level--; frames = 1; }
     }
-    if (dbg) {
-      statFrames++; statCost += cost; statPresent += presentMs;
-      if (now - statT >= 500) {
-        const sec = (now - statT) / 1000;
-        dbg.textContent = 'fps ' + (statFrames / sec).toFixed(1) + '  (目標 ' + (1000 / INTERVALS[level]).toFixed(0) + ')\n'
-          + '1回の処理 ' + (statCost / statFrames).toFixed(1) + ' ms\n'
-          + '  うちJS側の描画 ' + (statPresent / statFrames).toFixed(1) + ' ms\n'
-          + '描画 ' + (useGL ? 'WebGL' : '2D') + '  dpr ' + (window.devicePixelRatio || 1) + '  canvas ' + backW + 'x' + backH + '\n'
-          + 'CPU ' + (navigator.hardwareConcurrency || '?') + '  ' + (COARSE ? 'タッチ端末' : 'マウス端末');
-        statT = now; statFrames = 0; statCost = 0; statPresent = 0;
-      }
+    if (perfLog) {
+      const mode = inCalc ? 'calc' : 'battle';
+      let perf = [];
+      try { perf = ex.GetPerf().split(',').map(Number); } catch (err) { /* 古いビルドでは取れない */ }
+      perfLog.record(now, mode, level, dt, cost, perf);
+      if (now - liveT >= 500) { liveT = now; dbg.setText(perfLog.live(mode, level)); }
     }
   };
   requestAnimationFrame(frame);

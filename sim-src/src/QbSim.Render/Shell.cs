@@ -56,7 +56,16 @@ public sealed class Shell
 
     public void Update(double realDtMs)
     {
-        if (InCalculator) { _calc.Update(realDtMs); _calc.Render(); }
+        Array.Clear(Perf.Ms, 0, Perf.Ms.Length);   // 調査用の記録(Perf.cs)。画面ごとに使う欄が違うので、毎回空にする
+        Perf.SimTicks = 0; Perf.Enemies = 0;
+        if (InCalculator)
+        {
+            Perf.Begin();
+            _calc.Update(realDtMs);
+            Perf.Lap(0);
+            _calc.Render();
+            Perf.Lap(9);
+        }
         else _sim.Update(realDtMs);
     }
 

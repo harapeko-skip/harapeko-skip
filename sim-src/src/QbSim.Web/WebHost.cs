@@ -88,8 +88,50 @@ public static partial class WebHost
         _stepLatched &= d;
         d &= ~_stepLatched;
         shell.SetKeyboardDirections(d);
+        long t0 = Perf.Now();
         shell.Update(dtMs);
-        Present(shell.Frame.Px, BuildJson(shell));
+        long t1 = Perf.Now();
+        string json = BuildJson(shell);
+        long t2 = Perf.Now();
+        Present(shell.Frame.Px, json);
+        long t3 = Perf.Now();
+        var ms = Perf.Ms;
+        ms[10] = (t1 - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        ms[11] = (t2 - t1) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        ms[12] = (t3 - t2) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+    }
+
+    // ---------- 動作の重さの調査(?debug) ----------
+    /// <summary>直前のTickの内訳(Perf.cs)を、カンマ区切りで返す。最後の2つは「進めた固定刻みの回数」と「敵の数」。</summary>
+    [JSExport]
+    public static string GetPerf()
+    {
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        var sb = new StringBuilder(160);
+        foreach (var v in Perf.Ms) sb.Append(v.ToString("0.00", inv)).Append(',');
+        sb.Append(Perf.SimTicks).Append(',').Append(Perf.Enemies);
+        return sb.ToString();
+    }
+
+    /// <summary>端末の速さの目安(JITなしのインタープリタか、AOTかの見分けにも使う)。整数の計算ループと、画面全体への半透明の合成にかかった時間(ms)を返す。</summary>
+    [JSExport]
+    public static string Bench()
+    {
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        long a = Perf.Now();
+        uint x = 12345; long sum = 0;
+        for (int i = 0; i < 3_000_000; i++) { x = x * 1664525u + 1013904223u; sum += (x >> 16) & 0xFF; }
+        double loopMs = Perf.Since(a);
+        var bmp = new Bitmap(1320, 880);
+        long b = Perf.Now();
+        bmp.FillRect(0, 0, 1320, 880, 40, 80, 120, 128);   // 半透明(1画素ずつ混ぜる)
+        double blendMs = Perf.Since(b);
+        var src = new Bitmap(1320, 880);
+        src.Fill(10, 20, 30, 255);
+        long c = Perf.Now();
+        bmp.Blit(src, 0, 0);                                  // 不透明(そのまま写す)
+        double copyMs = Perf.Since(c);
+        return loopMs.ToString("0.0", inv) + "," + blendMs.ToString("0.0", inv) + "," + copyMs.ToString("0.0", inv) + "," + (sum & 1);
     }
 
     // ---------- 入力 ----------

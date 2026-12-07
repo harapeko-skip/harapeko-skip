@@ -6,9 +6,9 @@
 .sim-stage:focus-visible { border-color: var(--pink-deep); }
 .sim-stage canvas { display: block; touch-action: none; }
 .sim-stage:not(.ready) canvas { visibility: hidden; }
-.sim-status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #ffeaf4; font-weight: 700; line-height: 1.8; }
+.sim-status { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #ffeaf4; font-weight: 700; line-height: 1.8; }
 .sim-status[hidden], .sim-error[hidden], #sim-input[hidden] { display: none !important; }
-.sim-error { position: absolute; inset: 0; overflow: auto; background: #3a1530; color: #ffeaf4; padding: 18px; }
+.sim-error { position: absolute; z-index: 2; inset: 0; overflow: auto; background: #3a1530; color: #ffeaf4; padding: 18px; }
 .sim-error h2 { font-size: 17px; margin: 0 0 8px; }
 .sim-error p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; }
 .sim-error pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; line-height: 1.5; background: rgba(0,0,0,.3); padding: 10px; border-radius: 8px; }
@@ -34,5 +34,5 @@
 html.sim-locked, html.sim-locked body { overflow: hidden; }
 .sim-fbtn { position: absolute; z-index: 5; border: 2px solid rgba(255,255,255,.7); background: rgba(29,20,48,.78); color: #fff; font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1; padding: 10px 14px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sim-fexit { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
-.sim-zreset { bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); }
+.sim-zreset { bottom: max(8px, env(safe-area-inset-bottom)); right: max(8px, env(safe-area-inset-right)); }
 .sim-fbtn[hidden] { display: none !important; }
