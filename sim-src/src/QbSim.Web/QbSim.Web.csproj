@@ -11,11 +11,19 @@
     <AssemblyName>QbSimWeb</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <!-- トリミングはリフレクション利用(JSON)を壊しうるので切る(サイズより確実さを優先) -->
+    <!-- トリミング: 通常は切る(リフレクション利用のJSONを壊しうるので、サイトより確実さを優先)。
+         ただしAOTは「トリミング必須」(v1.15 のログ: AOT is not supported without IL trimming)。
+         AOTのときだけ、トリミングを部分的(partial。自分たちのDLLは削らず、.NET本体だけ削る)に入れ、
+         JSONのリフレクション(Dictionary や設定の読み書き)は明示的に有効にして動かし続ける。 -->
     <PublishTrimmed>false</PublishTrimmed>
     <WasmEnableThreads>false</WasmEnableThreads>
     <!-- AOT(速いが、ビルドが遅く配信が大きい)。-p:AotBuild=true で有効 -->
     <RunAOTCompilation Condition="'$(AotBuild)' == 'true'">true</RunAOTCompilation>
+    <PublishTrimmed Condition="'$(AotBuild)' == 'true'">true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <TrimmerSingleWarn>true</TrimmerSingleWarn>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../QbSim.Render/QbSim.Render.csproj" />
