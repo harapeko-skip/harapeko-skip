@@ -154,17 +154,44 @@ public static class AttackFx
         }
         double pad = thick + 3;
         var (x0, y0, x1, y1) = Box(d, c, (minX + maxX) / 2, (minY + maxY) / 2, (maxX - minX) / 2 + pad, (maxY - minY) / 2 + pad);
+
+        // 軽量化: 線分ごとの値を先に計算し、各ピクセルでは「その近くを通る線分」だけを調べる。
+        // m より遠いピクセルは、何も描かれない(太さの半分+光のにじみの範囲より外)ので、結果は同じ。
+        int segs = p.X.Length - 1;
+        if (segs > SegMax) segs = SegMax;
+        double m = 0.5 * thick + 2.4;
+        var sb = SegBuf;
+        for (int k = 0; k < segs; k++)
+        {
+            double ax = p.X[k], ay = p.Y[k], bx2 = p.X[k + 1], by2 = p.Y[k + 1];
+            double vx = bx2 - ax, vy = by2 - ay, l2 = vx * vx + vy * vy;
+            int o = k * 9;
+            sb[o] = ax; sb[o + 1] = ay; sb[o + 2] = vx; sb[o + 3] = vy;
+            sb[o + 4] = l2 > 1e-9 ? 1.0 / l2 : 0;
+            sb[o + 5] = Math.Min(ax, bx2) - m; sb[o + 6] = Math.Max(ax, bx2) + m;
+            sb[o + 7] = Math.Min(ay, by2) - m; sb[o + 8] = Math.Max(ay, by2) + m;
+        }
+        var row = SegRow;
         for (int y = y0; y < y1; y++)
+        {
+            double qy = y + 0.5;
+            int cnt = 0;
+            for (int k = 0; k < segs; k++)
+                if (qy >= sb[k * 9 + 7] && qy <= sb[k * 9 + 8]) row[cnt++] = k;
+            if (cnt == 0) continue;
             for (int x = x0; x < x1; x++)
             {
-                double qx = x + 0.5, qy = y + 0.5, best = double.MaxValue, bestS = 0;
-                for (int i = 1; i < p.X.Length; i++)
+                double qx = x + 0.5, best = double.MaxValue, bestS = 0;
+                for (int j = 0; j < cnt; j++)
                 {
-                    double ax = p.X[i - 1], ay = p.Y[i - 1], vx = p.X[i] - ax, vy = p.Y[i] - ay;
-                    double l2 = vx * vx + vy * vy, t = l2 > 1e-9 ? Clamp01(((qx - ax) * vx + (qy - ay) * vy) / l2) : 0;
+                    int k = row[j], o = k * 9;
+                    if (qx < sb[o + 5] || qx > sb[o + 6]) continue;
+                    double ax = sb[o], ay = sb[o + 1], vx = sb[o + 2], vy = sb[o + 3];
+                    double t = Clamp01(((qx - ax) * vx + (qy - ay) * vy) * sb[o + 4]);
                     double dx = qx - (ax + vx * t), dy = qy - (ay + vy * t), dd = dx * dx + dy * dy;
-                    if (dd < best) { best = dd; bestS = p.S[i - 1] + (p.S[i] - p.S[i - 1]) * t; }
+                    if (dd < best) { best = dd; bestS = p.S[k] + (p.S[k + 1] - p.S[k]) * t; }
                 }
+                if (best == double.MaxValue) continue;
                 double u = (sHead - bestS) / len;
                 if (u < 0 || u > 1) continue;
                 double s = Math.Pow(Math.Sin(Math.PI * u), 0.75);
@@ -175,7 +202,12 @@ public static class AttackFx
                 double q = (dist - half) / 0.9;
                 if (s > 0.05) Over(d, c, x, y, Math.Exp(-q * q) * along * fade * 0.5, 150, 205, 255);
             }
+        }
     }
+
+    private const int SegMax = PathSteps * 2;
+    private static readonly double[] SegBuf = new double[SegMax * 9];   // 描画は1スレッドだけなので、使い回してよい
+    private static readonly int[] SegRow = new int[SegMax];
 
     // ---------------------------------------------------------------- 射撃 ----
     private static readonly double[] ShotAlpha = { 1.0, 0.8, 0.55, 0.3, 0.12 };
@@ -204,10 +236,14 @@ public static class AttackFx
                 }
                 if (f <= 1)                                                        // 銃口の小さな光
                 {
-                    double ddx = X - mx, ddy = Y - my, rr = Math.Sqrt(ddx * ddx + ddy * ddy), ang = Math.Atan2(ddy, ddx);
-                    double star = Math.Pow(Math.Abs(Math.Cos(2 * ang)), 6);
-                    double rad = 7.0 * (1 - 0.35 * f) * (0.35 + 0.65 * star);
-                    Over(d, c, x, y, Clamp01(rad - rr + 0.5) * (1 - 0.4 * f) * 0.85, 255, 240, 170);
+                    double ddx = X - mx, ddy = Y - my, r2 = ddx * ddx + ddy * ddy;
+                    if (r2 < 56.25)                                                // 光の半径は最大7px(+0.5)。それより遠いピクセルは何も描かれない
+                    {
+                        double rr = Math.Sqrt(r2), ang = Math.Atan2(ddy, ddx);
+                        double star = Math.Pow(Math.Abs(Math.Cos(2 * ang)), 6);
+                        double rad = 7.0 * (1 - 0.35 * f) * (0.35 + 0.65 * star);
+                        Over(d, c, x, y, Clamp01(rad - rr + 0.5) * (1 - 0.4 * f) * 0.85, 255, 240, 170);
+                    }
                 }
             }
     }
@@ -228,6 +264,20 @@ public static class AttackFx
         return 1 + 0.26 * n / sum;
     }
 
+    private static readonly double HSum = HAmp[0] + HAmp[1] + HAmp[2] + HAmp[3];
+    private static readonly double[] BlobPh = new double[4];
+    /// <summary>層ごとに1回だけ、凸凹の位相を計算しておく(ピクセルごとに乱数を引き直さない)。BlobRadius と同じ値になる。</summary>
+    private static void BlobPrep(int seed, double t)
+    {
+        for (int i = 0; i < 4; i++) BlobPh[i] = Rand(seed, i) * 2 * Math.PI + 0.8 * t * (1 + 0.3 * i);
+    }
+    private static double BlobRadiusP(double phi)
+    {
+        double n = HAmp[0] * Math.Sin(HK[0] * phi + BlobPh[0]) + HAmp[1] * Math.Sin(HK[1] * phi + BlobPh[1])
+                 + HAmp[2] * Math.Sin(HK[2] * phi + BlobPh[2]) + HAmp[3] * Math.Sin(HK[3] * phi + BlobPh[3]);
+        return 1 + 0.26 * n / HSum;
+    }
+
     private static readonly (double Scale, int R, int G, int B, int End, double Rise)[] FlameLayers =
     {
         (1.00, 235, 70, 30, 9, 0.14), (0.78, 255, 140, 36, 8, 0.08), (0.54, 255, 208, 72, 6, 0.03), (0.30, 255, 248, 220, 4, 0.0),
@@ -246,10 +296,14 @@ public static class AttackFx
         if (f <= 3)
         {
             double rr = R * (0.55 + 0.6 * f / 3.0), ra = 0.6 * (1 - f / 3.0);
-            for (int y = y0; y < y1; y++)
-                for (int x = x0; x < x1; x++)
+            double rIn = rr - 5.2, rOut = rr + 5.2, rIn2 = rIn > 0 ? rIn * rIn : -1, rOut2 = rOut * rOut;   // |q|<4 の帯(|rho-rr|<5.2)だけ描く
+            var (rx0, ry0, rx1, ry1) = Box(d, c, bx, by, rOut + 1, rOut + 1);
+            for (int y = ry0; y < ry1; y++)
+                for (int x = rx0; x < rx1; x++)
                 {
-                    double rho = Math.Sqrt((x + 0.5 - bx) * (x + 0.5 - bx) + (y + 0.5 - by) * (y + 0.5 - by)), q = (rho - rr) / 1.3;
+                    double ex = x + 0.5 - bx, ey = y + 0.5 - by, e2 = ex * ex + ey * ey;
+                    if (e2 >= rOut2 || e2 <= rIn2) continue;
+                    double rho = Math.Sqrt(e2), q = (rho - rr) / 1.3;
                     if (Math.Abs(q) < 4) Over(d, c, x, y, Math.Exp(-q * q) * ra, 255, 246, 220);
                 }
         }
@@ -262,10 +316,13 @@ public static class AttackFx
                 double rad = R * (0.28 + 0.14 * Rand(seed + 55, i * 3 + 2)) * (0.6 + 0.1 * (f - 3));
                 double al = 0.30 * Clamp01(1 - (f - 4) / 6.0);
                 var (sx0, sy0, sx1, sy1) = Box(d, c, px, py, rad + 2, rad + 2);
+                double lim2 = (rad + 0.7) * (rad + 0.7);
                 for (int y = sy0; y < sy1; y++)
                     for (int x = sx0; x < sx1; x++)
                     {
-                        double rr = Math.Sqrt((x + 0.5 - px) * (x + 0.5 - px) + (y + 0.5 - py) * (y + 0.5 - py));
+                        double ex = x + 0.5 - px, ey = y + 0.5 - py, e2 = ex * ex + ey * ey;
+                        if (e2 >= lim2) continue;
+                        double rr = Math.Sqrt(e2);
                         Over(d, c, x, y, Clamp01(rad - rr + 0.7) * al, 70, 52, 56);
                     }
             }
@@ -277,12 +334,25 @@ public static class AttackFx
             double life = f <= L.End - 4 ? 1.0 : Math.Max(0.0, (L.End - f) / 4.0);
             double shrink = 1.0 - 0.07 * Math.Max(0, f - 3);
             double cy = by - R * L.Rise * Math.Min(1.0, f / 7.0);
-            for (int y = y0; y < y1; y++)
-                for (int x = x0; x < x1; x++)
+            // 軽量化: 凸凹の倍率は 0.74〜1.26。外側(1.26倍の外)は何も描かれず、内側(0.74倍の内)は常に全面なので、
+            // 角度(atan2)と凸凹(sin)を計算するのは、その間の帯のピクセルだけにする。結果は同じ。
+            double baseR = R * L.Scale * grow * shrink;
+            double outer = baseR * 1.26 + 0.7, outer2 = outer * outer;
+            double fullIn = baseR * 0.74 - (idx == 0 ? 2.4 : 0.3), fullIn2 = fullIn > 0 ? fullIn * fullIn : -1;
+            BlobPrep(seed + idx * 3, f * 0.6 + idx);
+            var (fx0, fy0, fx1, fy1) = Box(d, c, bx, cy, outer + 1, outer + 1);
+            for (int y = fy0; y < fy1; y++)
+                for (int x = fx0; x < fx1; x++)
                 {
-                    double dx = x + 0.5 - bx, dy = y + 0.5 - cy, rho = Math.Sqrt(dx * dx + dy * dy);
-                    if (rho > R * 1.6) continue;
-                    double rad = R * L.Scale * grow * shrink * BlobRadius(Math.Atan2(dy, dx), seed + idx * 3, f * 0.6 + idx);
+                    double dx = x + 0.5 - bx, dy = y + 0.5 - cy, rho2 = dx * dx + dy * dy;
+                    if (rho2 >= outer2) continue;
+                    if (rho2 < fullIn2)                                                    // 中心の近く: 常に全面(縁取りも無し)
+                    {
+                        Over(d, c, x, y, (idx == 0 ? 0.9 : 0.96) * life, L.R, L.G, L.B);
+                        continue;
+                    }
+                    double rho = Math.Sqrt(rho2);
+                    double rad = baseR * BlobRadiusP(Math.Atan2(dy, dx));
                     double cov = Clamp01(rad - rho + 0.7);
                     if (cov <= 0) continue;
                     if (idx == 0)
@@ -297,10 +367,14 @@ public static class AttackFx
         if (f <= 1)
         {
             double fr = R * 0.62 * (1 + 0.2 * f), fa = 0.9 - 0.45 * f;
-            for (int y = y0; y < y1; y++)
-                for (int x = x0; x < x1; x++)
+            double fr2 = fr * fr;
+            var (gx0, gy0, gx1, gy1) = Box(d, c, bx, by, fr + 1, fr + 1);
+            for (int y = gy0; y < gy1; y++)
+                for (int x = gx0; x < gx1; x++)
                 {
-                    double rho = Math.Sqrt((x + 0.5 - bx) * (x + 0.5 - bx) + (y + 0.5 - by) * (y + 0.5 - by));
+                    double ex = x + 0.5 - bx, ey = y + 0.5 - by, e2 = ex * ex + ey * ey;
+                    if (e2 >= fr2) continue;
+                    double rho = Math.Sqrt(e2);
                     Over(d, c, x, y, Clamp01(fr - rho) * fa, 255, 255, 240);
                 }
         }
@@ -318,8 +392,9 @@ public static class AttackFx
                 for (int x = sx0; x < sx1; x++)
                 {
                     double X = x + 0.5, Y = y + 0.5, tt = Clamp01(((X - ax) * sgx + (Y - ay) * sgy) / sg2);
-                    double ddx = X - (ax + sgx * tt), ddy = Y - (ay + sgy * tt), dd = Math.Sqrt(ddx * ddx + ddy * ddy);
-                    Over(d, c, x, y, Clamp01(1.6 - dd + 0.5) * a, 255, 236, 140);
+                    double ddx = X - (ax + sgx * tt), ddy = Y - (ay + sgy * tt), dd2 = ddx * ddx + ddy * ddy;
+                    if (dd2 >= 4.41) continue;                                         // 2.1px より遠いピクセルは何も描かれない
+                    Over(d, c, x, y, Clamp01(1.6 - Math.Sqrt(dd2) + 0.5) * a, 255, 236, 140);
                 }
         }
     }
