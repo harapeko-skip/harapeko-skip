@@ -39,7 +39,9 @@ public sealed class SlotStore
 
     public void Set(int idx, JsonObject? entry)
     {
-        if (entry == null) _slots.Remove(idx); else _slots[idx] = entry;
+        // 文字にして読み直した形で持つ。計算機でその場で作った値(long/doubleのまま)と、ファイルから読んだ値(JsonElement)は、
+        // JsonValue.TryGetValue<double> などの読み取りの結果が違い(longをdoubleとしては読めない)、保存直後の枠だけ能力値が初期値になっていた。
+        if (entry == null) _slots.Remove(idx); else _slots[idx] = (JsonObject)JsonNode.Parse(entry.ToJsonString())!;
         Save();
     }
 

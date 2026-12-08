@@ -21,7 +21,7 @@ public readonly record struct ClipRect(double X0, double Y0, double X1, double Y
 public sealed record TextItem(string Text, double X, double Y, TextAnchor Anchor, double SizePx, bool Bold, uint Rgb, double Opacity = 1.0, uint? OutlineRgb = null, TextFont Font = TextFont.Pop, ClipRect? Clip = null);
 
 /// <summary>計算機で登録された武器1件(slots.json の1要素。Python版と同じ形式)。</summary>
-public sealed record SlotEntry(string Weapon, int WeaponLv, string? Quality, int QualityLv, string? Prefix, int PrefixLv, JsonNode? EditData = null);
+public sealed record SlotEntry(string Weapon, int WeaponLv, string? Quality, int QualityLv, string? Prefix, int PrefixLv, JsonNode? EditData = null, GameData? Data = null);
 
 /// <summary>マウス操作の結果、ウィンドウ側で行うべき操作。</summary>
 public enum WindowAction { None, Close, Minimize, Drag, Calculator, Simulator }
@@ -78,8 +78,6 @@ public sealed class SimView
 
     private readonly AssetStore _a;
     private readonly GameData _data;
-    /// <summary>保存枠の武器を組み立てるためのデータ。計算機で登録した武器・接頭語を足した複製(戦闘の抽選などに使う _data には登録を足さない)。計算機から戻るたびに作り直す。</summary>
-    private GameData _slotData = null!;
     private readonly IRng _rng;
     private readonly Bitmap _bg;
     private readonly Dictionary<int, Bitmap> _faces = new();
@@ -251,15 +249,18 @@ public sealed class SimView
     /// <summary>計算機で記録した武器(slots.json)から、シミュレーターで使える保存枠を作り直す。計算機から戻るたびに呼ぶ。</summary>
     public void ReloadSlots()
     {
-        _slotData = _data.CloneForCalc();
-        _slotData.ApplyRegistry(_store.Registry);   // 計算機の「登録する(…)」で作った武器・接頭語を、この保存枠の読み込みで使えるようにする
+        // 古い記録(枠に「custom」が無い)のために、現在の登録も用意しておく。戦闘の抽選に使う _data には登録を足さない(抽選の乱数の順序を変えないため)
+        var registryData = _data.CloneForCalc();
+        registryData.ApplyRegistry(_store.Registry);
         _slots.Clear();
         for (int i = 1; i <= 7; i++)
         {
             if (_store.Get(i) is not JsonObject o) continue;
             string? Str(string n) => o[n] is JsonValue v && v.TryGetValue<string>(out var x) ? x : null;
             int Int(string n) => o[n] is JsonValue v && v.TryGetValue<int>(out var x) ? x : 0;
-            var e = new SlotEntry(Str("weapon") ?? "", Int("weapon_lv"), Str("quality"), Int("quality_lv"), Str("prefix"), Int("prefix_lv"), o["edit_data"]?.DeepClone());
+            string weapon = Str("weapon") ?? "";
+            if (!TrySlotData(o, weapon, Str("prefix"), registryData, out var sd)) continue;   // 登録を復元できない枠は未登録扱い
+            var e = new SlotEntry(weapon, Int("weapon_lv"), Str("quality"), Int("quality_lv"), Str("prefix"), Int("prefix_lv"), o["edit_data"]?.DeepClone(), sd);
             if (IsUsable(e)) _slots[i] = e; // 登録が失われた武器など、シミュレーターで扱えないものは未登録扱い
         }
         // 選択中の保存枠が消えた/使えなくなった場合は、簡易選択に戻す
@@ -268,25 +269,71 @@ public sealed class SimView
         if (Sim != null) ApplyLoadout();
     }
 
+    /// <summary>
+    /// 枠の武器・接頭語を組み立てるデータを作る。登録した武器・接頭語(「登録する」)は、枠に残した「custom」「custom_prefix」から、この枠だけの複製に登録して作る。
+    /// 登録は種類ごとに1つだけ上書きされるので、現在の登録(registry)には頼らない(2本目を登録しても、1本目の枠が使えなくならない)。
+    /// 枠に「custom」が無い古い記録は、現在の登録に同じ名前があればそれを使う。登録武器・接頭語を使わない枠は data=null(=通常のデータ)。登録を復元できないときは false。
+    /// </summary>
+    private bool TrySlotData(JsonObject o, string weapon, string? prefix, GameData registryData, out GameData? data)
+    {
+        data = null;
+        string? trigger = null, name = null, chosen = null, customPrefix = null;
+        if (o["custom"] is JsonObject c)
+        {
+            trigger = c["trigger"] is JsonValue t && t.TryGetValue<string>(out var ts) ? ts : null;
+            name = c["name"] is JsonValue n && n.TryGetValue<string>(out var ns) ? ns : null;
+            chosen = c["weapon"] is JsonValue w && w.TryGetValue<string>(out var ws) ? ws : null;
+            if (trigger == null || name == null || chosen == null) return false;
+        }
+        else if (registryData.CustomWeapons.TryGetValue(weapon, out var cw))
+        {
+            trigger = registryData.CustomByTrigger.FirstOrDefault(kv => kv.Value == weapon).Key;
+            name = cw.Name; chosen = cw.Weapon;
+            if (trigger == null) return false;
+        }
+        if (o["custom_prefix"] is JsonValue pv && pv.TryGetValue<string>(out var ps)) customPrefix = ps;
+        else if (prefix != null && prefix == registryData.CustomPrefixName) customPrefix = prefix;
+        if (trigger == null && customPrefix == null) return true;   // 登録を使わない枠
+
+        var d = _data.CloneForCalc();
+        if (trigger != null)
+        {
+            if (name != weapon || !d.RegisterWeaponLabels.ContainsKey(trigger) || !d.Edit.CategoryWeapons.TryGetValue(trigger, out var cat) || !cat.Contains(chosen!)) return false;
+            if (d.CheckWeaponName(trigger, name!) != null) return false;
+            d.RegisterCustomWeapon(trigger, name!, chosen!);
+        }
+        if (customPrefix != null)
+        {
+            if (d.CheckPrefixName(customPrefix) != null) return false;
+            d.SetCustomPrefix(customPrefix);
+        }
+        data = d;
+        return true;
+    }
+
+    private GameData DataOf(SlotEntry e) => e.Data ?? _data;
+
     /// <summary>登録した武器(エディット武器)なら、保存枠の edit_data から基本値・追加効果・見た目のIDを作る。通常の武器はnull。</summary>
     private WeaponOverride? OverrideOf(SlotEntry e)
     {
-        if (!_slotData.CustomWeapons.TryGetValue(e.Weapon, out var c)) return null;
-        var st = EditState.FromJson(e.EditData, _slotData.Edit, c.Template);
-        return new WeaponOverride(st.ToWeaponBase(_slotData.WeaponType(e.Weapon) == "explosive"), st.ToEffects(_slotData.Edit, c.Template, e.WeaponLv), c.Id);
+        var d = DataOf(e);
+        if (!d.CustomWeapons.TryGetValue(e.Weapon, out var c)) return null;
+        var st = EditState.FromJson(e.EditData, d.Edit, c.Template);
+        return new WeaponOverride(st.ToWeaponBase(d.WeaponType(e.Weapon) == "explosive"), st.ToEffects(d.Edit, c.Template, e.WeaponLv), c.Id);
     }
 
     /// <summary>この武器の見た目・動作のID(0〜15)。登録した武器は、登録時に選んだ武器のID。通常の武器は名前から。</summary>
     private int WeaponIdOf(SlotEntry e) =>
-        _slotData.CustomWeapons.TryGetValue(e.Weapon, out var c) ? c.Id : WeaponBuilder.NameToId[e.Weapon];
+        DataOf(e).CustomWeapons.TryGetValue(e.Weapon, out var c) ? c.Id : WeaponBuilder.NameToId[e.Weapon];
 
     private bool IsUsable(SlotEntry e)
     {
-        if (!_slotData.CustomWeapons.ContainsKey(e.Weapon) && !WeaponBuilder.NameToId.ContainsKey(e.Weapon)) return false;
-        if (!_slotData.WeaponLevels.TryGetValue(e.Weapon, out var wl) || e.WeaponLv < 0 || e.WeaponLv >= wl.Count || wl[e.WeaponLv] == null) return false;
-        if (!_slotData.WeaponsBase.ContainsKey(e.Weapon)) return false;
-        if (e.Quality != null && (!_slotData.Quality.TryGetValue(e.Quality, out var q) || e.QualityLv < 0 || e.QualityLv >= q.Levels.Count || q.Levels[e.QualityLv] == null)) return false;
-        if (e.Prefix != null && !_slotData.Prefixes.Any(x => x.Name == e.Prefix)) return false;
+        var d = DataOf(e);
+        if (!d.CustomWeapons.ContainsKey(e.Weapon) && !WeaponBuilder.NameToId.ContainsKey(e.Weapon)) return false;
+        if (!d.WeaponLevels.TryGetValue(e.Weapon, out var wl) || e.WeaponLv < 0 || e.WeaponLv >= wl.Count || wl[e.WeaponLv] == null) return false;
+        if (!d.WeaponsBase.ContainsKey(e.Weapon)) return false;
+        if (e.Quality != null && (!d.Quality.TryGetValue(e.Quality, out var q) || e.QualityLv < 0 || e.QualityLv >= q.Levels.Count || q.Levels[e.QualityLv] == null)) return false;
+        if (e.Prefix != null && !d.Prefixes.Any(x => x.Name == e.Prefix)) return false;
         return true;
     }
 
@@ -301,10 +348,10 @@ public sealed class SimView
     }
 
     private SimWeapon BuildWeapon(SlotEntry e) =>
-        WeaponBuilder.Build(_slotData, e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv, OverrideOf(e));
+        WeaponBuilder.Build(DataOf(e), e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv, OverrideOf(e));
 
     private WeaponBonus BonusOf(SlotEntry? e) =>
-        e == null ? default : WeaponBuilder.BonusOf(_slotData, e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv, OverrideOf(e));
+        e == null ? default : WeaponBuilder.BonusOf(DataOf(e), e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv, OverrideOf(e));
 
     private Loadout MakeLoadout()
     {

@@ -85,6 +85,18 @@ public sealed class EditState
         return res;
     }
 
+    /// <summary>JSONの数値を、書かれ方(整数・小数・文字から読んだ値)によらず double で読む。JsonValue.TryGetValue&lt;double&gt; は、long で作った値を読めない。</summary>
+    private static bool TryNum(JsonNode? n, out double d)
+    {
+        d = 0;
+        if (n is not JsonValue v) return false;
+        if (v.TryGetValue(out double x)) { d = x; return true; }
+        if (v.TryGetValue(out long l)) { d = l; return true; }
+        if (v.TryGetValue(out int i)) { d = i; return true; }
+        if (v.TryGetValue(out decimal m)) { d = (double)m; return true; }
+        return false;
+    }
+
     /// <summary>slots.json の "edit_data" から読む。欠けた項目は初期値で補う(不正な形でも落とさない)。</summary>
     public static EditState FromJson(JsonNode? node, EditDefs defs, string template)
     {
@@ -94,14 +106,14 @@ public sealed class EditState
         {
             if (root["base"] is JsonObject b)
                 foreach (var key in s.Base.Keys.ToList())
-                    if (b[key] is JsonValue v && v.TryGetValue<double>(out var d)) s.Base[key] = d;
+                    if (TryNum(b[key], out var d)) s.Base[key] = d;
             if (root["options"] is JsonObject o)
                 foreach (var od in defs.OptionDefs[template])
                     if (o[od.Key] is JsonObject e)
                     {
                         var st = s.Options[od.Key];
                         if (e["checked"] is JsonValue c && c.TryGetValue<bool>(out var cb)) st.Checked = cb;
-                        if (e["value"] is JsonValue v2 && v2.TryGetValue<double>(out var d2)) st.Value = d2;
+                        if (TryNum(e["value"], out var d2)) st.Value = d2;
                     }
         }
         catch (Exception) { return Defaults(defs, template); }

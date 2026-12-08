@@ -293,7 +293,15 @@ public sealed partial class CalcView
                 fg = _selWeapon != null ? "#FFFFFF" : CalcEngine.Sub;
                 break;
         }
-        Fill(x, y, it.W, it.H, bg);
+        int bw = it.W;
+        if (_dlg == Dlg.Edit && _sess != null && it.Cls == "Label" && it.Role == "header" && IsEditTitleSample(text))
+        {
+            // 見出しは、Python版の実物から書き出したときの見本の文字(「ぼくのmelee(近接)」)が入っているので、いま編集している武器の名前に差し替える
+            text = _sess.Title;
+            bw = Math.Max(it.W, (int)Math.Ceiling(Width(text, it.Font!.Size, it.Font.Bold)) + 24);
+            x = Math.Max(ox + 4, x - (bw - it.W) / 2);   // 中央を変えずに、文字が収まる幅へ広げる
+        }
+        Fill(x, y, bw, it.H, bg);
 
         if (it.Cls == "Entry") { DrawEntry(it, x, y); return; }
         if (it.Image && _closeBtn != null) { Frame.Blit(_closeBtn, x, y); return; }
@@ -307,10 +315,13 @@ public sealed partial class CalcView
         for (int i = 0; i < lines.Length; i++)
         {
             double cy = top + f.Linespace * (i + 0.5);
-            Texts.Add(new TextItem(lines[i], center ? x + it.W / 2.0 : x + 1, cy, center ? TextAnchor.Center : TextAnchor.Left,
+            Texts.Add(new TextItem(lines[i], center ? x + bw / 2.0 : x + 1, cy, center ? TextAnchor.Center : TextAnchor.Left,
                 Px(f.Size), f.Bold, Col(fg), 1.0, null, TextFont.Rounded, null));
         }
     }
+
+    private static bool IsEditTitleSample(string text) =>
+        text is "ぼくのmelee（近接）" or "ぼくのranged（射撃）" or "ぼくのexplosive（爆発）";
 
     private void DrawEntry(LItem it, int x, int y)
     {

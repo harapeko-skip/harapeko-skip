@@ -363,6 +363,10 @@ public sealed class CalcModel
             EnsureEdit(Weapon);
             entry["edit_data"] = _edit[Weapon].ToJson(_d.Edit, template);
         }
+        // 登録した武器・接頭語は、登録が上書きされても枠だけで復元できるよう、名前・種類・見た目の武器を枠にも残す
+        if (_d.CustomWeapons.TryGetValue(Weapon, out var cw) && TriggerOf(Weapon) is { } trig)
+            entry["custom"] = new JsonObject { ["trigger"] = trig, ["name"] = cw.Name, ["weapon"] = cw.Weapon };
+        if (_d.CustomPrefixName != null && Prefix == _d.CustomPrefixName) entry["custom_prefix"] = _d.CustomPrefixName;
         _slots.Set(idx, entry);
     }
 
@@ -371,8 +375,13 @@ public sealed class CalcModel
         var e = _slots.Get(idx);
         if (e == null) return;
         string weapon = e["weapon"]?.GetValue<string>() ?? "";
-        // 保存後にカスタム武器の登録情報が失われている場合は、既定の武器に戻す
-        if (!_d.WeaponTypes.Any(w => w.Name == weapon)) weapon = _d.WeaponOrder[0];
+        RestoreCustomFromSlot(e, weapon);   // 登録が上書きされていても、この枠の武器・接頭語を「登録する」の現在の登録に戻す
+        // 枠に登録の情報が無く、登録も失われている場合(古い記録)は、既定の武器に戻す
+        if (!_d.WeaponTypes.Any(w => w.Name == weapon))
+        {
+            if (e["custom"] != null) Notice = "この枠の武器は、同じ名前の別の登録があるため呼び出せません。";
+            weapon = _d.WeaponOrder[0];
+        }
         Weapon = weapon;
         string? template = _d.EditTemplateKey(weapon);
         if (template != null)
@@ -389,6 +398,40 @@ public sealed class CalcModel
         PrefixLv = e["prefix_lv"]!.GetValue<int>();
         UpdatePrefixLvState();
         Refresh();
+    }
+
+    /// <summary>
+    /// 枠に残した「custom」(武器の名前・種類・見た目の武器)と「custom_prefix」を、現在の登録に戻す。
+    /// 登録は種類(近接/射撃/爆発)ごとに1つだけなので、別の武器が登録されていれば、この枠の武器で上書きする。
+    /// 同じ名前が別の種類にすでに登録されているときなど、登録できなければ何もしない。
+    /// </summary>
+    private void RestoreCustomFromSlot(JsonObject e, string weapon)
+    {
+        bool changed = false;
+        try
+        {
+            if (e["custom"] is JsonObject c)
+            {
+                string? trigger = c["trigger"]?.GetValue<string>(), name = c["name"]?.GetValue<string>(), chosen = c["weapon"]?.GetValue<string>();
+                if (trigger != null && name != null && chosen != null && name == weapon
+                    && _d.Edit.CategoryWeapons.TryGetValue(trigger, out var cat) && cat.Contains(chosen))
+                {
+                    bool already = _d.CustomByTrigger.TryGetValue(trigger, out var cur) && cur == name
+                        && _d.CustomWeapons.TryGetValue(name, out var cw) && cw.Weapon == chosen;
+                    if (!already && _d.CheckWeaponName(trigger, name) == null)
+                    {
+                        _d.CustomByTrigger.TryGetValue(trigger, out var old);
+                        _d.RegisterCustomWeapon(trigger, name, chosen);
+                        if (old != null) _edit.Remove(old);
+                        changed = true;
+                    }
+                }
+            }
+            string? cp = e["custom_prefix"]?.GetValue<string>();
+            if (cp != null && _d.CustomPrefixName != cp && _d.CheckPrefixName(cp) == null) { _d.SetCustomPrefix(cp); changed = true; }
+        }
+        catch (Exception) { /* 壊れた枠でも画面を止めない */ }
+        if (changed) SaveRegistry();
     }
 
     // ============== 表示内容の生成(Python版 _refresh_* の移植) ==============
