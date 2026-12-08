@@ -45,14 +45,47 @@ public sealed partial class CalcView
         var key = (g.BoxW, g.BoxH, g.TailCx);
         if (!_tipCache.TryGetValue(key, out var bmp)) _tipCache[key] = bmp = SlotTooltip.Build(g.BoxW, g.BoxH, g.TailCx);
 
-        // 吹き出しの下に隠れる文字(背景側)を取り除いてから重ねる
-        Texts.RemoveAll(t =>
-        {
-            double w = (t.Bold ? _bold : _reg).Width(t.Text, t.SizePx);
-            double x0 = t.Anchor == TextAnchor.Left ? t.X : t.Anchor == TextAnchor.Center ? t.X - w / 2 : t.X - w;
-            return x0 < g.PopX + g.PopW && x0 + w > g.PopX && t.Y + t.SizePx / 2 > g.PopY && t.Y - t.SizePx / 2 < g.PopY + g.PopH;
-        });
+        // 吹き出しと重なる文字(背景側)は、吹き出しの外側の部分だけを残す(上部の武器名などを丸ごと消さない)
+        HideTextsUnder(g.PopX, g.PopY, g.PopW, g.PopH);
         Frame.Blit(bmp, g.PopX, g.PopY);
         Texts.Add(Txt(name, g.PopX + SlotTooltip.Pad + g.BoxW / 2.0, g.PopY + SlotTooltip.Pad + g.BoxH / 2.0, 11, true, "FFFFFF", TextFont.Rounded, TextAnchor.Center));
+    }
+
+    /// <summary>
+    /// 指定の四角形の下に隠れる部分の文字だけを隠す。重なる文字は消さず、同じ位置のまま、四角形の外側(左・右・上・下の4枚の切り取り範囲)だけを描く。
+    /// 範囲は互いに重ならないので、重なり部分が二重に濃くなることはない。もとの切り取り範囲(Clip)があれば、その内側に限る。
+    /// </summary>
+    private void HideTextsUnder(int rx, int ry, int rw, int rh)
+    {
+        double rx1 = rx + rw, ry1 = ry + rh;
+        var result = new List<TextItem>(Texts.Count + 8);
+        foreach (var t in Texts)
+        {
+            var font = t.Font == TextFont.Maru ? _maru : t.Bold ? _bold : _reg;
+            double w = font.WidthWithFallback(t.Text, t.SizePx) * (t.Bold ? 1.04 : 1.0);
+            double x0 = t.Anchor == TextAnchor.Left ? t.X : t.Anchor == TextAnchor.Center ? t.X - w / 2 : t.X - w;
+            bool hit = x0 < rx1 && x0 + w > rx && t.Y + t.SizePx / 2 > ry && t.Y - t.SizePx / 2 < ry1;
+            if (!hit) { result.Add(t); continue; }
+            double big = 100000;
+            var parts = new[]
+            {
+                new ClipRect(-big, -big, rx, big),        // 左
+                new ClipRect(rx1, -big, big, big),        // 右
+                new ClipRect(rx, -big, rx1, ry),          // 上
+                new ClipRect(rx, ry1, rx1, big),          // 下
+            };
+            foreach (var part in parts)
+            {
+                var c = part;
+                if (t.Clip is ClipRect old)
+                {
+                    c = new ClipRect(Math.Max(c.X0, old.X0), Math.Max(c.Y0, old.Y0), Math.Min(c.X1, old.X1), Math.Min(c.Y1, old.Y1));
+                }
+                if (c.X1 <= c.X0 || c.Y1 <= c.Y0) continue;
+                result.Add(t with { Clip = c });
+            }
+        }
+        Texts.Clear();
+        Texts.AddRange(result);
     }
 }

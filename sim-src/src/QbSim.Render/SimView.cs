@@ -21,7 +21,7 @@ public readonly record struct ClipRect(double X0, double Y0, double X1, double Y
 public sealed record TextItem(string Text, double X, double Y, TextAnchor Anchor, double SizePx, bool Bold, uint Rgb, double Opacity = 1.0, uint? OutlineRgb = null, TextFont Font = TextFont.Pop, ClipRect? Clip = null);
 
 /// <summary>計算機で登録された武器1件(slots.json の1要素。Python版と同じ形式)。</summary>
-public sealed record SlotEntry(string Weapon, int WeaponLv, string? Quality, int QualityLv, string? Prefix, int PrefixLv);
+public sealed record SlotEntry(string Weapon, int WeaponLv, string? Quality, int QualityLv, string? Prefix, int PrefixLv, JsonNode? EditData = null);
 
 /// <summary>マウス操作の結果、ウィンドウ側で行うべき操作。</summary>
 public enum WindowAction { None, Close, Minimize, Drag, Calculator, Simulator }
@@ -78,6 +78,8 @@ public sealed class SimView
 
     private readonly AssetStore _a;
     private readonly GameData _data;
+    /// <summary>保存枠の武器を組み立てるためのデータ。計算機で登録した武器・接頭語を足した複製(戦闘の抽選などに使う _data には登録を足さない)。計算機から戻るたびに作り直す。</summary>
+    private GameData _slotData = null!;
     private readonly IRng _rng;
     private readonly Bitmap _bg;
     private readonly Dictionary<int, Bitmap> _faces = new();
@@ -249,14 +251,16 @@ public sealed class SimView
     /// <summary>計算機で記録した武器(slots.json)から、シミュレーターで使える保存枠を作り直す。計算機から戻るたびに呼ぶ。</summary>
     public void ReloadSlots()
     {
+        _slotData = _data.CloneForCalc();
+        _slotData.ApplyRegistry(_store.Registry);   // 計算機の「登録する(…)」で作った武器・接頭語を、この保存枠の読み込みで使えるようにする
         _slots.Clear();
         for (int i = 1; i <= 7; i++)
         {
             if (_store.Get(i) is not JsonObject o) continue;
             string? Str(string n) => o[n] is JsonValue v && v.TryGetValue<string>(out var x) ? x : null;
             int Int(string n) => o[n] is JsonValue v && v.TryGetValue<int>(out var x) ? x : 0;
-            var e = new SlotEntry(Str("weapon") ?? "", Int("weapon_lv"), Str("quality"), Int("quality_lv"), Str("prefix"), Int("prefix_lv"));
-            if (IsUsable(e)) _slots[i] = e; // 計算機独自の編集武器など、シミュレーターで扱えないものは未登録扱い
+            var e = new SlotEntry(Str("weapon") ?? "", Int("weapon_lv"), Str("quality"), Int("quality_lv"), Str("prefix"), Int("prefix_lv"), o["edit_data"]?.DeepClone());
+            if (IsUsable(e)) _slots[i] = e; // 登録が失われた武器など、シミュレーターで扱えないものは未登録扱い
         }
         // 選択中の保存枠が消えた/使えなくなった場合は、簡易選択に戻す
         if (_mainSlot is int m && !_slots.ContainsKey(m)) _mainSlot = null;
@@ -264,12 +268,25 @@ public sealed class SimView
         if (Sim != null) ApplyLoadout();
     }
 
+    /// <summary>登録した武器(エディット武器)なら、保存枠の edit_data から基本値・追加効果・見た目のIDを作る。通常の武器はnull。</summary>
+    private WeaponOverride? OverrideOf(SlotEntry e)
+    {
+        if (!_slotData.CustomWeapons.TryGetValue(e.Weapon, out var c)) return null;
+        var st = EditState.FromJson(e.EditData, _slotData.Edit, c.Template);
+        return new WeaponOverride(st.ToWeaponBase(_slotData.WeaponType(e.Weapon) == "explosive"), st.ToEffects(_slotData.Edit, c.Template, e.WeaponLv), c.Id);
+    }
+
+    /// <summary>この武器の見た目・動作のID(0〜15)。登録した武器は、登録時に選んだ武器のID。通常の武器は名前から。</summary>
+    private int WeaponIdOf(SlotEntry e) =>
+        _slotData.CustomWeapons.TryGetValue(e.Weapon, out var c) ? c.Id : WeaponBuilder.NameToId[e.Weapon];
+
     private bool IsUsable(SlotEntry e)
     {
-        if (!WeaponBuilder.NameToId.ContainsKey(e.Weapon)) return false;
-        if (!_data.WeaponLevels.TryGetValue(e.Weapon, out var wl) || e.WeaponLv < 0 || e.WeaponLv >= wl.Count || wl[e.WeaponLv] == null) return false;
-        if (e.Quality != null && (!_data.Quality.TryGetValue(e.Quality, out var q) || e.QualityLv < 0 || e.QualityLv >= q.Levels.Count || q.Levels[e.QualityLv] == null)) return false;
-        if (e.Prefix != null && !_data.Prefixes.Any(x => x.Name == e.Prefix)) return false;
+        if (!_slotData.CustomWeapons.ContainsKey(e.Weapon) && !WeaponBuilder.NameToId.ContainsKey(e.Weapon)) return false;
+        if (!_slotData.WeaponLevels.TryGetValue(e.Weapon, out var wl) || e.WeaponLv < 0 || e.WeaponLv >= wl.Count || wl[e.WeaponLv] == null) return false;
+        if (!_slotData.WeaponsBase.ContainsKey(e.Weapon)) return false;
+        if (e.Quality != null && (!_slotData.Quality.TryGetValue(e.Quality, out var q) || e.QualityLv < 0 || e.QualityLv >= q.Levels.Count || q.Levels[e.QualityLv] == null)) return false;
+        if (e.Prefix != null && !_slotData.Prefixes.Any(x => x.Name == e.Prefix)) return false;
         return true;
     }
 
@@ -284,10 +301,10 @@ public sealed class SimView
     }
 
     private SimWeapon BuildWeapon(SlotEntry e) =>
-        WeaponBuilder.Build(_data, e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv);
+        WeaponBuilder.Build(_slotData, e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv, OverrideOf(e));
 
     private WeaponBonus BonusOf(SlotEntry? e) =>
-        e == null ? default : WeaponBuilder.BonusOf(_data, e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv);
+        e == null ? default : WeaponBuilder.BonusOf(_slotData, e.Weapon, e.WeaponLv, e.Quality, e.QualityLv, e.Prefix, e.PrefixLv, OverrideOf(e));
 
     private Loadout MakeLoadout()
     {
@@ -297,7 +314,7 @@ public sealed class SimView
             SelectedCharId,
             new BaseStatus { Magic = _stat["magic"], Speed = _stat["speed"], Mental = _stat["mental"], Luck = _stat["luck"] },
             _stat["love"], _stat["lv"], _stat["wave"], BuildWeapon(main), BonusOf(main), BonusOf(sub),
-            sub != null ? WeaponBuilder.NameToId[sub.Weapon] : null);
+            sub != null ? WeaponIdOf(sub) : null);
     }
 
     private EffectiveStatus? _eff;   // 画面に出す実効能力値(戦闘中は戦闘開始時の値のまま。Python版と同じ)

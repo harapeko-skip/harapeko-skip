@@ -66,6 +66,9 @@ public sealed class EffectSet
     }
 }
 
+/// <summary>エディット武器(登録した武器)を戦闘で使うための、基本値・追加効果・見た目のID(登録時に選んだ武器のID)。</summary>
+public sealed record WeaponOverride(WeaponBase Base, List<Effect> Effects, int Id);
+
 public static class WeaponBuilder
 {
     /// <summary>近接武器の攻撃間隔の下限(ms)。ゲーム本体の仕様。</summary>
@@ -87,9 +90,9 @@ public static class WeaponBuilder
     };
 
     /// <summary>選択中の武器の効果を合成(フィルター済み)。</summary>
-    public static EffectSet MergedEffects(GameData d, string weapon, int wlv, string? quality, int qlv, string? prefix, int plv)
+    public static EffectSet MergedEffects(GameData d, string weapon, int wlv, string? quality, int qlv, string? prefix, int plv, WeaponOverride? ov = null)
     {
-        var we = d.WeaponLevels[weapon][wlv]!.E;
+        var we = ov != null ? ov.Effects : d.WeaponLevels[weapon][wlv]!.E;
         var qe = quality != null ? d.Quality[quality].Levels[qlv]?.E : null;
         List<Effect>? pe = null;
         if (prefix != null)
@@ -101,19 +104,19 @@ public static class WeaponBuilder
     }
 
     /// <summary>武器の魔力等ボーナス(mp/agi/mnd/luck の加算分)。</summary>
-    public static WeaponBonus BonusOf(GameData d, string weapon, int wlv, string? quality, int qlv, string? prefix, int plv)
+    public static WeaponBonus BonusOf(GameData d, string weapon, int wlv, string? quality, int qlv, string? prefix, int plv, WeaponOverride? ov = null)
     {
-        var f = MergedEffects(d, weapon, wlv, quality, qlv, prefix, plv);
+        var f = MergedEffects(d, weapon, wlv, quality, qlv, prefix, plv, ov);
         return new WeaponBonus(
             PyMath.Int(f.Get("mp", "flat")), PyMath.Int(f.Get("agi", "flat")),
             PyMath.Int(f.Get("mnd", "flat")), PyMath.Int(f.Get("luck", "flat")));
     }
 
-    public static SimWeapon Build(GameData d, string weapon, int wlv, string? quality, int qlv, string? prefix, int plv)
+    public static SimWeapon Build(GameData d, string weapon, int wlv, string? quality, int qlv, string? prefix, int plv, WeaponOverride? ov = null)
     {
         string wtype = d.WeaponType(weapon);
-        var b = d.WeaponsBase[weapon];
-        var f = MergedEffects(d, weapon, wlv, quality, qlv, prefix, plv);
+        var b = ov != null ? ov.Base : d.WeaponsBase[weapon];
+        var f = MergedEffects(d, weapon, wlv, quality, qlv, prefix, plv, ov);
 
         double dmgPct = f.Get("dmg", "pct");
         int mindmgFlat = PyMath.Int(f.Get("mindmg", "flat"));
@@ -151,7 +154,7 @@ public static class WeaponBuilder
         }
 
         return new SimWeapon(
-            weapon, NameToId[weapon], ToAttackType(wtype), minDamage, randDamage,
+            weapon, ov != null ? ov.Id : NameToId[weapon], ToAttackType(wtype), minDamage, randDamage,
             f.Get("crit", "pct"), PyMath.Int(f.Get("kb", "flat")), f.Get("fatal", "pct"),
             f.Get("hpcur", "pct"), f.Get("hpmax", "pct"),
             rangeOrArea, attackRateMs, reloadRateMs, maxAmmo,

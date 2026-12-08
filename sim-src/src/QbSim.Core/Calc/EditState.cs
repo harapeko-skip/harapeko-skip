@@ -63,6 +63,28 @@ public sealed class EditState
         return new JsonObject { ["base"] = b, ["options"] = o };
     }
 
+    /// <summary>基本値を、通常武器の WeaponsBase と同じ形にする(CalcModel.EditBase と同じ計算。リロード速度は編集不可の固定値1000)。</summary>
+    public WeaponBase ToWeaponBase(bool explosive)
+    {
+        int range = PyMath.Round(Base["range"]);
+        bool hasAmmo = Base.ContainsKey("ammo");
+        return new WeaponBase(Base["dmg_min"], Base["dmg_max"], explosive ? null : range, explosive ? range : null,
+            PyMath.Round(Base["aspd"]), hasAmmo ? 1000 : null, hasAmmo ? PyMath.Round(Base["ammo"]) : null);
+    }
+
+    /// <summary>チェック済みの追加効果を通常武器の効果と同じ形にする(CalcModel.EditEffects と同じ計算。値はLv0の値で、武器Lvを1つ上げるごとに同じ値が加算される)。</summary>
+    public List<Effect> ToEffects(EditDefs defs, string template, int weaponLv)
+    {
+        var res = new List<Effect>();
+        int mult = weaponLv + 1;
+        foreach (var od in defs.OptionDefs[template])
+        {
+            if (!Options.TryGetValue(od.Key, out var opt) || !opt.Checked || opt.Value == 0) continue;
+            res.Add(new Effect(od.Key, od.Unit, Math.Round(opt.Value * mult, 4, MidpointRounding.ToEven)) { IsFloat = od.Decimals != 0 });
+        }
+        return res;
+    }
+
     /// <summary>slots.json の "edit_data" から読む。欠けた項目は初期値で補う(不正な形でも落とさない)。</summary>
     public static EditState FromJson(JsonNode? node, EditDefs defs, string template)
     {

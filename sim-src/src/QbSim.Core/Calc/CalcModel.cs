@@ -285,27 +285,7 @@ public sealed class CalcModel
     }
 
     /// <summary>起動時に、slots.json に残した登録内容を復元する。壊れた・不正な項目は無視する。</summary>
-    private void ApplyRegistry()
-    {
-        var reg = _slots.Registry;
-        if (reg == null) return;
-        try
-        {
-            if (reg["weapons"] is JsonObject ws)
-                foreach (var kv in ws)
-                {
-                    if (kv.Value is not JsonObject o) continue;
-                    string? name = o["name"]?.GetValue<string>(), chosen = o["weapon"]?.GetValue<string>();
-                    if (name == null || chosen == null) continue;
-                    if (!_d.Edit.CategoryWeapons.TryGetValue(kv.Key, out var cat) || !cat.Contains(chosen)) continue;
-                    if (_d.CheckWeaponName(kv.Key, name) != null) continue;
-                    _d.RegisterCustomWeapon(kv.Key, name, chosen);
-                }
-            string? prefix = reg["prefix"]?.GetValue<string>();
-            if (prefix != null && _d.CheckPrefixName(prefix) == null) _d.SetCustomPrefix(prefix);
-        }
-        catch (Exception) { /* 登録情報が壊れていても起動は続ける */ }
-    }
+    private void ApplyRegistry() => _d.ApplyRegistry(_slots.Registry);
 
     public void ToggleMode() { GameMode = !GameMode; Refresh(); }
 

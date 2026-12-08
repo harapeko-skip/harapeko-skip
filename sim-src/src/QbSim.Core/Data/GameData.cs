@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
 namespace QbSim.Core.Data;
@@ -180,6 +181,31 @@ public sealed class GameData
         Prefixes.Add(new PrefixDef(name, Edit.CustomPrefixReq.ToList(), new Restrict("all", null), false, false, false, levels));
         CustomPrefixName = name;
         _prefixByName = null;
+    }
+
+    /// <summary>
+    /// slots.json の "registry"(登録した武器・接頭語)を、この複製に復元する。壊れた・不正な項目は無視する。
+    /// 計算機(CalcModel)とシミュレーター(SimView)が、同じ登録内容で武器を組み立てるための共通の処理。
+    /// </summary>
+    public void ApplyRegistry(JsonObject? reg)
+    {
+        if (reg == null) return;
+        try
+        {
+            if (reg["weapons"] is JsonObject ws)
+                foreach (var kv in ws)
+                {
+                    if (kv.Value is not JsonObject o) continue;
+                    string? name = o["name"]?.GetValue<string>(), chosen = o["weapon"]?.GetValue<string>();
+                    if (name == null || chosen == null) continue;
+                    if (!Edit.CategoryWeapons.TryGetValue(kv.Key, out var cat) || !cat.Contains(chosen)) continue;
+                    if (CheckWeaponName(kv.Key, name) != null) continue;
+                    RegisterCustomWeapon(kv.Key, name, chosen);
+                }
+            string? prefix = reg["prefix"]?.GetValue<string>();
+            if (prefix != null && CheckPrefixName(prefix) == null) SetCustomPrefix(prefix);
+        }
+        catch (Exception) { /* 登録情報が壊れていても続ける */ }
     }
 
     // ---- 読み込み ----
