@@ -394,9 +394,12 @@ public sealed class SimView
         var w = Sim.Loadout.Main;
         var rng = new SystemRng(0);
         var samples = new List<int>();
+        // 即死は「ダメージ」の表示に含めない。即死率が高い武器(例: エディット武器で即死率を100%近くにした場合)は、
+        // 50回の見本がすべて即死になり、「ダメージ 0～0」と出ていた。即死の判定だけを外して、通常の命中のダメージで範囲を出す
+        var normalHit = w.DeadRate > 0 ? w with { DeadRate = 0 } : w;
         for (int i = 0; i < 50; i++)
         {
-            var r = Attack.Resolve(Sim.Character, w, Sim.Status, Sim.Loadout.Love, 10, w.MaxAmmo, rng);
+            var r = Attack.Resolve(Sim.Character, normalHit, Sim.Status, Sim.Loadout.Love, 10, w.MaxAmmo, rng);
             if (!r.IsInstantKill) samples.Add(r.Damage);
         }
         int min = samples.Count > 0 ? samples.Min() : 0, max = samples.Count > 0 ? samples.Max() : 0;
