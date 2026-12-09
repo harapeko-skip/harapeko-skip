@@ -11,6 +11,19 @@ root = os.path.dirname(here)                       # sim-src
 wwwroot = os.path.join(root, 'src', 'QbSim.Web', 'wwwroot')
 os.makedirs(os.path.join(wwwroot, 'fonts'), exist_ok=True)
 
+# ブラウザ版では、最小化(－)と終了(×)のボタンを出さない。Windows版の素材(assets/)はそのまま残し、
+# 配信用のzipに入れるときだけ、assets-web/ の同名ファイルで置き換える(C#のコードは変えない)。
+#   assets/calc/background.png               … 計算機の背景(右上のボタンを消したもの)
+#   assets/simulator_gui/080_toziru.png      … シミュレーターの右上ボタン(透明な同サイズ画像)
+# ★ Windows版へ変更を移すとき: assets-web/ は使わない(assets/ の元の画像がボタン付き)。この置き換えは、下の1行を False にすれば止まる。
+HIDE_WINDOW_BUTTONS = True
+OVERRIDE = {}
+if HIDE_WINDOW_BUTTONS:
+    for dp, dns, fns in os.walk(os.path.join(root, 'assets-web')):
+        for fn in fns:
+            full = os.path.join(dp, fn)
+            OVERRIDE['assets/' + os.path.relpath(full, os.path.join(root, 'assets-web')).replace(os.sep, '/')] = full
+
 SKIP_DIRS = {'icons'}                              # exeのアイコン等(ブラウザ版では使わない)
 n = 0
 zpath = os.path.join(wwwroot, 'assets.zip')
@@ -31,7 +44,7 @@ with zipfile.ZipFile(zpath, 'w') as z:
                 zi.external_attr = 0o644 << 16
                 # テキスト(json)は圧縮、画像・pak・フォント・.qdl(圧縮済み)は格納のみ
                 zi.compress_type = zipfile.ZIP_DEFLATED if fn.endswith('.json') else zipfile.ZIP_STORED
-                with open(full, 'rb') as f:
+                with open(OVERRIDE.get(arc, full), 'rb') as f:
                     z.writestr(zi, f.read())
                 n += 1
 

@@ -81,15 +81,25 @@
     </div>
 
     <div class="wp-panel" id="wp-list">
-      <div class="wp-filters">
-        <label>種類 <select id="wp-kind"><option value="">すべて</option><option value="melee">近接</option><option value="shoot">射撃</option><option value="blast">爆発</option></select></label>
-        <label>並べ方 <select id="wp-sort"><option value="new">新しい順</option><option value="loads">読み込みが多い順</option></select></label>
-        <label>名前 <input id="wp-q" type="search" maxlength="9" placeholder="名前で探す"></label>
-        <label>読み込み先 <select id="wp-slot"></select></label>
+      <div class="wp-col">
+        <div class="wp-filters">
+          <label>種類 <select id="wp-kind"><option value="">すべて</option><option value="melee">近接</option><option value="shoot">射撃</option><option value="blast">爆発</option></select></label>
+          <label>並べ方 <select id="wp-sort"><option value="new">新しい順</option><option value="loads">読み込みが多い順</option></select></label>
+          <label>名前 <input id="wp-q" type="search" maxlength="9" placeholder="名前で探す"></label>
+          <label>読み込み先 <select id="wp-slot"></select></label>
+        </div>
+        <div class="wp-ddwrap">
+          <span class="wp-lbl" id="wp-dd-lbl">登録されている武器</span>
+          <div class="wp-dd" id="wp-dd">
+            <button class="wp-dd-btn" id="wp-dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="wp-dd-lbl wp-dd-btn"><span class="wp-dd-label" id="wp-dd-label">すべて</span><span class="wp-dd-caret" aria-hidden="true">▾</span></button>
+            <ul class="wp-dd-list" id="wp-dd-list" role="listbox" aria-labelledby="wp-dd-lbl" hidden></ul>
+          </div>
+        </div>
+        <p class="wp-single" id="wp-single" hidden>この1件だけを表示しています。 <button class="btn-mini" id="wp-single-back" type="button">すべて表示に戻す</button></p>
+        <div class="wp-grid" id="wp-grid"></div>
+        <p class="bbs-status" id="wp-status">読み込んでいます…</p>
+        <div class="bbs-more"><button class="btn btn-ghost" id="wp-more" type="button" hidden>もっと見る</button></div>
       </div>
-      <div class="wp-grid" id="wp-grid"></div>
-      <p class="bbs-status" id="wp-status">読み込んでいます…</p>
-      <div class="bbs-more"><button class="btn btn-ghost" id="wp-more" type="button" hidden>もっと見る</button></div>
     </div>
 
     <div class="wp-panel" id="wp-post" hidden>

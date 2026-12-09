@@ -12,7 +12,7 @@
   var SLOTS_KEY = 'qbsim.slots.v1', MINE_KEY = 'hs.wp.mine', AUTHOR_KEY = 'hs.wp.author', ADMIN_SS = 'hs-gal-admin';
   var KIND = { melee: '近接', shoot: '射撃', blast: '爆発' };
   var KIND_BY_TRIGGER = { '登録する(近接)': 'melee', '登録する(射撃)': 'shoot', '登録する(爆発)': 'blast' };
-  var adminKey = '', next = 0, busy = false, admNext = 0;
+  var adminKey = '', next = 0, busy = false, admNext = 0, single = '', singleKind = '', singleTitle = '', total = null, ddItems = null;
   try { adminKey = sessionStorage.getItem(ADMIN_SS) || ''; } catch (e) {}
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -40,31 +40,84 @@
   }
 
   // ---------------------------------------------------------------- 一覧
+  // 追加効果の名前と単位 (EDIT窓と同じ名前。pct=％、flat=そのままの数、数値は武器Lv0の値。表示は ×(武器Lv+1))
+  var FX = { dmg: ['ダメージ', 1], range: ['射程', 1], aspd: ['攻撃速度', 1], ammo: ['装弾数', 1], crit: ['クリティカル率', 1], kb: ['ノックバック', 0], fatal: ['致命打', 1], reload: ['リロード速度', 1],
+    mindmg: ['最小ダメージ', 0], maxdmg: ['最大ダメージ', 0], hpmax: ['QBの最大HP割合ダメージ', 1], hpcur: ['QBのHP割合ダメージ', 1], pierce: ['貫通', 0], mp: ['魔力', 0], mnd: ['精神', 0], agi: ['敏捷', 0], luck: ['幸運', 0] };
+  function num(v) { return String(Math.round(v * 10000) / 10000); }
+  function fxText(e, kind, lv) {
+    var d = FX[e.k] || [e.k, 0], v = Math.round(e.v * (lv + 1) * 10000) / 10000, name = d[0];
+    if (e.k === 'range' && kind === 'blast') name = '範囲';
+    return '<li>' + esc(name) + ' <b>' + (v > 0 ? '+' : '') + num(v) + (d[1] ? '％' : '') + '</b></li>';
+  }
+  function isNew(sec) { return Date.now() / 1000 - sec < 86400; }
   function card(it) {
-    var i = it.info || {}, mine = readMine().some(function (m) { return m.wid === it.wid; });
-    var stats = '<p class="wp-stats"><span>ダメージ <b>' + esc(i.dmg_min) + '～' + esc(i.dmg_max) + '</b></span><span>射程 <b>' + esc(i.range) + '</b></span><span>攻撃速度 <b>' + esc(i.aspd) + '</b></span>' +
-      (i.ammo != null ? '<span>装弾数 <b>' + esc(i.ammo) + '</b></span>' : '<span></span>') +
-      '<span>武器Lv <b>' + esc(i.lv) + '</b></span><span>追加効果 <b>' + esc(i.opts) + '個</b></span></p>';
-    return '<article class="wp-card" data-wid="' + esc(it.wid) + '"><h4><span class="wp-pill">' + esc(KIND[it.kind] || '') + '</span>' + esc(it.name) + '</h4>' +
-      '<div class="wp-meta">見た目: ' + esc(it.look) + ' ／ ' + esc(i.quality) + ' ／ ' + esc(i.prefix) + '</div>' + stats +
-      (it.note ? '<p class="wp-note">' + esc(it.note) + '</p>' : '') +
-      '<div class="wp-meta">作者: ' + esc(it.author) + ' ／ ' + dateOf(it.created_at) + ' ／ 読み込み ' + esc(it.loads) + '回</div>' +
+    var i = it.info || {}, mine = readMine().some(function (m) { return m.wid === it.wid; }), blast = it.kind === 'blast';
+    var title = i.title || it.name;
+    var stats = '<p class="wp-stats"><span>ダメージ <b>' + esc(i.dmg_min) + '～' + esc(i.dmg_max) + '</b></span><span>' + (blast ? '範囲' : '射程') + ' <b>' + esc(i.range) + '</b></span><span>攻撃速度(ms) <b>' + esc(i.aspd) + '</b></span>' +
+      (i.ammo != null ? '<span>装弾数 <b>' + esc(i.ammo) + '</b></span>' : '') + '</p>';
+    var fx = (i.effects && i.effects.length) ? '<ul class="wp-fx">' + i.effects.map(function (e) { return fxText(e, it.kind, i.lv); }).join('') + '</ul><p class="wp-fxnote">追加効果の値は、武器Lv' + esc(i.lv) + 'のとき(Lv0の値の' + (i.lv + 1) + '倍)です。</p>'
+      : '<ul class="wp-fx"><li class="none">追加効果なし</li></ul>';
+    return '<article class="wp-card" data-wid="' + esc(it.wid) + '"><h4><span class="wp-pill k-' + esc(it.kind) + '">' + esc(KIND[it.kind] || '') + '</span><span class="wp-title">' + esc(title) + '</span>' + (isNew(it.created_at) ? '<span class="wp-new">NEW</span>' : '') + '</h4>' +
+      '<div class="wp-sub"><span>見た目 <b>' + esc(it.look) + '</b></span><span>武器Lv <b>' + esc(i.lv) + '</b></span><span>クオリティ <b>' + esc(i.quality) + '</b> Lv <b>' + esc(i.qlv) + '</b></span><span>接頭語 <b>' + esc(i.prefix) + '</b> Lv <b>' + esc(i.plv) + '</b></span><span>Lv合計 <b>+' + esc(i.total) + '</b></span></div>' +
+      '<div class="wp-sec">基本値</div>' + stats + '<div class="wp-sec">追加効果</div>' + fx +
+      (it.note ? '<p class="wp-note">ひとこと: ' + esc(it.note) + '</p>' : '') +
+      '<div class="wp-meta">作者: ' + esc(it.author) + ' ／ 登録 ' + dateOf(it.created_at) + ' ／ 読み込み ' + esc(it.loads) + '回 ／ ID ' + esc(it.wid) + '</div>' +
       '<div class="wp-actions"><button class="btn-mini go" type="button" data-load="' + esc(it.wid) + '">読み込む</button>' +
+      '<button class="btn-mini" type="button" data-copyname="' + esc(it.wid) + '" data-title="' + esc(title) + '">名前をコピー</button>' +
+      '<button class="btn-mini" type="button" data-copylink="' + esc(it.wid) + '">リンクをコピー</button>' +
       '<button class="btn-mini" type="button" data-complain="' + esc(it.wid) + '">通報</button>' +
       (mine ? '<button class="btn-mini del" type="button" data-mydel="' + esc(it.wid) + '">削除</button>' : '') + '</div></article>';
   }
+  function params() { return 'sort=' + encodeURIComponent($('wp-sort').value) + '&kind=' + encodeURIComponent($('wp-kind').value) + '&q=' + encodeURIComponent($('wp-q').value.trim()); }
   function loadList(more) {
     if (busy) return; busy = true;
     var st = $('wp-status'); st.hidden = false; st.textContent = '読み込んでいます…'; $('wp-more').hidden = true;
     if (!more) { next = 0; $('wp-grid').innerHTML = ''; }
-    var q = '?sort=' + encodeURIComponent($('wp-sort').value) + '&kind=' + encodeURIComponent($('wp-kind').value) + '&q=' + encodeURIComponent($('wp-q').value.trim()) + '&offset=' + next;
-    HS.call('GET', '/v1/weapons' + q).then(function (j) {
+    var url = single ? '/v1/weapons?wid=' + encodeURIComponent(single) : '/v1/weapons?' + params() + '&offset=' + next;
+    HS.call('GET', url).then(function (j) {
       busy = false;
+      if (single && !j.items.length) { msg('この武器は、削除されたか、非表示になっています。', 'err'); setSingle('', ''); loadList(false); return; }
       $('wp-grid').insertAdjacentHTML('beforeend', j.items.map(card).join(''));
-      next = j.next; $('wp-more').hidden = !j.more;
+      next = j.next; $('wp-more').hidden = single || !j.more;
+      if (!single && typeof j.total === 'number') { total = j.total; renderDdLabel(); }
       st.hidden = $('wp-grid').children.length > 0;
       if (!$('wp-grid').children.length) st.textContent = 'まだ登録された武器がありません。';
     }, function (err) { busy = false; st.hidden = true; msg(err.message, 'err'); });
+  }
+
+  // ---------------------------------------------------------------- 横長のプルダウン (登録されている武器を、すべて並べる。選ぶと、その1件だけを表示)
+  function pillHtml(kind) { return '<span class="wp-pill k-' + esc(kind) + '">' + esc(KIND[kind] || '') + '</span>'; }
+  function renderDdLabel() {
+    $('wp-dd-label').innerHTML = single ? pillHtml(singleKind) + esc(singleTitle) : 'すべて' + (total == null ? '' : '(' + total + '件)');
+    $('wp-single').hidden = !single;
+  }
+  function setSingle(wid, kind, title) {
+    single = wid; singleKind = kind || ''; singleTitle = title || '';
+    try { history.replaceState(null, '', wid ? '#wp=' + wid : location.pathname + location.search); } catch (e) {}
+    renderDdLabel();
+  }
+  function ddInvalidate() { ddItems = null; if (!$('wp-dd-list').hidden) closeDd(); }
+  function closeDd(focusBtn) { $('wp-dd-list').hidden = true; $('wp-dd-btn').setAttribute('aria-expanded', 'false'); if (focusBtn) $('wp-dd-btn').focus(); }
+  function renderDdList() {
+    var h = '<li role="presentation"><button class="wp-dd-item" type="button" role="option" data-pick="" aria-selected="' + (!single) + '">すべて' + (ddItems ? '(' + ddItems.length + '件)' : '') + '</button></li>';
+    h += ddItems.length ? ddItems.map(function (x) { return '<li role="presentation"><button class="wp-dd-item" type="button" role="option" data-pick="' + esc(x.wid) + '" data-kind="' + esc(x.kind) + '" data-title="' + esc(x.title) + '" aria-selected="' + (x.wid === single) + '">' + pillHtml(x.kind) + esc(x.title) + '</button></li>'; }).join('') : '<li class="wp-dd-empty">条件に合う武器はありません。</li>';
+    $('wp-dd-list').innerHTML = h;
+  }
+  function openDd() {
+    var ul = $('wp-dd-list'), btn = $('wp-dd-btn');
+    ul.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    var show = function () { renderDdList(); var sel = ul.querySelector('[aria-selected="true"]') || ul.querySelector('.wp-dd-item'); if (sel) { sel.focus({ preventScroll: true }); sel.scrollIntoView({ block: 'nearest' }); } };
+    if (ddItems) { show(); return; }
+    ul.innerHTML = '<li class="wp-dd-empty">読み込んでいます…</li>';
+    HS.call('GET', '/v1/weapons?compact=1&' + params()).then(function (j) {
+      ddItems = j.items; if (!single) { total = j.total; renderDdLabel(); }
+      if (!ul.hidden) show();
+    }, function (err) { closeDd(); msg(err.message, 'err'); });
+  }
+  function pick(wid, kind, title) {
+    closeDd(true);
+    setSingle(wid, kind, title);
+    loadList(false);
   }
 
   // ---------------------------------------------------------------- 読み込み (保存枠へ)
@@ -111,7 +164,7 @@
       var a = readMine(); a.unshift({ wid: j.wid, key: j.key, name: s.custom.name, t: Math.floor(Date.now() / 1000) }); writeMine(a);
       $('wp-key').textContent = fmtKey(j.key); $('wp-keyid').textContent = j.wid; $('wp-keybox').hidden = false;
       $('wp-keybox').scrollIntoView({ block: 'nearest' });
-      msg('「' + s.custom.name + '」を登録しました。', 'ok'); $('wp-agree').checked = false; $('wp-grid').innerHTML = '';
+      msg('「' + s.custom.name + '」を登録しました。', 'ok'); $('wp-agree').checked = false; $('wp-grid').innerHTML = ''; ddInvalidate();
     }, function (err) { btn.disabled = false; msg(err.message, 'err'); });
   }
 
@@ -126,7 +179,7 @@
   function doDelete(wid, key, done) {
     HS.call('POST', '/v1/weapons/delete', { wid: wid, key: key }).then(function () {
       writeMine(readMine().filter(function (m) { return m.wid !== wid; }));
-      msg('削除しました。', 'ok'); if (done) done(); renderMine(); $('wp-grid').innerHTML = ''; if (!$('wp-list').hidden) loadList(false);
+      msg('削除しました。', 'ok'); if (done) done(); renderMine(); ddInvalidate(); if (single === wid) setSingle('', ''); $('wp-grid').innerHTML = ''; if (!$('wp-list').hidden) loadList(false);
     }, function (err) {
       msg(err.message, 'err');
       // 自分の一覧の武器が、すでにサーバーに無い(管理人が消した・別の端末で削除した)ときは、この一覧から外せる
@@ -141,7 +194,7 @@
   function admin(action, extra) { return HS.call('POST', '/v1/admin', Object.assign({ key: adminKey, action: action }, extra || {})); }
   function admRow(r) {
     var i = r.info || {};
-    return '<li class="' + (r.hidden ? 'hid' : '') + '" data-wid="' + esc(r.wid) + '"><span class="grow"><span class="wp-pill">' + esc(KIND[r.kind] || '') + '</span><b>' + esc(r.name) + '</b> ／ 作者 ' + esc(r.author) + ' ／ ' + esc(r.look) + ' ／ ダメ ' + esc(i.dmg_min) + '～' + esc(i.dmg_max) +
+    return '<li class="' + (r.hidden ? 'hid' : '') + '" data-wid="' + esc(r.wid) + '"><span class="grow"><span class="wp-pill k-' + esc(r.kind) + '">' + esc(KIND[r.kind] || '') + '</span><b>' + esc(r.name) + '</b> ／ 作者 ' + esc(r.author) + ' ／ ' + esc(r.look) + ' ／ ダメ ' + esc(i.dmg_min) + '～' + esc(i.dmg_max) +
       '<br><small>' + esc(r.note || '(ひとこと無し)') + ' ／ ' + dateOf(r.created_at) + ' ／ 通報 ' + esc(r.complaints) + ' ／ 読み込み ' + esc(r.loads) + ' ／ 登録者 ' + esc(r.poster) + (r.hidden ? ' ／ <b>非表示</b>' : '') + '</small></span>' +
       '<button class="btn-mini" type="button" data-adm="edit" data-wid="' + esc(r.wid) + '">編集</button>' +
       (r.hidden ? '<button class="btn-mini" type="button" data-adm="restore" data-wid="' + esc(r.wid) + '">復活</button>' : '<button class="btn-mini" type="button" data-adm="hide" data-wid="' + esc(r.wid) + '">非表示</button>') +
@@ -161,9 +214,19 @@
 
   // ---------------------------------------------------------------- クリック
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('.wp-tab,[data-load],[data-complain],[data-mydel],[data-showkey],[data-adm],#wp-more,#wp-post-btn,#wp-key-copy,#wp-del-btn,#wp-admin,#wp-adm-reload,#wp-adm-more,#wp-adm-bans,[data-unban]');
+    if (!e.target.closest('#wp-dd')) closeDd();
+    var t = e.target.closest('.wp-tab,#wp-dd-btn,.wp-dd-item,#wp-single-back,[data-copyname],[data-copylink],[data-load],[data-complain],[data-mydel],[data-showkey],[data-adm],#wp-more,#wp-post-btn,#wp-key-copy,#wp-del-btn,#wp-admin,#wp-adm-reload,#wp-adm-more,#wp-adm-bans,[data-unban]');
     if (!t || !$('wp').contains(t)) return;
     if (t.classList.contains('wp-tab')) { showTab(t.dataset.tab); return; }
+    if (t.id === 'wp-dd-btn') { if ($('wp-dd-list').hidden) openDd(); else closeDd(); return; }
+    if (t.classList.contains('wp-dd-item')) { pick(t.dataset.pick, t.dataset.kind, t.dataset.title); return; }
+    if (t.id === 'wp-single-back') { setSingle('', ''); loadList(false); return; }
+    if (t.dataset.copyname || t.dataset.copylink) {
+      var text = t.dataset.copyname ? t.dataset.title : location.origin + location.pathname + '#wp=' + t.dataset.copylink;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { msg((t.dataset.copyname ? '名前' : 'リンク') + 'をコピーしました。', 'ok'); }, function () { msg('コピーできませんでした。', 'err'); });
+      else msg('このブラウザではコピーできません。', 'err');
+      return;
+    }
     if (t.id === 'wp-more') { loadList(true); return; }
     if (t.id === 'wp-post-btn') { post(); return; }
     if (t.id === 'wp-key-copy') { var k = $('wp-key').textContent; if (navigator.clipboard) navigator.clipboard.writeText(k).then(function () { msg('削除キーをコピーしました。', 'ok'); }, function () { msg('コピーできませんでした。手で控えてください。', 'err'); }); return; }
@@ -228,14 +291,27 @@
       }
     }
   });
-  ['wp-kind', 'wp-sort'].forEach(function (id) { $(id).addEventListener('change', function () { loadList(false); }); });
+  ['wp-kind', 'wp-sort'].forEach(function (id) { $(id).addEventListener('change', function () { setSingle('', ''); ddInvalidate(); loadList(false); }); });
   var qTimer = null;
-  $('wp-q').addEventListener('input', function () { clearTimeout(qTimer); qTimer = setTimeout(function () { loadList(false); }, 400); });
+  $('wp-q').addEventListener('input', function () { clearTimeout(qTimer); qTimer = setTimeout(function () { setSingle('', ''); ddInvalidate(); loadList(false); }, 400); });
+  $('wp-dd').addEventListener('keydown', function (e) {
+    var items = Array.prototype.slice.call($('wp-dd-list').querySelectorAll('.wp-dd-item')), k = items.indexOf(document.activeElement);
+    if (e.key === 'Escape' && !$('wp-dd-list').hidden) { e.preventDefault(); closeDd(true); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if ($('wp-dd-list').hidden) { openDd(); return; }
+      var n = e.key === 'ArrowDown' ? Math.min(items.length - 1, k + 1) : Math.max(0, k - 1); if (items[n]) items[n].focus();
+    }
+  });
   $('wp-post-slot').addEventListener('change', preview);
   $('wp-adm-filter').addEventListener('change', function () { admLoad(false); });
 
   fillSlotSelect();
   window.addEventListener('focus', function () { fillSlotSelect(); if (!$('wp-post').hidden) fillPostSlots(); });
+  var hm = /^#wp=([0-9a-f]{12,64})$/.exec(location.hash);
+  if (hm) {   // 共有のリンクから開いたときは、その1件だけを表示する
+    single = hm[1]; $('wp-single').hidden = false; $('wp-dd-label').textContent = 'この武器だけを表示中'; $('wp').scrollIntoView();
+  }
   loadList(false);
   if (adminKey) admin('check').then(admOn, function () { admOff(); });
 })();
