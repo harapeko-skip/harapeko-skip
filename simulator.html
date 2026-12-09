@@ -65,6 +65,76 @@
     <button id="btn-debug" class="btn btn-ghost" type="button">デバッグモード</button>
   </div>
   <p class="sim-rotate" id="debug-note" hidden>動作の重さを調べるモードです。画面の左上の「コピー」で、記録を取り出せます。</p>
+  <section class="wp" id="wp" aria-label="みんなのEDIT武器">
+    <h2>みんなのEDIT武器</h2>
+    <p class="wp-lead">計算機で作った<b>EDIT武器</b>(「登録する」で作った武器)を、みんなで共有できます。登録した武器は<b>公開</b>され、誰でも読み込んで使えます。</p>
+    <ul class="wp-rules">
+      <li>登録できるのは、<b>武器の名前・作者名・ひとこと・能力値</b>だけです。登録した内容は、誰でも見られます。個人が分かる情報は書かないでください。</li>
+      <li>登録すると<b>削除キー</b>が表示されます。このブラウザに自動で保存されますが、別の端末からも消せるよう<b>控えておいてください</b>(再表示はできません)。</li>
+      <li>公序良俗に反する名前などは登録できません。不適切な武器は「通報」できます(3人の通報で自動的に隠れます)。管理人が削除することもあります。</li>
+    </ul>
+    <p class="rep-msg" id="wp-msg" role="status" aria-live="polite" hidden></p>
+    <div class="wp-tabs" role="tablist">
+      <button class="wp-tab" type="button" role="tab" data-tab="list" aria-selected="true">みんなの武器</button>
+      <button class="wp-tab" type="button" role="tab" data-tab="post" aria-selected="false">登録する</button>
+      <button class="wp-tab" type="button" role="tab" data-tab="mine" aria-selected="false">自分の登録</button>
+    </div>
+
+    <div class="wp-panel" id="wp-list">
+      <div class="wp-filters">
+        <label>種類 <select id="wp-kind"><option value="">すべて</option><option value="melee">近接</option><option value="shoot">射撃</option><option value="blast">爆発</option></select></label>
+        <label>並べ方 <select id="wp-sort"><option value="new">新しい順</option><option value="loads">読み込みが多い順</option></select></label>
+        <label>名前 <input id="wp-q" type="search" maxlength="9" placeholder="名前で探す"></label>
+        <label>読み込み先 <select id="wp-slot"></select></label>
+      </div>
+      <div class="wp-grid" id="wp-grid"></div>
+      <p class="bbs-status" id="wp-status">読み込んでいます…</p>
+      <div class="bbs-more"><button class="btn btn-ghost" id="wp-more" type="button" hidden>もっと見る</button></div>
+    </div>
+
+    <div class="wp-panel" id="wp-post" hidden>
+      <p class="wp-help">計算機でEDIT武器を作り、保存枠(1〜7)に記録してから、ここで枠を選びます。「登録する」で作った武器だけが選べます。</p>
+      <div class="wp-form">
+        <label>登録する枠 <select id="wp-post-slot"></select></label>
+        <div class="wp-preview" id="wp-preview"></div>
+        <label>作者名(任意・12文字まで) <input id="wp-author" type="text" maxlength="12" placeholder="名無し" autocomplete="off"></label>
+        <label>ひとこと(任意・40文字まで) <input id="wp-note" type="text" maxlength="40" placeholder="例: ボスに強い" autocomplete="off"></label>
+        <label class="wp-agree"><input id="wp-agree" type="checkbox"><span>武器の名前・作者名・ひとこと・能力値が<b>公開される</b>ことに同意します</span></label>
+        <button class="btn btn-primary" id="wp-post-btn" type="button">公開して登録する</button>
+      </div>
+      <div class="wp-keybox" id="wp-keybox" hidden>
+        <h3>登録しました</h3>
+        <p>この<b>削除キー</b>で、この武器をあとから消せます。<b>再表示できません</b>ので、控えてください(このブラウザには自動で保存しました)。</p>
+        <p class="wp-key" id="wp-key"></p>
+        <p class="wp-keyid">武器ID: <span id="wp-keyid"></span></p>
+        <button class="btn-mini" id="wp-key-copy" type="button">キーをコピー</button>
+      </div>
+    </div>
+
+    <div class="wp-panel" id="wp-mine" hidden>
+      <p class="wp-help">このブラウザで登録した武器です。ブラウザの記録を消すと、この一覧と削除キーも無くなります(控えたキーで、下の欄から消せます)。</p>
+      <ul class="wp-mine" id="wp-mine-list"></ul>
+      <div class="wp-form">
+        <h3>削除キーで消す</h3>
+        <label>武器ID <input id="wp-del-wid" type="text" maxlength="32" autocomplete="off"></label>
+        <label>削除キー <input id="wp-del-key" type="text" maxlength="30" autocomplete="off"></label>
+        <button class="btn btn-ghost" id="wp-del-btn" type="button">この武器を削除する</button>
+      </div>
+    </div>
+
+    <div class="bbs-admin"><button class="btn-mini" id="wp-admin" type="button">管理者用</button></div>
+    <div class="wp-admin" id="wp-admin-box" hidden>
+      <h3>管理者用</h3>
+      <div class="wp-filters">
+        <label>表示 <select id="wp-adm-filter"><option value="all">すべて(新しい順)</option><option value="reported">通報があるもの</option><option value="hidden">隠れているもの</option></select></label>
+        <button class="btn-mini" id="wp-adm-reload" type="button">更新</button>
+        <button class="btn-mini" id="wp-adm-bans" type="button">登録禁止の一覧</button>
+      </div>
+      <ul class="wp-admlist" id="wp-adm-list"></ul>
+      <button class="btn btn-ghost" id="wp-adm-more" type="button" hidden>もっと見る</button>
+      <ul class="wp-admlist" id="wp-adm-banlist" hidden></ul>
+    </div>
+  </section>
   <section class="sim-help">
     <h2>操作</h2>
     <dl>
@@ -87,6 +157,8 @@
   <small>© はらぺこskip</small>
 </footer>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/hs-common.js"></script>
+<script src="assets/js/hs-weapons.js"></script>
 <script>
 // デバッグモード: アドレスの末尾に ?debug を足してシミュレーターを開き直す(もう一度押すと、通常のアドレスに戻る)
 (function () {
