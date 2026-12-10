@@ -37,7 +37,7 @@
   syncBtn();
 
   /* ---- キャラをタップするとふきだし ---- */
-  var lines = ['いっしょに行こう！', 'ナビはおまかせ♪', '今日もがんばろうね', 'よろしくね！', 'ダウンロードはこっち！', 'わくわくするね'];
+  var lines = ['いっしょに行こう！', 'ナビはおまかせ♪', '今日もがんばろうね', 'よろしくね！', 'いま開発中だよ！', 'わくわくするね'];
   var li = 0, timer;
   document.addEventListener('click', function (e) {
     var ch = e.target.closest('.stage .ch'); if (!ch) return;
@@ -414,4 +414,15 @@
     document.addEventListener('click', function (e) { if (e.target.closest('.theme-btn')) setTimeout(build, 0); });
     if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(build, 0); }); } catch (e) {} }
   })();
+})();
+
+
+/* v1.25 説明書: すべて開く / すべて閉じる */
+(function () {
+  document.querySelectorAll('.man-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('data-man') === 'open';
+      document.querySelectorAll('.man-item').forEach(function (d) { d.open = open; });
+    });
+  });
 })();

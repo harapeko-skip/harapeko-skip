@@ -17,7 +17,7 @@
 <header class="site-header">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7fae" d="M12 1l2.9 7.1L22 11l-7.1 2.9L12 23l-2.9-9.1L2 11l7.1-2.9z"/><circle cx="19" cy="4" r="2" fill="#f3c969"/></svg><span>はらぺこskip <small>byぷこ</small></span></a>
   <nav class="site-nav" aria-label="メインメニュー">
-    <a href="index.html">トップ</a><a href="features.html" aria-current="page">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="simulator.html">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a>
+    <a href="index.html">トップ</a><a href="features.html" aria-current="page">アプリ紹介</a><span class="nav-soon" aria-disabled="true">ダウンロード<small>準備中</small></span><a href="simulator.html">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a>
     <button class="motion-btn" type="button" aria-pressed="true">演出 ON</button><button class="theme-btn" type="button" aria-label="ダークモードにする">☾</button>
   </nav>
 </header>
@@ -29,8 +29,9 @@
   <p>QBナビィ！でできることを、ひとつずつ紹介します。</p>
 </div>
 <nav class="chips" aria-label="機能の目次">
-  <a href="#f-effect">演出</a><a href="#f-info">ゲーム情報</a><a href="#f-player">プレーヤー</a><a href="#f-record">記録</a><a href="#f-save">音の設定</a>
+  <a href="#f-effect">演出</a><a href="#f-info">ゲーム情報</a><a href="#f-player">プレーヤー</a><a href="#f-record">記録</a><a href="#f-save">音の設定</a><a href="#f-manual">説明書</a>
 </nav>
+<div class="dev-note" role="note"><b>開発中</b><span>QBナビィ！は現在開発中です。ダウンロードの公開まで、いましばらくお待ちください。</span></div>
 <section class="feature" id="f-effect">
   <div class="shot">
     <img class="peek" src="assets/img/chars/madoka_5.webp" alt="">
@@ -96,20 +97,37 @@
     <ul class="points"><li>部屋の人数・Waveの到達・契約ノルマの減少・武器での攻撃で音を鳴らす</li><li>Waveの範囲ごとに曲を登録。複数なら、その中からランダムに1曲</li><li>音量はスライダーで調整。右クリックで設定の保存・読み込み</li></ul>
   </div>
 </section>
+<section class="manual" id="f-manual">
+  <div class="sec-title"><span class="en">MANUAL</span><h2>説明書</h2></div>
+  <p class="man-lead">QBナビィ！ v1.6対応版  byぷこ</p>
+  <p class="man-sub">アプリの中の「説明書」ウインドウと同じ内容です。</p>
+  <div class="man-tools"><button type="button" class="man-btn" data-man="open">すべて開く</button><button type="button" class="man-btn" data-man="close">すべて閉じる</button></div>
+  <div class="man-list">
+  <details class="man-item" style="--c:var(--pink)" open><summary><span class="man-tag">INTRO</span><span class="man-h">はじめに</span></summary><div class="man-body"><p>ナビィは日常的な利用からゲームの遊び方を広げる演出まで、様々な場面でお使いいただけるユーティリティソフトです。すべての機能が無料で利用できます。<br>一部のゲームサポート機能は管理者権限がないと動きません。このため初回起動時に承諾可否のダイアログが出ます。</p><p>ナビィの動作はゲーム本体に一切関与しないため、<br>アプリを終了すればその瞬間にいつものQB狩りオンラインに戻ります。<br>ナビィ独自のシステムとしてWM(Wave money)があります。WMはゲームを遊ぶことで獲得でき、最も右のタブを右クリック→設定3(AE)→キャラクター防衛の演出→成功時、カットインを表示する の解放で使用します。</p><p>最初の情報取得を正確にするため、ゲームよりアプリを先に起動してください。<br>基本動作として、カラフルな上部のタブと、その下のウインドウでは右クリックの設定メニューが変化します。</p></div></details>
+  <details class="man-item" style="--c:#f08fb6"><summary><span class="man-tag">TAB 1</span><span class="man-h">左から1番目のタブ</span></summary><div class="man-body"><p>ナビィが取得する情報がメッセージとして表示されます。主にゲームの内容となります。<br>日付が変わった0時過ぎには、ログインボーナスとして100WMが支給されるなども表示されます。<br>右クリックからウインドウを分離したり、最前面に表示させることもできます。</p><p>上部にはRSSリーダーを搭載しており、マウスカーソルを合わせたり、クリックすると動作します。</p></div></details>
+  <details class="man-item" style="--c:#f2a35e"><summary><span class="man-tag">TAB 2</span><span class="man-h">左から2番目のタブ</span></summary><div class="man-body"><p>ゲームで部屋に参加した時、キャラクター情報が表示されます。<br>多くはナビィが計算した推測値です。参考程度に留めてください。<br>上部のボタンを押すと、ウインドウを切り替えたり、並び替えができます。<br>右クリックからウインドウを分離したり、最前面に表示させることもできます。</p></div></details>
+  <details class="man-item" style="--c:#e7c34f"><summary><span class="man-tag">TAB 3</span><span class="man-h">左から3番目のタブ</span></summary><div class="man-body"><p>ゲームで部屋に参加し、終了時に排出される武器を記録します。<br>画像認識機能を使用しているため、ゲームの表示が隠れると撮影に失敗します。<br>また、ゲームウインドウサイズが規定でないと失敗しやすくなります。<br>右クリックから記録の観覧や、撮影のやり直しが可能です。</p><p>表示の変更からはスクリーンショットを保存、Xに投稿、ナビィのオフィシャルサイトに報告が可能です。<br>報告を行った場合、謝礼として500WMが進呈されます。1日に1回までです。<br>武器集計データに関してはナビィが毎日自動で収集するため、報告に義務感を覚える必要はありません。</p></div></details>
+  <details class="man-item" style="--c:#7ccf8a"><summary><span class="man-tag">TAB 4</span><span class="man-h">左から4番目のタブ</span></summary><div class="man-body"><p>youtubeプレーヤー、音楽プレーヤー、部屋進行ウインドウ、テレビ番組表ウインドウの4つがあります。いずれもコンパクトに作ってあります。<br>それぞれ右クリックで設定や利用ができます。</p></div></details>
+  <details class="man-item" style="--c:#58b7e8"><summary><span class="man-tag">TAB 5</span><span class="man-h">左から5番目のタブ</span></summary><div class="man-body"><p>日本の祝日に対応したカレンダーがあり、ゲームでのその日の記録や、アラーム機能があります。<br>右クリックからウインドウを分離したり、最前面に表示させることもできます。</p></div></details>
+  <details class="man-item" style="--c:#9a86e0"><summary><span class="man-tag">TAB 6</span><span class="man-h">左から6番目のタブ</span></summary><div class="man-body"><p>ゲームでの計算を簡易的に行うツールがあります。<br>数値を入力し、キャラクターにマウスカーソルを合わせるなどで使用します。<br>悪ほむ速度予測については、HP1で愛スキル10のものです。<br>他のキャラクターも愛スキルは最大値として計算しています。</p></div></details>
+  <details class="man-item" style="--c:#c27ad6"><summary><span class="man-tag">RIGHT TAB</span><span class="man-h">最も右のタブ</span></summary><div class="man-body"><p>現在所有しているWave money額と、右クリックからSE、BGM、AEの設定が行えます。<br>特に設定することなく使えるようにしてあります。右クリックから設定の読み込みや保存ができます。<br>ナビィは多機能なソフトウェアにありがちな設定の不可解さを極限まで減らし、直感でわかりやすいインターフェースを意識して作りました。</p></div></details>
+  <details class="man-item man-warn" style="--c:var(--pink-deep)"><summary><span class="man-tag">NOTICE</span><span class="man-h">※重要</span></summary><div class="man-body"><p>ナビィは初回起動時にそのユーザー固有の識別IDを発行し、セキュリティ対策として動作が正常かを整合する機能があります。<br>設定ファイルをなくしたり、古いものだと武器の記録やwave moneyもその影響を受けます。また、任意に内容を変更すると読み込めなくなります。バックアップを取るなど、大切に保管してください。</p></div></details>
+  </div>
+</section>
 <section class="spec">
   <div class="sec-title"><span class="en">SPEC</span><h2>動作環境</h2></div>
   <dl class="spec-card">
     <div class="spec-row"><dt>対応OS</dt><dd>Windows 10 / 11</dd></div>
     <div class="spec-row"><dt>対象ゲーム</dt><dd>QB狩りオンライン</dd></div>
     <div class="spec-row"><dt>インストール</dt><dd>不要(zipを展開して起動)</dd></div>
-    <div class="spec-row"><dt>最新バージョン</dt><dd>ｖ4.17</dd></div>
+    <div class="spec-row"><dt>最新バージョン</dt><dd>開発中</dd></div>
   </dl>
 </section>
-<section class="cta"><h2>気になったら、さっそく試そう</h2><p>魔法少女たちが、画面の中で待っています。</p><a class="btn" href="download.html">ダウンロードページへ</a><div class="cta-row"><img src="assets/img/chibi/madoka.webp" alt=""><img src="assets/img/chibi/homura.webp" alt=""><img src="assets/img/chibi/aosaya.webp" alt=""><img src="assets/img/chibi/mami.webp" alt=""><img src="assets/img/chibi/oriko.webp" alt=""><img src="assets/img/chibi/kirika.webp" alt=""><img src="assets/img/chibi/yuma.webp" alt=""><img src="assets/img/chibi/nagisa.webp" alt=""></div></section>
+<section class="cta"><h2>気になったら、さっそく試そう</h2><p>魔法少女たちが、画面の中で待っています。</p><span class="btn is-soon" aria-disabled="true">ダウンロードは準備中です</span><div class="cta-row"><img src="assets/img/chibi/madoka.webp" alt=""><img src="assets/img/chibi/homura.webp" alt=""><img src="assets/img/chibi/aosaya.webp" alt=""><img src="assets/img/chibi/mami.webp" alt=""><img src="assets/img/chibi/oriko.webp" alt=""><img src="assets/img/chibi/kirika.webp" alt=""><img src="assets/img/chibi/yuma.webp" alt=""><img src="assets/img/chibi/nagisa.webp" alt=""></div></section>
 </main>
 </div>
 <footer class="site-footer">
-  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><a href="download.html">ダウンロード</a><a href="simulator.html">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
+  <div class="f-nav"><a href="index.html">トップ</a><a href="features.html">アプリ紹介</a><span class="nav-soon" aria-disabled="true">ダウンロード<small>準備中</small></span><a href="simulator.html">シミュレーター</a><a href="support.html">サポート</a><a href="report.html">記録</a><a href="gallery.html">広場</a><a href="mypage.html">マイページ</a></div>
   <small>QBナビィ！は個人が制作した非公式のファンメイドアプリです。作品・キャラクターに関する権利は、それぞれの権利者に帰属します。</small>
   <small>© はらぺこskip</small>
 </footer>
