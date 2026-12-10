@@ -671,3 +671,6 @@ path.ch-item.on { stroke: var(--ink); stroke-width: 2; }
 .man-body { padding: 0 0 12px; border-top: 2px dashed var(--line); }
 .man-body p { margin-top: 12px; color: var(--ink); font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
 .man-item.man-warn { border-color: var(--pink-deep); }
+
+/* v1.26: アプリ紹介の「開発中」の帯の下に余白（最初のキャラが帯に重ならないように） */
+.dev-note + .feature { margin-top: 84px; }
