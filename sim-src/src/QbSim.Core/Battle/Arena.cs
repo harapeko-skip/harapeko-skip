@@ -25,7 +25,10 @@ public static class Arena
     public const int EnemyLaneSpread = 36;
     public const double PlayerFeetOffsetPx = TargetFinder.PlayerHalfHeightUnits * TargetFinder.PxPerUnit;
 
-    public const double PlayerStartY = (ViewportTopPx + ViewportBottomPx) / 2; // 整数除算(687)
+    /// <summary>開始時のプレイヤーの縦位置を、窓の中央から下へずらす量(px)。ブラウザ版 v1.28 で 8 を足した(Windows版は 0)。</summary>
+    public const int PlayerStartShiftDownPx = 8;
+
+    public const double PlayerStartY = (ViewportTopPx + ViewportBottomPx) / 2 + PlayerStartShiftDownPx; // 整数除算(687)+8=695
 
     /// <summary>開始時のプレイヤー位置: 右の壁(移動の右端)から左へこのpx離す(左の壁ぴったりだと不自然なため)。</summary>
     public const double PlayerStartFromRightWallPx = 40;

@@ -11,6 +11,7 @@ QB狩り オフラインバトルシミュレーター(.NET版 0.29)を、ブラ
 | `assets/` `data/` | 素材とゲームデータ。ビルド時に `tools/web_pack_assets.py` が `assets.zip` にまとめる |
 
 ## Windows版との違い
+- **開始位置(v1.28)**: 戦闘の窓の中のキャラクターの開始位置を、Windows版より 8px 下にしています(`Arena.PlayerStartShiftDownPx`。ブラウザ版だけの違い)。
 - 画面の表示と入力だけが別実装です(Windows版は WPF の `src/QbSim.App`、ブラウザ版は `src/QbSim.Web`)。
 - Core / Render の変更は2か所だけです(どちらもWindows版の動作は変わりません): `SlotStore.Saved`(保存したときに通知)、`Shell.Store`(それを受け取る口)。
 - 記録(slots.json)はブラウザの localStorage に保存します。ページの「書き出し/読み込み」でファイルとやり取りできます。

@@ -103,3 +103,6 @@ html.sim-locked, html.sim-locked body { overflow: hidden; }
 .wp-admin { margin-top: 14px; padding: 12px 16px; border: 2px solid var(--pink); border-radius: 16px; background: color-mix(in srgb, var(--pink) 10%, var(--card)); }
 .wp-admlist li.hid { opacity: .75; border-style: dashed; }
 .wp [hidden] { display: none !important; }
+
+/* v1.28: 「v1.6対応版」。題名(h1)と同じ大きさ・太さで、中央寄せ */
+.page-head .page-ver { font-size: clamp(28px, 6vw, 44px); font-weight: 900; line-height: 1.35; color: inherit; max-width: none; margin: 0; text-align: center; }
